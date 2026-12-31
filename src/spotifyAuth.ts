@@ -29,7 +29,7 @@ async function challenge(verifier: string) { const digest = await crypto.subtle.
 export async function beginSpotifyLogin() {
   if (!CLIENT_ID) throw new Error("Spotify Client ID is missing. Check your environment variables.");
   const verifier = base64url(crypto.getRandomValues(new Uint8Array(64))); const state = base64url(crypto.getRandomValues(new Uint8Array(16)));
-  sessionStorage.setItem(VERIFIER_KEY, verifier); sessionStorage.setItem(STATE_KEY, state);
+  localStorage.setItem(VERIFIER_KEY, verifier); localStorage.setItem(STATE_KEY, state);
   const params = new URLSearchParams({ client_id: CLIENT_ID, response_type: "code", redirect_uri: REDIRECT_URI, scope: SCOPES, state, code_challenge_method: "S256", code_challenge: await challenge(verifier) });
   window.location.assign("https://accounts.spotify.com/authorize?" + params.toString());
 }
@@ -40,13 +40,13 @@ export function finishSpotifyLogin(): Promise<string | null> {
     const spotifyError = params.get("error");
     if (spotifyError) { cleanUrl(); throw new Error(spotifyError === "access_denied" ? "Spotify access was declined. Click Connect Spotify and choose Agree again." : `Spotify authorization error: ${spotifyError}`); }
     const code = params.get("code"); if (!code) return null;
-    const state = params.get("state"); const verifier = sessionStorage.getItem(VERIFIER_KEY);
-    if (!state || state !== sessionStorage.getItem(STATE_KEY) || !verifier) { cleanUrl(); sessionStorage.removeItem(VERIFIER_KEY); sessionStorage.removeItem(STATE_KEY); throw new Error("Spotify sign-in session is invalid or expired. Click Connect Spotify and approve again."); }
+    const state = params.get("state"); const verifier = localStorage.getItem(VERIFIER_KEY);
+    if (!state || state !== localStorage.getItem(STATE_KEY) || !verifier) { cleanUrl(); localStorage.removeItem(VERIFIER_KEY); localStorage.removeItem(STATE_KEY); throw new Error("Spotify sign-in session is invalid or expired. Click Connect Spotify and approve again."); }
     const body = new URLSearchParams({ client_id: CLIENT_ID, grant_type: "authorization_code", code, redirect_uri: REDIRECT_URI, code_verifier: verifier });
     const response = await fetch("https://accounts.spotify.com/api/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
     const data = await response.json().catch(() => ({})); cleanUrl();
-    if (!response.ok) { sessionStorage.removeItem(VERIFIER_KEY); sessionStorage.removeItem(STATE_KEY); const detail = data.error_description || data.error || `HTTP ${response.status}`; throw new Error(`Spotify token exchange failed: ${detail}. Confirm the dashboard redirect URI is exactly ${REDIRECT_URI}`); }
-    sessionStorage.removeItem(VERIFIER_KEY); sessionStorage.removeItem(STATE_KEY); return saveTokens(data);
+    if (!response.ok) { localStorage.removeItem(VERIFIER_KEY); localStorage.removeItem(STATE_KEY); const detail = data.error_description || data.error || `HTTP ${response.status}`; throw new Error(`Spotify token exchange failed: ${detail}. Confirm the dashboard redirect URI is exactly ${REDIRECT_URI}`); }
+    localStorage.removeItem(VERIFIER_KEY); localStorage.removeItem(STATE_KEY); return saveTokens(data);
   })().finally(() => { finishPromise = null; });
   return finishPromise;
 }
