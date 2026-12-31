@@ -1,0 +1,1 @@
+.wave-field{animation:light-spectrum 18s linear infinite}@keyframes light-spectrum{from{filter:hue-rotate(0deg) saturate(1.25)}to{filter:hue-rotate(360deg) saturate(1.25)}}
