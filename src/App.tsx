@@ -1,0 +1,390 @@
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Activity, AudioLines, BarChart3, BookOpen, CalendarDays, CheckSquare, Clock3, Home, Layers, Maximize2, Music2, Pause, Play, Plus, RotateCcw, Settings, Sun, Trash2, Target, CalendarCheck, Save, Bot, Send, Sparkles, GraduationCap, MessageCircle, Trash } from "lucide-react";
+import "./App.css";
+import { beginSpotifyLogin, finishSpotifyLogin, getSpotifyAccessToken, getSpotifyPlaylists } from "./spotifyAuth";
+import CloudSync from "./CloudSync";
+
+type Mode = "Pomodoro" | "Deep Focus" | "Long Focus" | "Custom";
+type StudyEntry = {date:string;seconds:number;mode:string;startedAt:string;endedAt:string};
+type DoubtMessage = {id:number;role:"user"|"assistant";text:string;subject:string};
+type TestQuestion = {question:string;options:string[];correctAnswer:number;explanation:string};
+const presets: Record<Mode, number> = { Pomodoro: 25, "Deep Focus": 50, "Long Focus": 90, Custom: 60 };
+
+function toEmbedUrl(value: string) {
+  try {
+    const url = new URL(value.trim());
+    if (!["open.spotify.com", "www.open.spotify.com"].includes(url.hostname)) return "";
+    const parts = url.pathname.split("/").filter(Boolean);
+    if (parts.length < 2 || !["playlist", "track", "album", "episode", "show"].includes(parts[0])) return "";
+    return `https://open.spotify.com/embed/${parts[0]}/${parts[1]}?utm_source=generator&theme=0`;
+  } catch { return ""; }
+}
+
+function App() {
+  const [page, setPage] = useState("Home");
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [testFiles,setTestFiles] = useState<File[]>([]);
+  const [testPaper,setTestPaper] = useState<TestQuestion[]>([]);
+  const [testAnswers,setTestAnswers] = useState<Record<number,number>>({});
+  const [testBusy,setTestBusy] = useState(false);
+  const [testError,setTestError] = useState("");
+  const [testResult,setTestResult] = useState<{score:number;percentage:number;grade:string;performance:string;compliment:string}|null>(null);
+  const [doubtSubject, setDoubtSubject] = useState("Computer Networks");
+  const [doubtInput, setDoubtInput] = useState("");
+  const [doubtMessages, setDoubtMessages] = useState<DoubtMessage[]>([]);
+  const [doubtThinking, setDoubtThinking] = useState(false);
+  const [localNow, setLocalNow] = useState(() => new Date());
+  const [planDate, setPlanDate] = useState(new Date().toISOString().slice(0,10));
+  const [planText, setPlanText] = useState("");
+  const [plans, setPlans] = useState<{date:string,text:string}[]>([]);
+  const [dataLoaded, setDataLoaded] = useState(false);
+  const [mode, setMode] = useState<Mode>("Pomodoro");
+  const [minutes, setMinutes] = useState(25);
+  const [remaining, setRemaining] = useState(1500);
+  const [running, setRunning] = useState(false);
+  const [dndMode, setDndMode] = useState(false);
+  const [mobilePlatform, setMobilePlatform] = useState<"Android" | "iPhone">("Android");
+  const [selectedMobileApps, setSelectedMobileApps] = useState<string[]>(["Instagram","WhatsApp","Facebook","Snapchat","YouTube","Telegram","Discord"]);
+  const mobileApps = ["Instagram","WhatsApp","Facebook","Snapchat","YouTube","Telegram","Discord","X","TikTok","Reddit","Messenger"];
+  const [notificationPermission, setNotificationPermission] = useState<NotificationPermission>(() => "Notification" in window ? Notification.permission : "denied");
+  const [customHours, setCustomHours] = useState("1");
+  const [customMinutes, setCustomMinutes] = useState("0");
+  const [customDuration, setCustomDuration] = useState(60);
+  const [studyLog, setStudyLog] = useState<StudyEntry[]>([]);
+  const [spotifyLink, setSpotifyLink] = useState("");
+  const [spotifySignedIn, setSpotifySignedIn] = useState(false);
+  const [selectedPlaylistId, setSelectedPlaylistId] = useState("");
+  const [spotifyPlaylists, setSpotifyPlaylists] = useState<{id:string;name:string;images?:{url:string}[];tracks?:{total:number};owner?:{display_name:string}}[]>([]);
+  const [spotifyStatus, setSpotifyStatus] = useState("");
+  const ambient = true;
+  const [micActive, setMicActive] = useState(false);
+  const [micError, setMicError] = useState("");
+  const [brightness, setBrightness] = useState(62);
+  const [audioColour, setAudioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
+  const [tasks, setTasks] = useState(["Study AADA – Module 3", "DBMS – Revision", "Project – Model Training", "Research Paper – Reading", "Gym"]);
+  const [newTask, setNewTask] = useState("");
+  const [done, setDone] = useState<string[]>(["Study AADA – Module 3"]);
+  const [note, setNote] = useState("Check model comparison results\nUpdate literature review (2024–2026)\nPrepare PPT – Zeroth Review");
+  const [fullScreen, setFullScreen] = useState(false);
+  const audioStreamRef = useRef<MediaStream | null>(null);
+  const embedUrl = useMemo(() => toEmbedUrl(spotifyLink), [spotifyLink]);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const token = await finishSpotifyLogin() || await getSpotifyAccessToken();
+        if (!token || cancelled) return;
+        setSpotifySignedIn(true);
+        setSpotifyStatus("Loading your playlists…");
+        const items = await getSpotifyPlaylists(token);
+        if (!cancelled) {
+          setSpotifyPlaylists(items);
+          setSpotifyStatus(items.length ? "" : "No playlists were found in this Spotify account.");
+        }
+      } catch (error) {
+        if (!cancelled) {
+          setSpotifySignedIn(false);
+          setSpotifyStatus(error instanceof Error ? error.message : "Spotify sign-in failed.");
+        }
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    const updateClock = () => setLocalNow(new Date());
+    updateClock();
+    const clockId = window.setInterval(updateClock, 1000);
+    return () => window.clearInterval(clockId);
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setInterval(() => {
+      const now = new Date();
+      const date = now.toLocaleDateString("en-CA");
+      setStudyLog(old => {
+        const last = old[old.length - 1];
+        if (last && last.date === date && last.mode === mode && last.endedAt === "ACTIVE") {
+          return [...old.slice(0,-1), {...last,seconds:last.seconds+1,endedAt:"ACTIVE"}];
+        }
+        return [...old,{date,seconds:1,mode,startedAt:now.toISOString(),endedAt:"ACTIVE"}];
+      });
+      setRemaining(v => {
+        if (v <= 1) { setRunning(false); if (!dndMode && "Notification" in window && Notification.permission === "granted") new Notification("Study session complete", {body:"Your focus session has finished. Take a short break!"}); return 0; }
+        return v - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [running,dndMode,mode]);
+
+  useEffect(() => {
+    document.title = running ? `${String(Math.floor(remaining / 60)).padStart(2,"0")}:${String(remaining % 60).padStart(2,"0")} · MindWave` : "MindWave";
+  }, [remaining, running]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("study-space-data");
+      if (saved) {
+        const data = JSON.parse(saved);
+        if (Array.isArray(data.tasks)) setTasks(data.tasks);
+        if (Array.isArray(data.done)) setDone(data.done);
+        if (typeof data.note === "string") setNote(data.note);
+        if (Array.isArray(data.plans)) setPlans(data.plans);
+        if (typeof data.spotifyLink === "string") setSpotifyLink(data.spotifyLink);
+        if (typeof data.brightness === "number") setBrightness(data.brightness);
+        if (typeof data.customDuration === "number") { setCustomDuration(data.customDuration); setCustomHours(String(Math.floor(data.customDuration/60))); setCustomMinutes(String(data.customDuration%60)); }
+        if (typeof data.dndMode === "boolean") setDndMode(data.dndMode);
+        if (Array.isArray(data.selectedMobileApps)) setSelectedMobileApps(data.selectedMobileApps.filter((x:string)=>typeof x==="string"));
+        if (Array.isArray(data.studyLog)) setStudyLog(data.studyLog);
+        if (["Pomodoro","Deep Focus","Long Focus","Custom"].includes(data.mode)) setMode(data.mode);
+        if (typeof data.minutes === "number" && data.minutes > 0) setMinutes(data.minutes);
+        if (typeof data.remaining === "number" && data.remaining >= 0) setRemaining(data.remaining);
+        if (typeof data.selectedPlaylistId === "string") setSelectedPlaylistId(data.selectedPlaylistId);
+        if (Array.isArray(data.testPaper)) setTestPaper(data.testPaper);
+        if (data.testAnswers && typeof data.testAnswers === "object") setTestAnswers(data.testAnswers);
+        if (data.testResult && typeof data.testResult === "object") setTestResult(data.testResult);
+      }
+    } catch { /* Ignore invalid local browser data and use defaults. */ }
+    setDataLoaded(true);
+  }, []);
+
+  // Persist user work locally on this device. A running timer is restored paused after relaunch.
+  useEffect(() => {
+    if (!dataLoaded) return;
+    try {
+      localStorage.setItem("study-space-data", JSON.stringify({
+        tasks,done,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,
+        selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult
+      }));
+    } catch {
+      setTestError("Some changes could not be saved in this browser. Free up browser storage and try again.");
+    }
+  }, [dataLoaded,tasks,done,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult]);
+
+  // Request microphone access on launch so music-reactive lighting starts automatically.
+  // The browser still requires the user to approve microphone access.
+  useEffect(() => {
+    let disposed = false;
+    navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false})
+      .then(stream => {
+        if (disposed) { stream.getTracks().forEach(track=>track.stop()); return; }
+        audioStreamRef.current = stream;
+        setMicActive(true);
+        setMicError("");
+      })
+      .catch(() => {
+        if (!disposed) setMicError("Allow microphone access in Chrome to sync the lights with music. The lights remain on without it.");
+      });
+    return () => { disposed = true; };
+  }, []);
+
+  useEffect(() => {
+    if (!micActive || !audioStreamRef.current) return;
+    const AudioContextClass = window.AudioContext || (window as typeof window & {webkitAudioContext?: typeof AudioContext}).webkitAudioContext;
+    if (!AudioContextClass) { setMicError("Audio analysis is not supported in this browser."); setMicActive(false); return; }
+    const context = new AudioContextClass();
+    const resumeAudio = () => { if (context.state === "suspended") void context.resume(); };
+    window.addEventListener("pointerdown", resumeAudio);
+    window.addEventListener("keydown", resumeAudio);
+    resumeAudio();
+    const analyser = context.createAnalyser();
+    analyser.fftSize = 1024;
+    analyser.smoothingTimeConstant = 0.32;
+    analyser.minDecibels = -85;
+    analyser.maxDecibels = -18;
+    const source = context.createMediaStreamSource(audioStreamRef.current);
+    source.connect(analyser);
+    const bins = new Uint8Array(analyser.frequencyBinCount);
+    let frame = 0;
+    let last = 0;
+    let smoothed = 0;
+    const tick = (now: number) => {
+      if (now - last > 45) {
+        last = now;
+        analyser.getByteFrequencyData(bins);
+        const band = (a: number, b: number) => bins.slice(a,b).reduce((s,n)=>s+n,0) / Math.max(1,b-a) / 255;
+        const bass = band(1,18), mids = band(18,100), highs = band(100,300);
+        const raw = bass*.58 + mids*.27 + highs*.15;
+        smoothed = smoothed*.55 + raw*.45;
+        const energy = Math.min(1, Math.pow(smoothed, .62)*3.8);
+        const hue = Math.round((185 + bass*130 + mids*145 + highs*170 + now*.012) % 360);
+        setAudioColour({hue, hue2:(hue+75+Math.round(highs*100))%360, hue3:(hue+155+Math.round(bass*75))%360, energy});
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("pointerdown", resumeAudio); window.removeEventListener("keydown", resumeAudio); source.disconnect(); void context.close(); };
+  }, [micActive]);
+
+  useEffect(() => () => audioStreamRef.current?.getTracks().forEach(t=>t.stop()), []);
+
+  const toggleLights = async () => {
+    if (micActive) {
+      audioStreamRef.current?.getTracks().forEach(t=>t.stop());
+      audioStreamRef.current = null; setMicActive(false); setMicError(""); return;
+    }
+    try {
+      setMicError("");
+      const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+      audioStreamRef.current = stream; setMicActive(true);
+    } catch { setMicError("Microphone access was blocked. Allow access in your browser, then try again."); }
+  };
+  const setPreset = (next: Mode) => { const duration = next === "Custom" ? customDuration : presets[next]; setMode(next); setMinutes(duration); setRemaining(duration*60); setRunning(false); };
+  const enableNotifications = async () => {
+    if (!("Notification" in window)) return;
+    const permission = await Notification.requestPermission();
+    setNotificationPermission(permission);
+  };
+  const setCustomPreset = () => {
+    const total = Math.max(1,Math.min(24*60,Number(customHours||0)*60+Number(customMinutes||0)));
+    setCustomDuration(total); setMode("Custom"); setMinutes(total); setRemaining(total*60); setRunning(false);
+  };
+  const formatDuration = (seconds:number) => {
+    const h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;
+    return h ? `${h}h ${m}m ${s}s` : m ? `${m}m ${s}s` : `${s}s`;
+  };
+  const todayKey = localNow.toLocaleDateString("en-CA");
+  const todaySeconds = studyLog.filter(x=>x.date===todayKey).reduce((n,x)=>n+x.seconds,0);
+  const weekStart = new Date(localNow); weekStart.setDate(localNow.getDate()-6); weekStart.setHours(0,0,0,0);
+  const weekSeconds = studyLog.filter(x=>new Date(x.date)>=weekStart).reduce((n,x)=>n+x.seconds,0);
+  const totalSeconds = studyLog.reduce((n,x)=>n+x.seconds,0);
+  const activeDays = new Set(studyLog.filter(x=>x.seconds>0).map(x=>x.date)).size;
+  const reset = () => {setRemaining(minutes*60);setRunning(false);};
+  const addTask = () => {const value=newTask.trim();if(value){setTasks(old=>[...old,value]);setNewTask("");}};
+  const askDoubt = async () => {
+    const question = doubtInput.trim();
+    if (!question || doubtThinking) return;
+    const history = [...doubtMessages, {id:Date.now(),role:"user" as const,text:question,subject:"General"}];
+    setDoubtMessages(history);
+    setDoubtInput("");
+    setDoubtThinking(true);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({messages:history.slice(-8).map(({role,text})=>({role,text}))}),
+        signal: AbortSignal.timeout(45000)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Gemini request failed.");
+      setDoubtMessages(old=>[...old,{id:Date.now()+1,role:"assistant",text:data.answer,subject:"Gemini"}]);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Could not reach Gemini. Check that the local AI server is running.";
+      setDoubtMessages(old=>[...old,{id:Date.now()+1,role:"assistant",text:"I couldn't answer that just now. "+message,subject:"Connection issue"}]);
+    } finally {
+      setDoubtThinking(false);
+    }
+  };
+  const readImage = (file:File) => new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error(`Could not read ${file.name}`));reader.readAsDataURL(file);});
+  const generateTest = async () => {
+    if (!testFiles.length || testBusy) return;
+    setTestBusy(true);setTestError("");setTestPaper([]);setTestAnswers({});setTestResult(null);
+    try {
+      const files=await Promise.all(testFiles.map(readImage));
+      const response=await fetch("/api/self-test/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({files}),signal:AbortSignal.timeout(120000)});
+      const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not generate the question paper.");
+      if(!Array.isArray(data.questions)||data.questions.length!==10)throw new Error("The AI returned an incomplete paper. Please try again.");
+      setTestPaper(data.questions);setPage("Self Test");
+    } catch(error){setTestError(error instanceof Error?error.message:"Something went wrong. Please try again.");} finally{setTestBusy(false);}
+  };
+  const submitTest = () => {
+    const score=testPaper.reduce((sum,q,i)=>sum+(testAnswers[i]===q.correctAnswer?1:0),0);
+    const percentage=Math.round(score/testPaper.length*100);
+    const grade=percentage>=90?"A+":percentage>=80?"A":percentage>=70?"B":percentage>=60?"C":percentage>=50?"D":"Needs Improvement";
+    const performance=percentage>=90?"Outstanding mastery":percentage>=80?"Excellent understanding":percentage>=70?"Good understanding":percentage>=60?"Satisfactory progress":percentage>=50?"Developing understanding":"More revision will help";
+    const compliment=percentage>=90?"Brilliant work! Your preparation is really paying off — keep setting the bar high.":percentage>=80?"Great job! You have a strong grasp of this material. A little more practice can take you even further.":percentage>=70?"Well done! You have a good foundation. Keep practising and you’ll make that next grade.":percentage>=60?"Good effort! You’re making progress. Review the tricky areas and give it another try.":percentage>=50?"You’re on your way! Every attempt teaches you something. Revise steadily and try again.":"Don’t be discouraged. This is a starting point, not a limit. Review the explanations, strengthen the basics, and try again.";
+    setTestResult({score,percentage,grade,performance,compliment});
+  };
+  const clock = `${String(Math.floor(remaining/60)).padStart(2,"0")}:${String(remaining%60).padStart(2,"0")}`;
+  const totalStudiedLabel = formatDuration(totalSeconds);
+  const todaySessions = studyLog.filter(x=>x.date===todayKey && x.seconds>0);
+  const recentSessions = [...studyLog].filter(x=>x.seconds>0).reverse().slice(0,12);
+  const completed = done.length;
+  const cloudData = useMemo(() => ({
+    tasks,done,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,
+    selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult
+  }), [tasks,done,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult]);
+  const restoreCloudData = (data: Record<string, unknown>) => {
+    if (Array.isArray(data.tasks)) setTasks(data.tasks as string[]);
+    if (Array.isArray(data.done)) setDone(data.done as string[]);
+    if (typeof data.note === "string") setNote(data.note);
+    if (Array.isArray(data.plans)) setPlans(data.plans as {date:string;text:string}[]);
+    if (typeof data.spotifyLink === "string") setSpotifyLink(data.spotifyLink);
+    if (typeof data.brightness === "number") setBrightness(data.brightness);
+    if (typeof data.customDuration === "number") { setCustomDuration(data.customDuration); setCustomHours(String(Math.floor(data.customDuration/60))); setCustomMinutes(String(data.customDuration%60)); }
+    if (typeof data.dndMode === "boolean") setDndMode(data.dndMode);
+    if (Array.isArray(data.selectedMobileApps)) setSelectedMobileApps(data.selectedMobileApps as string[]);
+    if (Array.isArray(data.studyLog)) setStudyLog(data.studyLog as StudyEntry[]);
+    if (["Pomodoro","Deep Focus","Long Focus","Custom"].includes(String(data.mode))) setMode(data.mode as Mode);
+    if (typeof data.minutes === "number") setMinutes(data.minutes);
+    if (typeof data.remaining === "number") setRemaining(data.remaining);
+    if (typeof data.selectedPlaylistId === "string") setSelectedPlaylistId(data.selectedPlaylistId);
+    if (Array.isArray(data.testPaper)) setTestPaper(data.testPaper as TestQuestion[]);
+    if (data.testAnswers && typeof data.testAnswers === "object") setTestAnswers(data.testAnswers as Record<number,number>);
+    if (data.testResult && typeof data.testResult === "object") setTestResult(data.testResult as {score:number;percentage:number;grade:string;performance:string;compliment:string});
+    setRunning(false);
+  };
+
+  return <main className={`study-app ${ambient?"lights-on":"lights-off"} ${fullScreen?"timer-fullscreen":""}`} style={{"--glow":brightness/100,"--music-hue":audioColour.hue,"--music-hue-2":audioColour.hue2,"--music-hue-3":audioColour.hue3,"--music-energy":audioColour.energy} as CSSProperties}>
+    {showWelcome && <section className="welcome-screen" aria-label="Welcome to MindWave"><div className="welcome-orbit welcome-orbit-one"/><div className="welcome-orbit welcome-orbit-two"/><div className="welcome-glow welcome-glow-a"/><div className="welcome-glow welcome-glow-b"/><div className="welcome-content"><div className="welcome-mark"><AudioLines size={34}/><span/></div><p className="welcome-kicker">YOUR PERSONAL FOCUS UNIVERSE</p><h1>Welcome to <span>MindWave</span></h1><p className="welcome-tagline">where music meets learning <span>🎶</span></p><div className="welcome-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><button className="welcome-enter" onClick={()=>setShowWelcome(false)}>Enter MindWave <span>↗</span></button><small>Find your rhythm. Focus on what matters.</small></div><div className="welcome-bottom">MINDWAVE <span>·</span> FOCUS · FLOW · GROW</div></section>}
+    <div className="wave-field"><div className="wave wave-a"/><div className="wave wave-b"/><div className="wave wave-c"/></div>
+    <aside className="sidebar">
+      <div className="side-logo"><Layers size={30}/></div>
+      {[[Home,"Home"],[Clock3,"Timer"],[GraduationCap,"Self Test"],[CheckSquare,"Tasks"],[BookOpen,"Notes"],[CalendarDays,"Planner"],[BarChart3,"Analytics"],[Settings,"Settings"]].map(([Icon,label]:any)=><button key={label} className={page===label?"nav-item active":"nav-item"} onClick={()=>setPage(label)}><Icon size={22}/><span>{label}</span></button>)}
+      <div className="side-bottom"><Sun size={18}/></div>
+    </aside>
+    <div className="app-content">
+      <header className="topbar"><div className="brand"><div className="brand-mark"><AudioLines size={22}/></div><div><b>MindWave</b><span>Where music meets learning</span></div></div><div className="top-right"><div><b>{localNow.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}</b><span>{localNow.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric",year:"numeric"})} · {Intl.DateTimeFormat().resolvedOptions().timeZone}</span></div><span className="bell">♧</span><span className="avatar">R</span></div><CloudSync data={cloudData} onRestore={restoreCloudData}/></header>
+      <section className="dashboard">
+      {<div style={{display:page==="Home"?"":"none"}}><>
+        <section className="main-grid">
+          <article className="glass spotify-card">
+            <div className="card-title"><span className="spotify-brand">●</span><b>Spotify</b><a href="https://open.spotify.com" target="_blank" rel="noreferrer">↗</a></div>
+            {!spotifySignedIn ? <div className="spotify-signin"><p className="spotify-label">Connect your Spotify account to browse your playlists.</p><button className="spotify-signin-button" onClick={()=>beginSpotifyLogin().catch(error=>setSpotifyStatus(error instanceof Error?error.message:"Could not start Spotify sign-in."))}>Connect Spotify ↗</button></div> : <><div className="spotify-playlist-picker"><label htmlFor="spotify-playlists">Your playlists</label><select id="spotify-playlists" value={selectedPlaylistId} onChange={e=>{setSelectedPlaylistId(e.target.value);setSpotifyLink(e.target.value ? `https://open.spotify.com/playlist/${e.target.value}` : "");}}><option value="">Choose a playlist…</option>{spotifyPlaylists.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></div>{embedUrl ? <div className="spotify-home-player"><iframe title="Spotify player" src={embedUrl} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"/></div> : <div className="track-art"><div className="art-disc"><Music2 size={32}/></div><div><b>Your Spotify library</b><span>Select a playlist below</span><small>{spotifyPlaylists.length} playlists loaded</small></div></div>}</>}
+            <div className="player-line"><span/></div><div className="player-time"><span>STUDY MIX</span><span>SPOTIFY</span></div>
+            <div className="player-controls"><span>⇄</span><span>◀</span><span className="play-circle">Ⅱ</span><span>▶</span><span>↻</span></div>
+            <div className="volume-line"><span/></div><div className="playlist-label"><Music2 size={14}/> Playlists</div><div className="playlist-chips">{spotifyPlaylists.slice(0,4).map(item=><button key={item.id} className={selectedPlaylistId===item.id?"selected":""} onClick={()=>{setSelectedPlaylistId(item.id);setSpotifyLink(`https://open.spotify.com/playlist/${item.id}`);}}>{item.name}</button>)}</div>
+            <p className="tiny-note">{spotifyStatus || (spotifySignedIn ? `Showing ${spotifyPlaylists.length} playlists from your Spotify account.` : "Connect Spotify to load your personal playlists.")}</p>
+          </article>
+
+          <section className="center-stage">
+            <div className="mode-tabs">{(["Pomodoro","Deep Focus","Long Focus","Custom"] as Mode[]).map(item=><button key={item} className={mode===item?"chosen":""} onClick={()=>setPreset(item)}>{item}{item==="Custom"?` · ${customDuration}m`:""}</button>)}</div>
+            <article className="timer-card glass">
+              <div className="session-caption"><span>◈</span> {mode==="Custom"?`Custom Focus · ${minutes} min`:`Focus Session ${completed+1} / 4`} <i>{running?"LIVE":"READY"}</i></div>
+              <div className="timer-display">{clock}</div>
+              <div className="timer-bars">{Array.from({length:42},(_,i)=><i key={i} style={{height:`${8+((i*17+Math.floor((1-audioColour.energy)*9))%48)}px`}}/>)}</div>
+            </article>
+            <div className="timer-buttons"><button onClick={reset} title="Reset"><RotateCcw size={21}/></button><button className="main-play" onClick={()=>{if(remaining===0)setRemaining(minutes*60);setRunning(v=>!v)}}>{running?<Pause size={26}/>:<Play size={27} fill="currentColor"/>}</button><button onClick={()=>setPreset(mode==="Pomodoro"?"Deep Focus":mode==="Deep Focus"?"Long Focus":"Pomodoro")} title="Next mode"><Play size={20}/></button><button className="expand-button" onClick={()=>setFullScreen(v=>!v)} title="Expand"><Maximize2 size={17}/></button></div>
+          </section>
+
+          <aside className="right-column">
+            <article className="glass tasks-card"><div className="card-title"><CheckSquare size={20}/><b>Today's Tasks</b><button onClick={()=>document.getElementById("new-task")?.focus()}><Plus size={22}/></button></div><div className="task-list">{tasks.map((task,i)=><label className={done.includes(task)?"task-row task-complete":"task-row"} key={task+i}><input type="checkbox" checked={done.includes(task)} onChange={e=>setDone(old=>e.target.checked?[...old,task]:old.filter(x=>x!==task))}/><span>{task}</span><small>{i===1?"1 h":i===2?"2 h":i===3?"1 h":i===4?"1 h":""}</small></label>)}</div><div className="add-task"><input id="new-task" value={newTask} onChange={e=>setNewTask(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")addTask()}} placeholder="Add task..."/><button onClick={addTask}><Plus size={16}/></button></div></article>
+          </aside>
+        </section>
+
+        <section className="bottom-grid">
+          <article className="glass bottom-card session-plan"><div className="card-title"><Layers size={19}/><b>Session Plan</b><span className="right-arrow">›</span></div><div className="plan-options">{(["Pomodoro","Deep Focus","Long Focus"] as Mode[]).map((item,i)=><button key={item} className={mode===item?"selected":""} onClick={()=>setPreset(item)}><b>{[ "25 / 5","50 / 10","90 / 15"][i]}</b><span>{item}</span></button>)}</div></article>
+          <article className="glass bottom-card progress-card"><div className="card-title"><Activity size={19}/><b>Today's Progress</b></div><div className="progress-content"><div><b>{formatDuration(todaySeconds)}</b><span>Studied today</span></div><div className="progress-ring"><b>{Math.round(completed/Math.max(1,tasks.length)*100)}%</b></div></div></article>
+          <article className="glass bottom-card ambient-card"><div className="card-title"><AudioLines size={19}/><b>Music Sync (optional)</b><button className={micActive?"switch on":"switch"} onClick={toggleLights}><i/></button></div><div className="light-modes"><button className="active" onClick={()=>setBrightness(62)}>Music Reactive</button><button onClick={()=>setBrightness(25)}>Calm</button><button onClick={()=>setBrightness(45)}>Breathe</button></div><div className="intensity"><span><Sun size={15}/> Intensity</span><input type="range" min="10" max="100" value={brightness} onChange={e=>setBrightness(Number(e.target.value))}/></div><p className="tiny-note">{micActive?"Music sync is active":"Background lights are always on · Enable mic for music sync"}</p>{micError&&<p className="mic-error">{micError}</p>}</article>
+          <article className="glass bottom-card stats-card"><div className="card-title"><BarChart3 size={19}/><b>Study Stats</b></div><div className="stats"><div><b>🔥</b><strong>5</strong><span>Day Streak</span></div><div><b>◎</b><strong>14 h</strong><span>This Week</span></div><div><b>▦</b><strong>56 h</strong><span>This Month</span></div></div></article>
+          <article className="glass bottom-card ambient-card"><div className="card-title"><span>🔕</span><b>Do Not Disturb</b><button className={dndMode?"switch on":"switch"} onClick={()=>setDndMode(v=>!v)}><i/></button></div><p className="tiny-note">{dndMode?"DND is on · Study Space alerts are silenced.":"DND is off · Timer completion alerts are allowed."}</p><button className="outline-feature" onClick={enableNotifications} disabled={notificationPermission==="granted"}>{notificationPermission==="granted"?"Notifications allowed":notificationPermission==="denied"?"Blocked in browser":"Allow notifications"}</button></article>
+        </section>
+      </></div>}
+      {page==="__DoubtsRemoved" && <section className="feature-page doubts-page"><div className="feature-heading"><p className="eyebrow">STUDY SPACE · AI DOUBT SOLVER</p><h1>What can I help you understand?</h1><p>One place for every subject. Ask anything and explore concepts, examples and exam questions.</p></div><div className="doubts-layout"><aside className="glass doubts-subjects"><div className="doubts-panel-title"><GraduationCap size={19}/><b>Choose subject</b></div>{["Computer Networks","Data Structures","DBMS","Algorithms","Machine Learning","Artificial Intelligence","Mathematics","Operating Systems","Other"].map(subject=><button key={subject} className={doubtSubject===subject?"doubt-subject active":"doubt-subject"} onClick={()=>setDoubtSubject(subject)}>{subject}<span>›</span></button>)}<div className="doubts-side-tip"><Sparkles size={16}/><span>Tip: Include the topic and what part you find confusing.</span></div></aside><div className="glass doubts-chat"><div className="doubts-chat-head"><div className="doubts-bot-icon"><Bot size={22}/></div><div><b>Study Space AI Tutor</b><span><i/> Gemini AI tutor · all subjects</span></div><button title="Clear conversation" onClick={()=>setDoubtMessages([])}><Trash size={17}/></button></div><div className="doubts-chat-body">{doubtMessages.length===0?<div className="doubts-welcome"><div className="doubts-welcome-icon"><Sparkles size={28}/></div><h2>What are you learning today?</h2><p>Ask anything across your subjects. I’ll explain it step by step.</p><div className="doubt-suggestions">{["Explain this concept in simple terms","Give me an exam-style answer","Show a step-by-step example","Quiz me on this topic"].map(prompt=><button key={prompt} onClick={()=>setDoubtInput(prompt)}><MessageCircle size={15}/>{prompt}</button>)}</div></div>:doubtMessages.map(message=><div className={message.role==="user"?"doubt-message user":"doubt-message assistant"} key={message.id}>{message.role==="assistant"&&<div className="message-avatar"><Bot size={17}/></div>}<div className="message-content"><small>{message.role==="user"?"YOU":`STUDY SPACE AI · ${message.subject.toUpperCase()}`}</small><p>{message.text}</p></div></div>)}{doubtThinking&&<div className="doubt-message assistant"><div className="message-avatar"><Bot size={17}/></div><div className="message-content"><small>GEMINI IS THINKING</small><p>Preparing your explanation…</p></div></div>}</div><div className="doubts-composer"><div className="doubts-composer-meta"><span>ASK ANYTHING</span><span className="offline-pill">GEMINI AI</span></div><div className="doubts-input-row"><textarea value={doubtInput} onChange={e=>setDoubtInput(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();askDoubt();}}} placeholder="Ask any subject doubt..." rows={2}/><button className="primary-feature" onClick={askDoubt} disabled={!doubtInput.trim()||doubtThinking}><Send size={17}/> {doubtThinking?"Thinking…":"Ask"}</button></div><p>Enter to send · Shift + Enter for a new line · Powered by Google Gemini</p></div></div></div><p className="feature-tip">Your questions are sent to Google Gemini through your local backend. Keep your API key private.</p></section>}
+      {page==="Self Test" && <section className="feature-page self-test-page"><div className="feature-heading"><p className="eyebrow">STUDY SPACE · PERSONAL PRACTICE</p><h1>Self Test</h1><p>Upload photos of your notes, textbook pages or study material. Gemini will build a question paper from what you share.</p></div>
+        {testPaper.length===0?<div className="feature-card glass self-test-upload"><div className="self-test-upload-icon"><GraduationCap size={30}/></div><h2>Turn your study material into a test</h2><p>Choose 1–5 PDFs or clear images. PDFs are read directly; images should be sharp and uncropped.</p><label className="self-test-drop"><input type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" multiple onChange={e=>{const files=Array.from(e.target.files||[]).slice(0,5);setTestFiles(files);setTestError("");}}/><span>＋</span><b>Choose PDFs or study images</b><small>PDF, JPG, PNG or WebP · up to 5 files</small></label>{testFiles.length>0&&<div className="self-test-files">{testFiles.map((file,i)=><div key={file.name+i}><span>▧</span><b>{file.name}</b><small>{(file.size/1024/1024).toFixed(1)} MB</small><button onClick={()=>setTestFiles(old=>old.filter((_,n)=>n!==i))}>×</button></div>)}</div>}<button className="primary-feature self-test-generate" disabled={!testFiles.length||testBusy} onClick={generateTest}><Sparkles size={17}/>{testBusy?"Reading your material and creating questions…":"Generate my question paper"}</button>{testError&&<p className="self-test-error">{testError}</p>}<p className="feature-tip">Your PDFs and images are sent to your local Study Space backend and processed by Google Gemini to create the paper.</p></div>:<><div className="self-test-paper-head"><div><span className="eyebrow">YOUR GENERATED PAPER</span><h2>Knowledge check</h2><p>10 multiple-choice questions · 1 mark each · No negative marking</p></div><button className="outline-feature" onClick={()=>{setTestPaper([]);setTestAnswers({});setTestResult(null);setTestError("");}}>New paper</button></div>{testResult&&<div className="feature-card glass self-test-result"><span className="eyebrow">YOUR RESULT</span><div className="self-test-score">{testResult.percentage}%</div><h2>Grade: {testResult.grade}</h2><p><b>{testResult.score} / {testPaper.length}</b> marks · {testResult.performance}</p><div className="self-test-meter"><i style={{width:testResult.percentage+"%"}}/></div><p className="self-test-compliment">{testResult.compliment}</p></div>}<div className="self-test-questions">{testPaper.map((q,i)=><article className="feature-card glass self-test-question" key={i}><div className="self-test-question-title"><span>QUESTION {String(i+1).padStart(2,"0")}</span><small>1 MARK</small></div><h3>{q.question}</h3><div className="self-test-options">{q.options.map((option,j)=><label className={testResult?(j===q.correctAnswer?"answer-correct":testAnswers[i]===j?"answer-wrong":""):(testAnswers[i]===j?"option-selected":"")} key={j}><input type="radio" name={"question-"+i} checked={testAnswers[i]===j} disabled={!!testResult} onChange={()=>setTestAnswers(old=>({...old,[i]:j}))}/><span>{String.fromCharCode(65+j)}.</span>{option}</label>)}</div>{testResult&&<p className="self-test-explanation"><b>Correct answer: {String.fromCharCode(65+q.correctAnswer)}.</b> {q.explanation}</p>}</article>)}</div>{!testResult&&<button className="primary-feature self-test-submit" disabled={Object.keys(testAnswers).length!==testPaper.length} onClick={submitTest}>Submit answers & see my grade</button>}</>}
+      </section>}
+      {page==="Timer" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">STAY IN THE FLOW</p><h1>Focus timer</h1><p>Choose a session and protect your attention.</p></div><div className="mode-tabs">{(["Pomodoro","Deep Focus","Long Focus","Custom"] as Mode[]).map(item=><button key={item} className={mode===item?"chosen":""} onClick={()=>setPreset(item)}>{item}{item==="Custom"?` · ${customDuration}m`:""}</button>)}</div><div className="custom-timer glass"><div><b>Custom study time</b><span>Set your own focus duration</span></div><label>Hours<input type="number" min="0" max="23" value={customHours} onChange={e=>setCustomHours(e.target.value)}/></label><label>Minutes<input type="number" min="0" max="59" value={customMinutes} onChange={e=>setCustomMinutes(e.target.value)}/></label><button className="primary-feature" onClick={setCustomPreset}>Set custom timer</button></div><article className="timer-card glass"><div className="session-caption">{mode} session {mode==="Custom"?"· Your duration":""}</div><div className="timer-display">{clock}</div><div className="timer-bars">{Array.from({length:42},(_,i)=><i key={i} style={{height:`${8+((i*17)%48)}px`}}/>)}</div></article><div className="feature-actions"><button onClick={reset}><RotateCcw size={17}/> Reset</button><button className="primary-feature" onClick={()=>{if(remaining===0)setRemaining(minutes*60);setRunning(v=>!v)}}>{running?<Pause size={18}/>:<Play size={18}/>} {running?"Pause":"Start"} session</button></div><p className="feature-tip">Your selected custom duration also appears on the Home timer.</p></section>}
+      {page==="Tasks" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">PLAN YOUR WORK</p><h1>Today's tasks</h1><p>{completed} of {tasks.length} tasks completed</p></div><div className="feature-card glass"><div className="task-list large-task-list">{tasks.map((task,i)=><div className="task-row" key={task+i}><input type="checkbox" checked={done.includes(task)} onChange={e=>setDone(old=>e.target.checked?[...old,task]:old.filter(x=>x!==task))}/><span>{task}</span><button className="delete-task" title="Remove task" onClick={()=>{setTasks(old=>old.filter((_,n)=>n!==i));setDone(old=>old.filter(x=>x!==task));}}><Trash2 size={16}/></button></div>)}</div><div className="add-task feature-add"><input value={newTask} onChange={e=>setNewTask(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")addTask()}} placeholder="Add a task and press Enter"/><button onClick={addTask}><Plus size={18}/></button></div></div></section>}
+      {page==="Notes" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">CAPTURE YOUR IDEAS</p><h1>Study notes</h1><p>Your notes are saved automatically.</p></div><div className="notes-workspace"><div className="feature-card glass notes-editor"><div className="card-title"><BookOpen size={20}/><b>Quick notes</b><span className="saved-label"><Save size={14}/> Auto-saved</span></div><textarea className="large-notes" value={note} onChange={e=>setNote(e.target.value)} placeholder="Write your notes, formulas, ideas and reminders..."/></div><aside className="glass notes-mini-timer"><div className="card-title"><Clock3 size={19}/><b>Focus timer</b></div><span className="mini-mode">{mode} session</span><strong>{clock}</strong><div className="mini-timer-actions"><button onClick={reset}><RotateCcw size={15}/></button><button className="primary-feature" onClick={()=>{if(remaining===0)setRemaining(minutes*60);setRunning(v=>!v)}}>{running?<Pause size={16}/>:<Play size={16}/>} {running?"Pause":"Start"}</button></div><p className="tiny-note">Studied today: {formatDuration(todaySeconds)}</p></aside></div></section>}
+      {page==="Planner" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">MAKE TIME FOR WHAT MATTERS</p><h1>Study planner</h1><p>Build a simple day-by-day study plan.</p></div><div className="feature-card glass planner-form"><label>Plan date<input type="date" value={planDate} onChange={e=>setPlanDate(e.target.value)}/></label><label>What do you want to work on?<textarea value={planText} onChange={e=>setPlanText(e.target.value)} placeholder="Example: Revise DBMS normalization and solve 15 questions"/></label><button className="primary-feature" onClick={()=>{if(planText.trim()){setPlans(old=>[...old,{date:planDate,text:planText.trim()}]);setPlanText("");}}}><Plus size={17}/> Add to planner</button><div className="plan-list">{plans.length===0?<p className="empty-state">Your planned study sessions will appear here.</p>:plans.map((p,i)=><div className="plan-entry" key={i}><CalendarCheck size={18}/><div><b>{p.date}</b><span>{p.text}</span></div><button onClick={()=>setPlans(old=>old.filter((_,n)=>n!==i))}><Trash2 size={15}/></button></div>)}</div></div></section>}
+      {page==="Analytics" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">YOUR CONSISTENCY AT A GLANCE</p><h1>Study analytics</h1><p>Actual focus time recorded while your study timer is running.</p></div><div className="analytics-grid"><article className="glass metric-card"><Clock3/><span>Studied today</span><b>{formatDuration(todaySeconds)}</b><small>{todaySessions.length} recorded focus blocks</small></article><article className="glass metric-card"><Activity/><span>Last 7 days</span><b>{formatDuration(weekSeconds)}</b><small>Rolling 7-day total</small></article><article className="glass metric-card"><Target/><span>All-time study</span><b>{totalStudiedLabel}</b><small>{activeDays} active study days</small></article><article className="glass metric-card"><CheckSquare/><span>Task completion</span><b>{Math.round(completed/Math.max(1,tasks.length)*100)}%</b><small>{completed} completed out of {tasks.length}</small></article><article className="glass metric-card"><Clock3/><span>Current countdown</span><b>{clock}</b><small>{running?"Timer is running": "Timer is paused"}</small></article><article className="glass metric-card"><Layers/><span>Current timer</span><b>{mode}</b><small>{minutes} minute target</small></article></div><div className="feature-card glass"><h2>Today's study breakdown</h2>{todaySessions.length===0?<p className="empty-state">No study time recorded today yet. Start the focus timer to begin tracking.</p>:todaySessions.map((entry,i)=><div className="analytics-row" key={entry.startedAt+i}><span>{entry.mode}</span><b>{formatDuration(entry.seconds)}</b><small>{entry.startedAt?new Date(entry.startedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"Study block"}</small></div>)}</div><div className="feature-card glass"><h2>Recent study activity</h2>{recentSessions.length===0?<p className="empty-state">Your completed and ongoing study blocks will appear here.</p>:recentSessions.map((entry,i)=><div className="analytics-row" key={entry.startedAt+i}><span>{new Date(entry.date+"T12:00:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})} · {entry.mode}</span><b>{formatDuration(entry.seconds)}</b><small>{entry.endedAt==="ACTIVE"?"Tracked timer activity":new Date(entry.endedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</small></div>)}</div></section>}
+      {page==="Settings" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">MAKE YOUR SPACE YOURS</p><h1>Settings</h1><p>Adjust your focus environment.</p></div><div className="feature-card glass mobile-dnd-card"><div className="mobile-dnd-heading"><div><span className="eyebrow">MOBILE FOCUS BRIDGE</span><h2>Silence distracting apps</h2><p>Choose the apps you want muted during a study session. Your choices are saved on this PC.</p></div><span className="mobile-dnd-icon">◉</span></div><div className="platform-picker"><button className={mobilePlatform==="Android"?"selected":""} onClick={()=>setMobilePlatform("Android")}>Android</button><button className={mobilePlatform==="iPhone"?"selected":""} onClick={()=>setMobilePlatform("iPhone")}>iPhone</button></div><div className="mobile-app-grid">{mobileApps.map(app=><label className={selectedMobileApps.includes(app)?"mobile-app selected":"mobile-app"} key={app}><input type="checkbox" checked={selectedMobileApps.includes(app)} onChange={e=>setSelectedMobileApps(old=>e.target.checked?[...old,app]:old.filter(x=>x!==app))}/><span>{app}</span><i>{selectedMobileApps.includes(app)?"Mute":"Allow"}</i></label>)}</div><div className="mobile-dnd-footer"><span>{selectedMobileApps.length} apps selected to silence</span><button className="primary-feature" disabled>Preferences saved automatically</button></div><p className="feature-tip">{mobilePlatform==="Android"?"Android companion app will request Android Do Not Disturb access from you before activating system DND. Android applies system-level rules; it cannot independently mute only arbitrary selected apps unless supported by your phone's DND settings.":"iPhone companion will guide you to configure an Apple Focus and its allowed/silenced apps. iOS requires you to activate and authorize Focus; third-party apps cannot freely change other apps' notification settings."}</p><p className="feature-tip">Mobile DND connection: not connected yet · This selector saves your preferences but does not silence phone notifications until the companion app is installed and paired.</p></div><div className="feature-card glass settings-list"><div><div><b>Microphone music sync (optional)</b><span>Background lights stay on permanently. Enable the microphone only to react to nearby music.</span></div><button className={micActive?"switch on":"switch"} onClick={toggleLights}><i/></button></div><div><div><b>Ambient light intensity</b><span>Adjust the strength of the reactive background.</span></div><input type="range" min="10" max="100" value={brightness} onChange={e=>setBrightness(Number(e.target.value))}/></div><div><div><b>Do Not Disturb</b><span>Silence Study Space notifications while you focus. DND does not change Windows notification settings.</span></div><button className={dndMode?"switch on":"switch"} onClick={()=>setDndMode(v=>!v)}><i/></button></div><div><div><b>Browser notifications</b><span>{notificationPermission==="granted"?"Allowed · You can turn off alerts with DND.":notificationPermission==="denied"?"Blocked by browser settings. Change permission in Chrome site settings.":"Allow Study Space to notify you when a focus session ends."}</span></div><button className="outline-feature" onClick={enableNotifications} disabled={notificationPermission==="granted"}>{notificationPermission==="granted"?"Allowed":notificationPermission==="denied"?"Blocked":"Enable"}</button></div><div><div><b>Reset timer</b><span>Return the selected focus session to its starting time.</span></div><button className="outline-feature" onClick={reset}><RotateCcw size={15}/> Reset</button></div><p className="feature-tip">Microphone audio is processed locally in your browser for visual effects.</p></div></section>}
+      </section>
+      <footer>MINDWAVE <span>FOCUS DEEPLY · TAKE BREAKS · KEEP GROWING</span></footer>
+    </div>
+  </main>;
+}
+export default App;
