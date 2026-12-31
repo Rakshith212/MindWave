@@ -184,3 +184,5 @@ footer{max-width:1700px;margin:20px auto 0;color:#507080;font-size:9px;letter-sp
 .welcome-glow-a{background:#00d9f5;top:12%;left:8%}.welcome-glow-b{background:#8b63ff;right:8%;bottom:12%}
 @media(max-width:600px){.welcome-content{padding:25px 18px}.welcome-mark{width:72px;height:72px;border-radius:23px;margin-bottom:25px}.welcome-kicker{font-size:8px;letter-spacing:2.5px}.welcome-content h1{letter-spacing:-1.8px}.welcome-tagline{line-height:1.5}.welcome-wave{margin:24px 0 27px}.welcome-bottom{font-size:8px;letter-spacing:2px}}
 @media(prefers-reduced-motion:reduce){.welcome-screen:before,.welcome-mark:before,.welcome-tagline span,.welcome-wave i{animation:none}}
+@media(max-width:1024px) and (pointer:coarse){.wave{animation-duration:10s!important;filter:blur(2px) saturate(1.25)}.wave-b{animation-duration:13s!important}.wave-c{animation-duration:16s!important}.study-app:after{transition:background .45s ease;filter:saturate(1.2) brightness(calc(1 + var(--glow)*.3))}}
+@media(prefers-reduced-motion:reduce){.wave{animation:none!important}}
