@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Activity, AudioLines, BarChart3, BookOpen, CalendarDays, CheckSquare, Clock3, Home, Layers, Maximize2, Music2, Pause, Play, Plus, RotateCcw, Settings, Sun, Trash2, Target, CalendarCheck, Save, Bot, Send, Sparkles, GraduationCap, MessageCircle, Trash } from "lucide-react";
 import "./App.css";
 import { beginSpotifyLogin, finishSpotifyLogin, getSpotifyAccessToken, getSpotifyPlaylists } from "./spotifyAuth";
