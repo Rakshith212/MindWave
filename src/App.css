@@ -186,3 +186,6 @@ footer{max-width:1700px;margin:20px auto 0;color:#507080;font-size:9px;letter-sp
 @media(prefers-reduced-motion:reduce){.welcome-screen:before,.welcome-mark:before,.welcome-tagline span,.welcome-wave i{animation:none}}
 @media(max-width:1024px) and (pointer:coarse){.wave{animation-duration:10s!important;filter:blur(2px) saturate(1.25)}.wave-b{animation-duration:13s!important}.wave-c{animation-duration:16s!important}.study-app:after{transition:background .45s ease;filter:saturate(1.2) brightness(calc(1 + var(--glow)*.3))}}
 @media(prefers-reduced-motion:reduce){.wave{animation:none!important}}
+
+.study-app.lights-still .wave{animation:none!important;opacity:.62!important;filter:blur(2px) saturate(1.12)}
+.study-app.lights-still:after{transition:background .5s ease;filter:saturate(1.08) brightness(calc(1 + var(--glow)*.22))}
