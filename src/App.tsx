@@ -193,26 +193,46 @@ function App() {
     resumeAudio();
     const analyser = context.createAnalyser();
     analyser.fftSize = 1024;
-    analyser.smoothingTimeConstant = 0.32;
-    analyser.minDecibels = -85;
-    analyser.maxDecibels = -18;
+    analyser.smoothingTimeConstant = 0.82;
+    analyser.minDecibels = -72;
+    analyser.maxDecibels = -22;
     const source = context.createMediaStreamSource(audioStreamRef.current);
     source.connect(analyser);
     const bins = new Uint8Array(analyser.frequencyBinCount);
     let frame = 0;
     let last = 0;
-    let smoothed = 0;
+    let smoothedEnergy = 0.12;
+    let smoothedHue = 190;
+    let smoothedBass = 0;
+    let smoothedMids = 0;
+    let smoothedHighs = 0;
+    let lastEnergy = 0.12;
+    let lastHue = 190;
+    const band = (a: number, b: number) => {
+      let sum = 0;
+      for (let i = a; i < b; i++) sum += bins[i];
+      return sum / Math.max(1, b - a) / 255;
+    };
     const tick = (now: number) => {
-      if (now - last > 45) {
+      if (now - last >= 120) {
         last = now;
         analyser.getByteFrequencyData(bins);
-        const band = (a: number, b: number) => bins.slice(a,b).reduce((s,n)=>s+n,0) / Math.max(1,b-a) / 255;
-        const bass = band(1,18), mids = band(18,100), highs = band(100,300);
-        const raw = bass*.58 + mids*.27 + highs*.15;
-        smoothed = smoothed*.55 + raw*.45;
-        const energy = Math.min(1, Math.pow(smoothed, .62)*3.8);
-        const hue = Math.round((185 + bass*130 + mids*145 + highs*170 + now*.012) % 360);
-        setAudioColour({hue, hue2:(hue+75+Math.round(highs*100))%360, hue3:(hue+155+Math.round(bass*75))%360, energy});
+        smoothedBass = smoothedBass * 0.84 + band(1, 18) * 0.16;
+        smoothedMids = smoothedMids * 0.86 + band(18, 100) * 0.14;
+        smoothedHighs = smoothedHighs * 0.9 + band(100, 300) * 0.1;
+        const level = smoothedBass * 0.58 + smoothedMids * 0.27 + smoothedHighs * 0.15;
+        const targetEnergy = level < 0.045 ? 0.1 : Math.min(0.78, Math.pow(level, 0.72) * 2.4);
+        const energySmoothing = targetEnergy > smoothedEnergy ? 0.1 : 0.055;
+        smoothedEnergy += (targetEnergy - smoothedEnergy) * energySmoothing;
+        const targetHue = 185 + smoothedBass * 70 + smoothedMids * 45 + smoothedHighs * 25;
+        smoothedHue += (targetHue - smoothedHue) * 0.09;
+        const hue = Math.round(smoothedHue);
+        const energy = Math.round(smoothedEnergy * 100) / 100;
+        if (Math.abs(hue - lastHue) >= 1 || Math.abs(energy - lastEnergy) >= 0.02) {
+          lastHue = hue;
+          lastEnergy = energy;
+          setAudioColour({hue, hue2:(hue+75)%360, hue3:(hue+155)%360, energy});
+        }
       }
       frame = requestAnimationFrame(tick);
     };
