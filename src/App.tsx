@@ -27,7 +27,9 @@ function toEmbedUrl(value: string) {
 
 function App() {
   const [page, setPage] = useState("Home");
-  const [showWelcome, setShowWelcome] = useState(() => localStorage.getItem("mindwave-welcome-dismissed") !== "1");
+  const isInstalledApp = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & {standalone?: boolean}).standalone === true;
+  const welcomeDismissedKey = isInstalledApp ? "mindwave-installed-welcome-dismissed" : "mindwave-welcome-dismissed";
+  const [showWelcome, setShowWelcome] = useState(() => localStorage.getItem(welcomeDismissedKey) !== "1");
   const [testFiles,setTestFiles] = useState<File[]>([]);
   const [testPaper,setTestPaper] = useState<TestQuestion[]>([]);
   const [testAnswers,setTestAnswers] = useState<Record<number,number>>({});
@@ -367,7 +369,7 @@ function App() {
   };
 
   return <main className={`study-app ${ambient?"lights-on":"lights-off"} ${fullScreen?"timer-fullscreen":""}`} style={{"--glow":brightness/100,"--music-hue":audioColour.hue,"--music-hue-2":audioColour.hue2,"--music-hue-3":audioColour.hue3,"--music-energy":audioColour.energy} as CSSProperties}>
-    {showWelcome && <section className="welcome-screen" aria-label="Welcome to MindWave"><div className="welcome-orbit welcome-orbit-one"/><div className="welcome-orbit welcome-orbit-two"/><div className="welcome-glow welcome-glow-a"/><div className="welcome-glow welcome-glow-b"/><div className="welcome-content"><div className="welcome-mark"><AudioLines size={34}/><span/></div><p className="welcome-kicker">YOUR PERSONAL FOCUS UNIVERSE</p><h1>Welcome to <span>MindWave</span></h1><p className="welcome-tagline">where music meets learning <span>🎶</span></p><div className="welcome-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><button className="welcome-enter" onClick={()=>{localStorage.setItem("mindwave-welcome-dismissed","1");setShowWelcome(false);}}>Enter MindWave <span>↗</span></button><small>Find your rhythm. Focus on what matters.</small></div><div className="welcome-bottom">MINDWAVE <span>·</span> FOCUS · FLOW · GROW</div></section>}
+    {showWelcome && <section className="welcome-screen" aria-label="Welcome to MindWave"><div className="welcome-orbit welcome-orbit-one"/><div className="welcome-orbit welcome-orbit-two"/><div className="welcome-glow welcome-glow-a"/><div className="welcome-glow welcome-glow-b"/><div className="welcome-content"><div className="welcome-mark"><AudioLines size={34}/><span/></div><p className="welcome-kicker">YOUR PERSONAL FOCUS UNIVERSE</p><h1>Welcome to <span>MindWave</span></h1><p className="welcome-tagline">where music meets learning <span>🎶</span></p><div className="welcome-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><button className="welcome-enter" onClick={()=>{localStorage.setItem(welcomeDismissedKey,"1");setShowWelcome(false);}}>Enter MindWave <span>↗</span></button><small>Find your rhythm. Focus on what matters.</small></div><div className="welcome-bottom">MINDWAVE <span>·</span> FOCUS · FLOW · GROW</div></section>}
     <div className="wave-field"><div className="wave wave-a"/><div className="wave wave-b"/><div className="wave wave-c"/></div>
     <aside className="sidebar">
       <div className="side-logo"><Layers size={30}/></div>
