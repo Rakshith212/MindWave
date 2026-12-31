@@ -30,6 +30,34 @@ function App() {
   const isInstalledApp = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & {standalone?: boolean}).standalone === true;
   const welcomeDismissedKey = isInstalledApp ? "mindwave-installed-welcome-dismissed" : "mindwave-welcome-dismissed";
   const [showWelcome, setShowWelcome] = useState(() => isInstalledApp || localStorage.getItem(welcomeDismissedKey) !== "1");
+
+  useEffect(() => {
+    if (!isInstalledApp) return;
+    let leftApp = false;
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        leftApp = true;
+      } else if (leftApp) {
+        leftApp = false;
+        setShowWelcome(true);
+      }
+    };
+    const onPageHide = () => { leftApp = true; };
+    const onPageShow = () => {
+      if (leftApp) {
+        leftApp = false;
+        setShowWelcome(true);
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("pageshow", onPageShow);
+    };
+  }, [isInstalledApp]);
   const [testFiles,setTestFiles] = useState<File[]>([]);
   const [testPaper,setTestPaper] = useState<TestQuestion[]>([]);
   const [testAnswers,setTestAnswers] = useState<Record<number,number>>({});
