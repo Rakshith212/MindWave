@@ -1,3 +1,5 @@
+[Reading 388 lines from start (total: 388 lines, 0 remaining)]
+
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Activity, AudioLines, BarChart3, BookOpen, CalendarDays, CheckSquare, Clock3, Home, Layers, Maximize2, Music2, Pause, Play, Plus, RotateCcw, Settings, Sun, Trash2, Target, CalendarCheck, Save, Bot, Send, Sparkles, GraduationCap, MessageCircle, Trash } from "lucide-react";
 import "./App.css";
@@ -343,9 +345,7 @@ function App() {
           <article className="glass spotify-card">
             <div className="card-title"><span className="spotify-brand">●</span><b>Spotify</b><a href="https://open.spotify.com" target="_blank" rel="noreferrer">↗</a></div>
             {!spotifySignedIn ? <div className="spotify-signin"><p className="spotify-label">Connect your Spotify account to browse your playlists.</p><button className="spotify-signin-button" onClick={()=>beginSpotifyLogin().catch(error=>setSpotifyStatus(error instanceof Error?error.message:"Could not start Spotify sign-in."))}>Connect Spotify ↗</button></div> : <><div className="spotify-playlist-picker"><label htmlFor="spotify-playlists">Your playlists</label><select id="spotify-playlists" value={selectedPlaylistId} onChange={e=>{setSelectedPlaylistId(e.target.value);setSpotifyLink(e.target.value ? `https://open.spotify.com/playlist/${e.target.value}` : "");}}><option value="">Choose a playlist…</option>{spotifyPlaylists.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></div>{embedUrl ? <div className="spotify-home-player"><iframe title="Spotify player" src={embedUrl} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"/></div> : <div className="track-art"><div className="art-disc"><Music2 size={32}/></div><div><b>Your Spotify library</b><span>Select a playlist below</span><small>{spotifyPlaylists.length} playlists loaded</small></div></div>}</>}
-            <div className="player-line"><span/></div><div className="player-time"><span>STUDY MIX</span><span>SPOTIFY</span></div>
-            <div className="player-controls"><span>⇄</span><span>◀</span><span className="play-circle">Ⅱ</span><span>▶</span><span>↻</span></div>
-            <div className="volume-line"><span/></div><div className="playlist-label"><Music2 size={14}/> Playlists</div><div className="playlist-chips">{spotifyPlaylists.slice(0,4).map(item=><button key={item.id} className={selectedPlaylistId===item.id?"selected":""} onClick={()=>{setSelectedPlaylistId(item.id);setSpotifyLink(`https://open.spotify.com/playlist/${item.id}`);}}>{item.name}</button>)}</div>
+            <div className="playlist-label"><Music2 size={14}/> Playlists</div><div className="playlist-chips">{spotifyPlaylists.slice(0,4).map(item=><button key={item.id} className={selectedPlaylistId===item.id?"selected":""} onClick={()=>{setSelectedPlaylistId(item.id);setSpotifyLink(`https://open.spotify.com/playlist/${item.id}`);}}>{item.name}</button>)}</div>
             <p className="tiny-note">{spotifyStatus || (spotifySignedIn ? `Showing ${spotifyPlaylists.length} playlists from your Spotify account.` : "Connect Spotify to load your personal playlists.")}</p>
           </article>
 
@@ -388,3 +388,5 @@ function App() {
   </main>;
 }
 export default App;
+
+[executed on device: Rakshith (70a7d295-88ee-406f-ac83-5a7110d4c32a)]
