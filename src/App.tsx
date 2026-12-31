@@ -8,6 +8,11 @@ type Mode = "Pomodoro" | "Deep Focus" | "Long Focus" | "Custom";
 type StudyEntry = {date:string;seconds:number;mode:string;startedAt:string;endedAt:string};
 type DoubtMessage = {id:number;role:"user"|"assistant";text:string;subject:string};
 type TestQuestion = {question:string;options:string[];correctAnswer:number;explanation:string};
+const sampleTaskNames = new Set(["Study AADA – Module 3", "DBMS – Revision", "Project – Model Training", "Research Paper – Reading", "Gym"]);
+const sampleNotes = "Check model comparison results\nUpdate literature review (2024–2026)\nPrepare PPT – Zeroth Review";
+const cleanSavedTasks = (value: unknown): string[] => Array.isArray(value) ? value.filter((task): task is string => typeof task === "string" && !sampleTaskNames.has(task)) : [];
+const cleanSavedNotes = (value: unknown): string => typeof value === "string" && value !== sampleNotes ? value : "";
+const localDateValue = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
 const presets: Record<Mode, number> = { Pomodoro: 25, "Deep Focus": 50, "Long Focus": 90, Custom: 60 };
 
 function toEmbedUrl(value: string) {
@@ -34,7 +39,7 @@ function App() {
   const [doubtMessages, setDoubtMessages] = useState<DoubtMessage[]>([]);
   const [doubtThinking, setDoubtThinking] = useState(false);
   const [localNow, setLocalNow] = useState(() => new Date());
-  const [planDate, setPlanDate] = useState(new Date().toISOString().slice(0,10));
+  const [planDate, setPlanDate] = useState(() => localDateValue(new Date()));
   const [planText, setPlanText] = useState("");
   const [plans, setPlans] = useState<{date:string,text:string}[]>([]);
   const [dataLoaded, setDataLoaded] = useState(false);
@@ -61,10 +66,10 @@ function App() {
   const [micError, setMicError] = useState("");
   const [brightness, setBrightness] = useState(62);
   const [audioColour, setAudioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
-  const [tasks, setTasks] = useState(["Study AADA – Module 3", "DBMS – Revision", "Project – Model Training", "Research Paper – Reading", "Gym"]);
+  const [tasks, setTasks] = useState<string[]>([]);
   const [newTask, setNewTask] = useState("");
-  const [done, setDone] = useState<string[]>(["Study AADA – Module 3"]);
-  const [note, setNote] = useState("Check model comparison results\nUpdate literature review (2024–2026)\nPrepare PPT – Zeroth Review");
+  const [done, setDone] = useState<string[]>([]);
+  const [note, setNote] = useState("");
   const [fullScreen, setFullScreen] = useState(false);
   const audioStreamRef = useRef<MediaStream | null>(null);
   const embedUrl = useMemo(() => toEmbedUrl(spotifyLink), [spotifyLink]);
@@ -102,6 +107,18 @@ function App() {
   }, []);
 
   useEffect(() => {
+    let lastLocalDay = localDateValue(new Date());
+    const dateId = window.setInterval(() => {
+      const nextLocalDay = localDateValue(new Date());
+      if (nextLocalDay !== lastLocalDay) {
+        setPlanDate(current => current === lastLocalDay ? nextLocalDay : current);
+        lastLocalDay = nextLocalDay;
+      }
+    }, 60_000);
+    return () => window.clearInterval(dateId);
+  }, []);
+
+  useEffect(() => {
     if (!running) return;
     const id = window.setInterval(() => {
       const now = new Date();
@@ -130,9 +147,9 @@ function App() {
       const saved = localStorage.getItem("study-space-data");
       if (saved) {
         const data = JSON.parse(saved);
-        if (Array.isArray(data.tasks)) setTasks(data.tasks);
-        if (Array.isArray(data.done)) setDone(data.done);
-        if (typeof data.note === "string") setNote(data.note);
+        if (Array.isArray(data.tasks)) setTasks(cleanSavedTasks(data.tasks));
+        if (Array.isArray(data.done)) setDone(cleanSavedTasks(data.done));
+        if (typeof data.note === "string") setNote(cleanSavedNotes(data.note));
         if (Array.isArray(data.plans)) setPlans(data.plans);
         if (typeof data.spotifyLink === "string") setSpotifyLink(data.spotifyLink);
         if (typeof data.brightness === "number") setBrightness(data.brightness);
@@ -329,9 +346,9 @@ function App() {
     selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult
   }), [tasks,done,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult]);
   const restoreCloudData = (data: Record<string, unknown>) => {
-    if (Array.isArray(data.tasks)) setTasks(data.tasks as string[]);
-    if (Array.isArray(data.done)) setDone(data.done as string[]);
-    if (typeof data.note === "string") setNote(data.note);
+    if (Array.isArray(data.tasks)) setTasks(cleanSavedTasks(data.tasks));
+    if (Array.isArray(data.done)) setDone(cleanSavedTasks(data.done));
+    if (typeof data.note === "string") setNote(cleanSavedNotes(data.note));
     if (Array.isArray(data.plans)) setPlans(data.plans as {date:string;text:string}[]);
     if (typeof data.spotifyLink === "string") setSpotifyLink(data.spotifyLink);
     if (typeof data.brightness === "number") setBrightness(data.brightness);
@@ -397,7 +414,7 @@ function App() {
         {testPaper.length===0?<div className="feature-card glass self-test-upload"><div className="self-test-upload-icon"><GraduationCap size={30}/></div><h2>Turn your study material into a test</h2><p>Choose 1–5 PDFs or clear images. PDFs are read directly; images should be sharp and uncropped.</p><label className="self-test-drop"><input type="file" accept="image/png,image/jpeg,image/webp,application/pdf,.pdf" multiple onChange={e=>{const files=Array.from(e.target.files||[]).slice(0,5);setTestFiles(files);setTestError("");}}/><span>＋</span><b>Choose PDFs or study images</b><small>PDF, JPG, PNG or WebP · up to 5 files</small></label>{testFiles.length>0&&<div className="self-test-files">{testFiles.map((file,i)=><div key={file.name+i}><span>▧</span><b>{file.name}</b><small>{(file.size/1024/1024).toFixed(1)} MB</small><button onClick={()=>setTestFiles(old=>old.filter((_,n)=>n!==i))}>×</button></div>)}</div>}<button className="primary-feature self-test-generate" disabled={!testFiles.length||testBusy} onClick={generateTest}><Sparkles size={17}/>{testBusy?"Reading your material and creating questions…":"Generate my question paper"}</button>{testError&&<p className="self-test-error">{testError}</p>}<p className="feature-tip">Your PDFs and images are sent to your local Study Space backend and processed by Google Gemini to create the paper.</p></div>:<><div className="self-test-paper-head"><div><span className="eyebrow">YOUR GENERATED PAPER</span><h2>Knowledge check</h2><p>10 multiple-choice questions · 1 mark each · No negative marking</p></div><button className="outline-feature" onClick={()=>{setTestPaper([]);setTestAnswers({});setTestResult(null);setTestError("");}}>New paper</button></div>{testResult&&<div className="feature-card glass self-test-result"><span className="eyebrow">YOUR RESULT</span><div className="self-test-score">{testResult.percentage}%</div><h2>Grade: {testResult.grade}</h2><p><b>{testResult.score} / {testPaper.length}</b> marks · {testResult.performance}</p><div className="self-test-meter"><i style={{width:testResult.percentage+"%"}}/></div><p className="self-test-compliment">{testResult.compliment}</p></div>}<div className="self-test-questions">{testPaper.map((q,i)=><article className="feature-card glass self-test-question" key={i}><div className="self-test-question-title"><span>QUESTION {String(i+1).padStart(2,"0")}</span><small>1 MARK</small></div><h3>{q.question}</h3><div className="self-test-options">{q.options.map((option,j)=><label className={testResult?(j===q.correctAnswer?"answer-correct":testAnswers[i]===j?"answer-wrong":""):(testAnswers[i]===j?"option-selected":"")} key={j}><input type="radio" name={"question-"+i} checked={testAnswers[i]===j} disabled={!!testResult} onChange={()=>setTestAnswers(old=>({...old,[i]:j}))}/><span>{String.fromCharCode(65+j)}.</span>{option}</label>)}</div>{testResult&&<p className="self-test-explanation"><b>Correct answer: {String.fromCharCode(65+q.correctAnswer)}.</b> {q.explanation}</p>}</article>)}</div>{!testResult&&<button className="primary-feature self-test-submit" disabled={Object.keys(testAnswers).length!==testPaper.length} onClick={submitTest}>Submit answers & see my grade</button>}</>}
       </section>}
       {page==="Timer" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">STAY IN THE FLOW</p><h1>Focus timer</h1><p>Choose a session and protect your attention.</p></div><div className="mode-tabs">{(["Pomodoro","Deep Focus","Long Focus","Custom"] as Mode[]).map(item=><button key={item} className={mode===item?"chosen":""} onClick={()=>setPreset(item)}>{item}{item==="Custom"?` · ${customDuration}m`:""}</button>)}</div><div className="custom-timer glass"><div><b>Custom study time</b><span>Set your own focus duration</span></div><label>Hours<input type="number" min="0" max="23" value={customHours} onChange={e=>setCustomHours(e.target.value)}/></label><label>Minutes<input type="number" min="0" max="59" value={customMinutes} onChange={e=>setCustomMinutes(e.target.value)}/></label><button className="primary-feature" onClick={setCustomPreset}>Set custom timer</button></div><article className="timer-card glass"><div className="session-caption">{mode} session {mode==="Custom"?"· Your duration":""}</div><div className="timer-display">{clock}</div><div className="timer-bars">{Array.from({length:42},(_,i)=><i key={i} style={{height:`${8+((i*17)%48)}px`}}/>)}</div></article><div className="feature-actions"><button onClick={reset}><RotateCcw size={17}/> Reset</button><button className="primary-feature" onClick={()=>{if(remaining===0)setRemaining(minutes*60);setRunning(v=>!v)}}>{running?<Pause size={18}/>:<Play size={18}/>} {running?"Pause":"Start"} session</button></div><p className="feature-tip">Your selected custom duration also appears on the Home timer.</p></section>}
-      {page==="Tasks" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">PLAN YOUR WORK</p><h1>Today's tasks</h1><p>{completed} of {tasks.length} tasks completed</p></div><div className="feature-card glass"><div className="task-list large-task-list">{tasks.map((task,i)=><div className="task-row" key={task+i}><input type="checkbox" checked={done.includes(task)} onChange={e=>setDone(old=>e.target.checked?[...old,task]:old.filter(x=>x!==task))}/><span>{task}</span><button className="delete-task" title="Remove task" onClick={()=>{setTasks(old=>old.filter((_,n)=>n!==i));setDone(old=>old.filter(x=>x!==task));}}><Trash2 size={16}/></button></div>)}</div><div className="add-task feature-add"><input value={newTask} onChange={e=>setNewTask(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")addTask()}} placeholder="Add a task and press Enter"/><button onClick={addTask}><Plus size={18}/></button></div></div></section>}
+      {page==="Tasks" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">PLAN YOUR WORK</p><h1>Today's tasks</h1><p>{tasks.length ? `${completed} of ${tasks.length} tasks completed` : "Add the tasks you want to work on."}</p></div><div className="feature-card glass"><div className="task-list large-task-list">{tasks.map((task,i)=><div className="task-row" key={task+i}><input type="checkbox" checked={done.includes(task)} onChange={e=>setDone(old=>e.target.checked?[...old,task]:old.filter(x=>x!==task))}/><span>{task}</span><button className="delete-task" title="Remove task" onClick={()=>{setTasks(old=>old.filter((_,n)=>n!==i));setDone(old=>old.filter(x=>x!==task));}}><Trash2 size={16}/></button></div>)}</div><div className="add-task feature-add"><input value={newTask} onChange={e=>setNewTask(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")addTask()}} placeholder="Add a task and press Enter"/><button onClick={addTask}><Plus size={18}/></button></div></div></section>}
       {page==="Notes" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">CAPTURE YOUR IDEAS</p><h1>Study notes</h1><p>Your notes are saved automatically.</p></div><div className="notes-workspace"><div className="feature-card glass notes-editor"><div className="card-title"><BookOpen size={20}/><b>Quick notes</b><span className="saved-label"><Save size={14}/> Auto-saved</span></div><textarea className="large-notes" value={note} onChange={e=>setNote(e.target.value)} placeholder="Write your notes, formulas, ideas and reminders..."/></div><aside className="glass notes-mini-timer"><div className="card-title"><Clock3 size={19}/><b>Focus timer</b></div><span className="mini-mode">{mode} session</span><strong>{clock}</strong><div className="mini-timer-actions"><button onClick={reset}><RotateCcw size={15}/></button><button className="primary-feature" onClick={()=>{if(remaining===0)setRemaining(minutes*60);setRunning(v=>!v)}}>{running?<Pause size={16}/>:<Play size={16}/>} {running?"Pause":"Start"}</button></div><p className="tiny-note">Studied today: {formatDuration(todaySeconds)}</p></aside></div></section>}
       {page==="Planner" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">MAKE TIME FOR WHAT MATTERS</p><h1>Study planner</h1><p>Build a simple day-by-day study plan.</p></div><div className="feature-card glass planner-form"><label>Plan date<input type="date" value={planDate} onChange={e=>setPlanDate(e.target.value)}/></label><label>What do you want to work on?<textarea value={planText} onChange={e=>setPlanText(e.target.value)} placeholder="Example: Revise DBMS normalization and solve 15 questions"/></label><button className="primary-feature" onClick={()=>{if(planText.trim()){setPlans(old=>[...old,{date:planDate,text:planText.trim()}]);setPlanText("");}}}><Plus size={17}/> Add to planner</button><div className="plan-list">{plans.length===0?<p className="empty-state">Your planned study sessions will appear here.</p>:plans.map((p,i)=><div className="plan-entry" key={i}><CalendarCheck size={18}/><div><b>{p.date}</b><span>{p.text}</span></div><button onClick={()=>setPlans(old=>old.filter((_,n)=>n!==i))}><Trash2 size={15}/></button></div>)}</div></div></section>}
       {page==="Analytics" && <section className="feature-page"><div className="feature-heading"><p className="eyebrow">YOUR CONSISTENCY AT A GLANCE</p><h1>Study analytics</h1><p>Actual focus time recorded while your study timer is running.</p></div><div className="analytics-grid"><article className="glass metric-card"><Clock3/><span>Studied today</span><b>{formatDuration(todaySeconds)}</b><small>{todaySessions.length} recorded focus blocks</small></article><article className="glass metric-card"><Activity/><span>Last 7 days</span><b>{formatDuration(weekSeconds)}</b><small>Rolling 7-day total</small></article><article className="glass metric-card"><Target/><span>All-time study</span><b>{totalStudiedLabel}</b><small>{activeDays} active study days</small></article><article className="glass metric-card"><CheckSquare/><span>Task completion</span><b>{Math.round(completed/Math.max(1,tasks.length)*100)}%</b><small>{completed} completed out of {tasks.length}</small></article><article className="glass metric-card"><Clock3/><span>Current countdown</span><b>{clock}</b><small>{running?"Timer is running": "Timer is paused"}</small></article><article className="glass metric-card"><Layers/><span>Current timer</span><b>{mode}</b><small>{minutes} minute target</small></article></div><div className="feature-card glass"><h2>Today's study breakdown</h2>{todaySessions.length===0?<p className="empty-state">No study time recorded today yet. Start the focus timer to begin tracking.</p>:todaySessions.map((entry,i)=><div className="analytics-row" key={entry.startedAt+i}><span>{entry.mode}</span><b>{formatDuration(entry.seconds)}</b><small>{entry.startedAt?new Date(entry.startedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):"Study block"}</small></div>)}</div><div className="feature-card glass"><h2>Recent study activity</h2>{recentSessions.length===0?<p className="empty-state">Your completed and ongoing study blocks will appear here.</p>:recentSessions.map((entry,i)=><div className="analytics-row" key={entry.startedAt+i}><span>{new Date(entry.date+"T12:00:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})} · {entry.mode}</span><b>{formatDuration(entry.seconds)}</b><small>{entry.endedAt==="ACTIVE"?"Tracked timer activity":new Date(entry.endedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</small></div>)}</div></section>}
