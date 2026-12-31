@@ -1,6 +1,5 @@
-[Reading 388 lines from start (total: 388 lines, 0 remaining)]
-
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Activity, AudioLines, BarChart3, BookOpen, CalendarDays, CheckSquare, Clock3, Home, Layers, Maximize2, Music2, Pause, Play, Plus, RotateCcw, Settings, Sun, Trash2, Target, CalendarCheck, Save, Bot, Send, Sparkles, GraduationCap, MessageCircle, Trash } from "lucide-react";
 import "./App.css";
 import { beginSpotifyLogin, finishSpotifyLogin, getSpotifyAccessToken, getSpotifyPlaylists } from "./spotifyAuth";
@@ -388,5 +387,3 @@ function App() {
   </main>;
 }
 export default App;
-
-[executed on device: Rakshith (70a7d295-88ee-406f-ac83-5a7110d4c32a)]
