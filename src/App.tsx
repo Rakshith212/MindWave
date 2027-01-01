@@ -281,9 +281,9 @@ function App() {
         // Blend several recognisable families: blue, teal, cyan, green, amber and magenta.
         // Colour is derived ONLY from the live frequency balance and beat transient.
         // No clock/time-based hue animation: silence or steady sound cannot cause colour cycling.
-        const hue = Math.round(205 - bassShare * 32 + midShare * 18 + trebleShare * 78);
-        const hue2 = Math.round(145 + bassShare * 42 - midShare * 18 + trebleShare * 132);
-        const hue3 = Math.round(265 + bassShare * 22 - midShare * 48 + trebleShare * 74);
+        const hue = Math.round(bassShare * 205 + midShare * 135 + trebleShare * 292);
+        const hue2 = Math.round(hue + 72);
+        const hue3 = Math.round(hue + 148);
         const visibleEnergy = Math.min(.42, Math.max(.045, energy));
         setAudioColour({hue:((hue%360)+360)%360, hue2:((hue2%360)+360)%360, hue3:((hue3%360)+360)%360, energy:visibleEnergy});
       }
