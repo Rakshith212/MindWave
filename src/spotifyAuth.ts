@@ -1,9 +1,9 @@
 const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID as string;
 const REDIRECT_URI = (import.meta.env.VITE_SPOTIFY_REDIRECT_URI as string | undefined)?.trim() || `${window.location.origin}/`;
-const SCOPES = "playlist-read-private playlist-read-collaborative user-read-private";
+const SCOPES = "playlist-read-private playlist-read-collaborative user-read-private streaming user-modify-playback-state user-read-playback-state";
 const VERIFIER_KEY = "studyspace_spotify_verifier";
 const STATE_KEY = "studyspace_spotify_state";
-const TOKEN_KEY = "studyspace_spotify_tokens";
+const TOKEN_KEY = "mindwave_spotify_tokens_v2";
 type StoredTokens = { access_token: string; refresh_token: string; expires_at: number };
 let finishPromise: Promise<string | null> | null = null;
 function saveTokens(data: {access_token:string;refresh_token?:string;expires_in?:number}) {

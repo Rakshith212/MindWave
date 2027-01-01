@@ -3,6 +3,7 @@ import { Activity, AudioLines, BarChart3, BookOpen, CalendarDays, CheckSquare, C
 import "./App.css";
 import { beginSpotifyLogin, finishSpotifyLogin, getSpotifyAccessToken, getSpotifyPlaylists } from "./spotifyAuth";
 import CloudSync from "./CloudSync";
+import SpotifyPlayer from "./SpotifyPlayer";
 
 type Mode = "Pomodoro" | "Deep Focus" | "Long Focus" | "Custom";
 type StudyEntry = {date:string;seconds:number;mode:string;startedAt:string;endedAt:string};
@@ -28,16 +29,6 @@ function blendLightPalette(weights: number[]): string {
   return [0, 1, 2].map(channel => Math.round(
     lightPalette.reduce((sum, color, index) => sum + color[channel] * weights[index], 0) / total
   )).join(",");
-}
-
-function toSpotifyOpenUrl(value: string) {
-  try {
-    const url = new URL(value.trim());
-    if (!["open.spotify.com", "www.open.spotify.com"].includes(url.hostname)) return "";
-    const parts = url.pathname.split("/").filter(Boolean);
-    if (parts.length < 2 || !["playlist", "track", "album", "episode", "show"].includes(parts[0])) return "";
-    return `https://open.spotify.com/${parts[0]}/${parts[1]}`;
-  } catch { return ""; }
 }
 
 function App() {
@@ -113,7 +104,6 @@ function App() {
   const [note, setNote] = useState("");
   const [fullScreen, setFullScreen] = useState(false);
   const audioStreamRef = useRef<MediaStream | null>(null);
-  const spotifyOpenUrl = useMemo(() => toSpotifyOpenUrl(spotifyLink), [spotifyLink]);
 
   useEffect(() => {
     let cancelled = false;
@@ -462,7 +452,7 @@ function App() {
         <section className="main-grid">
           <article className="glass spotify-card">
             <div className="card-title"><span className="spotify-brand">●</span><b>Spotify</b><a href="https://open.spotify.com" target="_blank" rel="noreferrer">↗</a></div>
-            {!spotifySignedIn ? <div className="spotify-signin"><p className="spotify-label">Connect your Spotify account to browse your playlists.</p><button className="spotify-signin-button" onClick={()=>beginSpotifyLogin().catch(error=>setSpotifyStatus(error instanceof Error?error.message:"Could not start Spotify sign-in."))}>Connect Spotify ↗</button></div> : <><div className="spotify-playlist-picker"><label htmlFor="spotify-playlists">Your playlists</label><select id="spotify-playlists" value={selectedPlaylistId} onChange={e=>{setSelectedPlaylistId(e.target.value);setSpotifyLink(e.target.value ? `https://open.spotify.com/playlist/${e.target.value}` : "");}}><option value="">Choose a playlist…</option>{spotifyPlaylists.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></div>{spotifyOpenUrl ? <><div className="track-art"><div className="art-disc"><Music2 size={32}/></div><div><b>Ready to listen?</b><span>Open Spotify for full-length playback.</span><small>Your selected playlist will open in your Spotify app or browser.</small></div></div><a className="spotify-open-link" href={spotifyOpenUrl} target="_blank" rel="noreferrer">Play in Spotify ↗</a></> : <div className="track-art"><div className="art-disc"><Music2 size={32}/></div><div><b>Your Spotify library</b><span>Select a playlist below</span><small>{spotifyPlaylists.length} playlists loaded</small></div></div>}</>}
+            {!spotifySignedIn ? <div className="spotify-signin"><p className="spotify-label">Connect your Spotify account to browse your playlists.</p><button className="spotify-signin-button" onClick={()=>beginSpotifyLogin().catch(error=>setSpotifyStatus(error instanceof Error?error.message:"Could not start Spotify sign-in."))}>Connect Spotify ↗</button></div> : <><div className="spotify-playlist-picker"><label htmlFor="spotify-playlists">Your playlists</label><select id="spotify-playlists" value={selectedPlaylistId} onChange={e=>{setSelectedPlaylistId(e.target.value);setSpotifyLink(e.target.value ? `https://open.spotify.com/playlist/${e.target.value}` : "");}}><option value="">Choose a playlist…</option>{spotifyPlaylists.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></div>{selectedPlaylistId ? <SpotifyPlayer playlistId={selectedPlaylistId} /> : <div className="track-art"><div className="art-disc"><Music2 size={32}/></div><div><b>Your Spotify library</b><span>Select a playlist below</span><small>{spotifyPlaylists.length} playlists loaded</small></div></div>}</>}
             <div className="playlist-label"><Music2 size={14}/> Playlists</div><div className="playlist-chips">{spotifyPlaylists.slice(0,4).map(item=><button key={item.id} className={selectedPlaylistId===item.id?"selected":""} onClick={()=>{setSelectedPlaylistId(item.id);setSpotifyLink(`https://open.spotify.com/playlist/${item.id}`);}}>{item.name}</button>)}</div>
             <p className="tiny-note">{spotifyStatus || (spotifySignedIn ? `Showing ${spotifyPlaylists.length} playlists from your Spotify account.` : "Connect Spotify to load your personal playlists.")}</p>
           </article>
