@@ -189,3 +189,9 @@ footer{max-width:1700px;margin:20px auto 0;color:#507080;font-size:9px;letter-sp
 
 .study-app.lights-still .wave{animation:none!important;opacity:.62!important;filter:blur(2px) saturate(1.12)}
 .study-app.lights-still:after{transition:background .5s ease;filter:saturate(1.08) brightness(calc(1 + var(--glow)*.22))}
+
+.timer-fullscreen .timer-page{position:fixed;inset:0;z-index:30;width:100vw;max-width:none;min-height:100vh;margin:0;padding:clamp(18px,4vw,56px);display:flex!important;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 70% 42%,#062334 0%,#03121c 42%,#02080f 82%)}
+.timer-fullscreen .timer-page .feature-heading,.timer-fullscreen .timer-page>.mode-tabs,.timer-fullscreen .timer-page>.custom-timer,.timer-fullscreen .timer-page>.feature-tip{display:none}
+.timer-fullscreen .timer-page .timer-card{width:100%;max-width:none;height:55vh;margin:0}
+.timer-fullscreen .timer-page .timer-display{font-size:clamp(86px,16vw,190px)}
+.timer-fullscreen .timer-page .feature-actions{margin-top:20px;flex-wrap:wrap}
