@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { Music2, Pause, Play, SkipBack, SkipForward } from "lucide-react";
+import { Music2, Pause, Play, Shuffle, SkipBack, SkipForward } from "lucide-react";
 import { getSpotifyAccessToken } from "./spotifyAuth";
 
 type Track = { name: string; artists: { name: string }[]; album?: { images?: { url: string }[] } };
-type PlaybackState = { paused: boolean; track_window: { current_track: Track } };
+type PlaybackState = { paused: boolean; shuffle?: boolean; track_window: { current_track: Track } };
 type SpotifySdkPlayer = {
   addListener: (event: string, callback: (payload: unknown) => void) => boolean;
   connect: () => Promise<boolean>;
@@ -50,6 +50,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
   const playerRef = useRef<SpotifySdkPlayer | null>(null);
   const [deviceId, setDeviceId] = useState("");
   const [paused, setPaused] = useState(true);
+  const [shuffleOn, setShuffleOn] = useState(false);
   const [track, setTrack] = useState<Track | null>(null);
   const [playingPlaylistId, setPlayingPlaylistId] = useState("");
   const [status, setStatus] = useState("Connecting the MindWave player to Spotify…");
@@ -164,6 +165,24 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
     catch { setStatus("Spotify could not apply that playback control. Try again."); }
   };
 
+  const toggleShuffle = async () => {
+    if (!deviceId) return;
+    const nextState = !shuffleOn;
+    try {
+      const token = await getSpotifyAccessToken();
+      if (!token) throw new Error("Reconnect Spotify to change shuffle.");
+      const response = await fetch(`https://api.spotify.com/v1/me/player/shuffle?state=${nextState}&device_id=${encodeURIComponent(deviceId)}`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!response.ok) throw new Error(`Spotify couldn't change shuffle (HTTP ${response.status}).`);
+      setShuffleOn(nextState);
+      setStatus(nextState ? "Shuffle is on." : "Shuffle is off. Playlist order is active.");
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Spotify couldn't change shuffle.");
+    }
+  };
+
   return <div className="mindwave-spotify-player" aria-label="Spotify player inside MindWave">
     <div className="mindwave-player-now">
       {track?.album?.images?.[0]?.url ? <img src={track.album.images[0].url} alt="" /> : <div className="mindwave-player-art"><Music2 size={22}/></div>}
@@ -171,10 +190,11 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
     </div>
     <div className="mindwave-player-controls">
       <button type="button" aria-label="Previous track" disabled={!deviceId || busy} onClick={() => void runControl("previousTrack")}><SkipBack size={18}/></button>
+      <button type="button" className={shuffleOn ? "mindwave-player-shuffle is-on" : "mindwave-player-shuffle"} aria-label={shuffleOn ? "Turn shuffle off" : "Turn shuffle on"} aria-pressed={shuffleOn} disabled={!deviceId || busy} onClick={() => void toggleShuffle()} title={shuffleOn ? "Shuffle is on" : "Shuffle is off"}><Shuffle size={17}/></button>
       <button type="button" className="mindwave-player-main" disabled={!deviceId || busy} onClick={playingPlaylistId === playlistId && !paused ? () => void runControl("togglePlay") : () => void startPlaylist()} aria-label={playingPlaylistId === playlistId && !paused ? "Pause" : "Play"}>{playingPlaylistId === playlistId && !paused ? <Pause size={19} fill="currentColor"/> : <Play size={19} fill="currentColor"/>}</button>
       <button type="button" aria-label="Next track" disabled={!deviceId || busy} onClick={() => void runControl("nextTrack")}><SkipForward size={18}/></button>
       <button type="button" className="mindwave-player-start" disabled={!deviceId || busy} onClick={() => void startPlaylist()}>{busy ? "Starting…" : "Play playlist"}</button>
     </div>
-    <p className="mindwave-player-status" role="status">{status}</p>
+    <p className="mindwave-player-status" role="status>{status} · Shuffle {shuffleOn ? "on" : "off"}</p>
   </div>;
 }
