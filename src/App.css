@@ -2886,3 +2886,134 @@ input,select,textarea{accent-color:#58e7ce}
 @media(prefers-reduced-motion:reduce){
   .study-app .timer-card:before,.study-app .timer-card:after{animation:none!important}
 }
+
+
+/* Reference-matched monochrome spotlight stage. Only the timer surface is restyled. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:#030303!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding-top:clamp(100px,14vh,170px)!important;
+}
+.study-app .timer-card .ocean-wave-layer{display:none!important}
+.study-app .timer-card .spotlight-fixture{
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+}
+.study-app .timer-card .spotlight-lamp{
+  position:absolute!important;
+  z-index:4!important;
+  top:-2px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:clamp(130px,17vw,230px)!important;
+  height:clamp(28px,4.2vw,58px)!important;
+  border-radius:0 0 50% 50%!important;
+  background:linear-gradient(180deg,#08090b 0%,#17191d 58%,#030303 100%)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-top:0!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.8),inset 0 -2px 5px rgba(255,255,255,.08)!important;
+}
+.study-app .timer-card .spotlight-lamp:after{
+  content:""!important;
+  position:absolute!important;
+  left:8%!important;right:8%!important;bottom:-5px!important;
+  height:12px!important;border-radius:50%!important;
+  background:#f5f6f8!important;
+  box-shadow:0 0 12px 4px rgba(255,255,255,.72),0 0 42px 14px rgba(235,240,255,.32)!important;
+}
+.study-app .timer-card .spotlight-beam{
+  position:absolute!important;
+  z-index:1!important;
+  top:clamp(24px,4vw,54px)!important;
+  left:50%!important;
+  width:min(76%,760px)!important;
+  height:76%!important;
+  transform:translateX(-50%)!important;
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(245,247,255,.13) 34%,rgba(225,230,242,.055) 72%,transparent 100%)!important;
+  filter:blur(17px)!important;
+  transform-origin:top center!important;
+  animation:mw-real-spotlight 5.4s ease-in-out infinite!important;
+}
+.study-app .timer-card .spotlight-pool{
+  position:absolute!important;
+  z-index:2!important;
+  left:50%!important;
+  bottom:9%!important;
+  width:min(76%,760px)!important;
+  height:15%!important;
+  transform:translateX(-50%)!important;
+  border-radius:50%!important;
+  background:radial-gradient(ellipse,rgba(255,255,255,.48) 0%,rgba(232,237,247,.22) 26%,rgba(210,220,235,.08) 48%,transparent 73%)!important;
+  filter:blur(13px)!important;
+  animation:mw-spotlight-pool 4.8s ease-in-out infinite!important;
+}
+.study-app .timer-card .session-caption{
+  position:relative!important;z-index:5!important;
+  color:rgba(255,255,255,.72)!important;
+  font-size:clamp(10px,1vw,14px)!important;
+  letter-spacing:.38em!important;text-transform:uppercase!important;
+  font-weight:500!important;
+  text-shadow:0 1px 10px rgba(255,255,255,.12)!important;
+}
+.study-app .timer-card .session-caption>span:first-child{display:none!important}
+.study-app .timer-card .session-caption i{color:rgba(255,255,255,.48)!important}
+.study-app .timer-card .audio-sync-indicator{display:none!important}
+.study-app .timer-card .timer-display{
+  position:relative!important;z-index:5!important;
+  color:#f7f7f8!important;-webkit-text-fill-color:#f7f7f8!important;
+  font-weight:300!important;
+  letter-spacing:-.075em!important;
+  text-shadow:0 2px 22px rgba(255,255,255,.18)!important;
+  filter:none!important;
+}
+.study-app .timer-card .timer-buttons{
+  position:relative!important;z-index:6!important;
+}
+.study-app .timer-card .timer-bars{display:none!important}
+.study-app .timer-buttons>button{
+  color:#f5f5f6!important;
+  background:rgba(255,255,255,.07)!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.10)!important;
+  backdrop-filter:blur(16px)!important;
+}
+.study-app .timer-buttons .main-play{
+  background:rgba(255,255,255,.13)!important;
+  border:1px solid rgba(255,255,255,.46)!important;
+  box-shadow:0 0 26px rgba(255,255,255,.12),inset 0 1px rgba(255,255,255,.2)!important;
+}
+@keyframes mw-real-spotlight{
+  0%,100%{opacity:.78;filter:blur(17px);transform:translateX(-50%) scaleX(.97)}
+  18%{opacity:.95}
+  23%{opacity:.66}
+  27%{opacity:.92}
+  56%{opacity:.82;transform:translateX(-50%) scaleX(1.02)}
+  61%{opacity:.98}
+  64%{opacity:.76}
+}
+@keyframes mw-spotlight-pool{
+  0%,100%{opacity:.68;transform:translateX(-50%) scaleX(.94)}
+  22%{opacity:.9}
+  26%{opacity:.62}
+  31%{opacity:.86}
+  58%{opacity:.76;transform:translateX(-50%) scaleX(1.04)}
+}
+@media(max-width:760px){
+  .study-app .timer-card{padding-top:clamp(90px,16vh,135px)!important}
+  .study-app .timer-card .spotlight-beam{width:94%!important}
+  .study-app .timer-card .spotlight-pool{width:92%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .timer-card .spotlight-beam,.study-app .timer-card .spotlight-pool{animation:none!important}
+}
