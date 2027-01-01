@@ -437,7 +437,7 @@ function App() {
           <section className="center-stage">
             <div className="mode-tabs">{(["Pomodoro","Deep Focus","Long Focus","Custom"] as Mode[]).map(item=><button key={item} className={mode===item?"chosen":""} onClick={()=>setPreset(item)}>{item}{item==="Custom"?` · ${customDuration}m`:""}</button>)}</div>
             <article className="timer-card glass">
-              <div className="spotlight-fixture" aria-hidden="true"><div className="spotlight-lamp"/><div className="spotlight-beam"/><div className="spotlight-pool"/></div>
+              <div className="spotlight-fixture" aria-hidden="true"><div className="desk-lamp-base"/><div className="desk-lamp-arm desk-lamp-arm-lower"/><div className="desk-lamp-arm desk-lamp-arm-upper"/><div className="desk-lamp-joint"/><div className="spotlight-lamp"/><div className="spotlight-beam"/><div className="spotlight-pool"/></div>
               <div className="ocean-wave-layer ocean-wave-one" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-two" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-three" aria-hidden="true"/>
