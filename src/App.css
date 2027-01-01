@@ -999,7 +999,7 @@ input,select,textarea{accent-color:#58e7ce}
 }
 .doubts-input-row textarea{background:#09180f!important;border-color:#285b3a!important;color:#efffea!important}
 
-[executed on device: Rakshith (70a7d295-88ee-406f-ac83-5a7110d4c32a)].message-content{background:#09180f!important;border-color:#285b3a!important}
+.message-content{background:#09180f!important;border-color:#285b3a!important}
 .doubt-message.user .message-content{background:#15351f!important;border-color:#4e9e25!important}
 .doubts-hero h1{color:#f1ffed!important}
 .doubts-chat{box-shadow:0 18px 70px #0008,0 0 28px #8dff0010!important}
