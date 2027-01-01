@@ -1913,36 +1913,3 @@ input,select,textarea{accent-color:#58e7ce}
   box-shadow:none!important;
 }
 
-
-/* Final background cleanup: remove horizon/wave strokes and use a rich colour wash. */
-.wave-field .wave,
-.timer-card .ocean-wave-layer,
-.timer-fullscreen .timer-card .ocean-wave-layer{
-  display:none!important;
-}
-.study-app:before{
-  background:
-    radial-gradient(ellipse 62% 70% at 12% 76%,rgba(0,232,154,.20),transparent 72%),
-    radial-gradient(ellipse 64% 72% at 88% 74%,rgba(32,145,255,.22),transparent 72%),
-    radial-gradient(ellipse 55% 58% at 52% 8%,rgba(166,255,0,.12),transparent 72%),
-    linear-gradient(135deg,#050b0b 0%,#071b20 48%,#080d20 100%)!important;
-}
-.study-app:after{
-  background:
-    radial-gradient(ellipse 68% 76% at 10% 78%,hsl(var(--music-hue) 100% 58% / calc(.16 + var(--music-energy)*.36)),transparent 72%),
-    radial-gradient(ellipse 68% 76% at 90% 76%,hsl(var(--music-hue-2) 100% 60% / calc(.15 + var(--music-energy)*.34)),transparent 72%),
-    radial-gradient(ellipse 62% 70% at 50% 105%,hsl(var(--music-hue-3) 100% 58% / calc(.12 + var(--music-energy)*.32)),transparent 75%)!important;
-}
-.timer-fullscreen .timer-card{
-  background:
-    radial-gradient(ellipse 70% 85% at 12% 92%,rgba(0,232,154,.36),transparent 72%),
-    radial-gradient(ellipse 72% 82% at 90% 88%,rgba(42,130,255,.34),transparent 72%),
-    radial-gradient(ellipse 58% 65% at 50% 0%,rgba(166,255,0,.20),transparent 75%),
-    linear-gradient(135deg,#071a18 0%,#09252a 48%,#10152d 100%)!important;
-  border-color:#00e89a!important;
-  box-shadow:0 0 28px rgba(0,232,154,.28),0 0 65px rgba(32,145,255,.2),inset 0 0 65px rgba(0,232,154,.08)!important;
-}
-.timer-fullscreen .timer-card:before,
-.timer-fullscreen .timer-card:after{
-  display:none!important;
-}
