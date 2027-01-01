@@ -1686,3 +1686,27 @@ input,select,textarea{accent-color:#58e7ce}
 }
 
 .timer-complete-message{position:relative;z-index:2;margin:8px auto 0;text-align:center;color:#eaff9b;font-weight:700;font-size:clamp(12px,1.1vw,15px);text-shadow:0 0 14px rgba(166,255,0,.45)}
+
+
+/* Study-friendly ambient lighting: slow, dim and steady instead of pulsing. */
+.wave-field,
+.wave-field:before,
+.wave-field:after,
+.wave-field .wave,
+.study-app:after,
+.ocean-wave-layer,
+.timer-card:after,
+.timer-card:before,
+.timer-fullscreen .timer-card:after {
+  animation: none !important;
+  transition: opacity 1.8s ease, filter 1.8s ease, background 1.8s ease !important;
+}
+.wave-field { opacity: .16 !important; mix-blend-mode: normal !important; }
+.wave-field:before,
+.wave-field:after { opacity: .10 !important; }
+.wave-field .wave { opacity: .08 !important; filter: blur(30px) saturate(.55) !important; box-shadow: none !important; }
+.study-app:after { opacity: .22 !important; filter: saturate(.55) !important; }
+.ocean-wave-layer { opacity: .07 !important; filter: blur(28px) saturate(.6) !important; }
+.timer-card:after,
+.timer-card:before,
+.timer-fullscreen .timer-card:after { opacity: .12 !important; filter: blur(22px) saturate(.65) !important; box-shadow: none !important; }
