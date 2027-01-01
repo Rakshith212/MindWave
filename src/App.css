@@ -1913,3 +1913,37 @@ input,select,textarea{accent-color:#58e7ce}
   box-shadow:none!important;
 }
 
+
+
+/* Restore the original Volcanic Sunset look: orange intro and layered warm waves. */
+.study-app{--cyan:#ff6a2a!important;background:linear-gradient(135deg,#10080b,#1b0b12 48%,#090b14)!important;color:#fff6ef!important}
+.study-app:before{background:radial-gradient(ellipse at 12% 15%,rgba(255,68,26,.2),transparent 36%),radial-gradient(ellipse at 88% 82%,rgba(255,174,35,.17),transparent 38%),linear-gradient(120deg,#10080c,#160b16 52%,#090b13)!important}
+.study-app:after{background:radial-gradient(ellipse at 18% 80%,rgba(255,59,27,.2),transparent 42%),radial-gradient(ellipse at 82% 18%,rgba(255,165,35,.18),transparent 43%)!important}
+.sidebar{background:#10090f!important;border-color:#63301f!important}
+.side-logo,.brand-mark{color:#ff9a42!important;filter:drop-shadow(0 0 12px #ff4b20aa)!important}
+.nav-item.active{background:linear-gradient(120deg,#542014,#32121b)!important;box-shadow:inset 3px 0 #ff6a2a,0 0 25px #ff542c30!important}
+.topbar{border-color:#71351f88!important}
+.glass:not(.spotify-card),.feature-card,.mobile-dnd-card{background:linear-gradient(145deg,rgba(37,15,19,.96),rgba(17,10,17,.97))!important;border-color:#713522!important}
+.mode-tabs{background:#1b0c13!important;border-color:#71351f!important}
+.mode-tabs button.chosen{background:linear-gradient(110deg,#ff4d24,#ff9b28)!important;box-shadow:0 0 24px #ff5b2c88!important}
+.timer-card,.timer-fullscreen .timer-card{border-color:#ff6a2a!important;background:radial-gradient(ellipse at 50% 105%,rgba(255,70,24,.52),transparent 66%),radial-gradient(ellipse at 12% 15%,rgba(255,168,35,.2),transparent 54%),linear-gradient(145deg,#210d16,#100b18 58%,#26100e)!important;box-shadow:0 0 22px #ff5b2caa,inset 0 0 55px #ff6a2a20,0 0 90px #ff4b2038!important}
+.timer-card .timer-display,.timer-fullscreen .timer-card .timer-display,.feature-page .timer-display{background:none!important;color:#fffaf5!important;-webkit-text-fill-color:#fffaf5!important;text-shadow:0 3px 0 #260b12,0 0 22px #fff2df88,0 0 60px #ff5a28,0 0 125px #ff9a27cc!important}
+.session-caption{color:#ffe2ce!important}
+.timer-bars i{background:linear-gradient(0deg,#ff4b25,#ffc247)!important;box-shadow:0 0 12px #ff652c!important}
+.timer-buttons>button{background:#251019!important;border-color:#854025!important;color:#ffe9dc!important}
+.timer-buttons .main-play{background:linear-gradient(145deg,#ff4b24,#ffad32)!important;border-color:#ffd18a!important;color:#2a0b0c!important}
+.wave-field .wave{display:block!important;border:0!important;opacity:calc(.35 + var(--music-energy)*.48)!important;filter:blur(13px) saturate(1.8)!important;box-shadow:0 0 55px rgba(255,90,35,.38)!important}
+.wave-field .wave-a{background:linear-gradient(180deg,rgba(255,75,35,.75),rgba(255,165,35,.32),transparent 95%)!important}
+.wave-field .wave-b{background:linear-gradient(180deg,rgba(255,195,65,.68),rgba(255,65,55,.3),transparent 95%)!important}
+.wave-field .wave-c{background:linear-gradient(180deg,rgba(255,55,95,.55),rgba(255,130,35,.22),transparent 95%)!important}
+.timer-card .ocean-wave-layer,.timer-fullscreen .timer-card .ocean-wave-layer{display:block!important;opacity:.9!important;mix-blend-mode:screen!important;filter:blur(16px) saturate(2)!important}
+.timer-card .ocean-wave-one,.timer-fullscreen .timer-card .ocean-wave-one{background:linear-gradient(180deg,#fff0a8,#ffb52e 22%,rgba(255,104,24,.88) 55%,transparent)!important;filter:drop-shadow(0 -15px 42px #ff8a28)!important}
+.timer-card .ocean-wave-two,.timer-fullscreen .timer-card .ocean-wave-two{background:linear-gradient(180deg,#ffd0a5,#ff4b36 25%,rgba(255,55,65,.8) 58%,transparent)!important;filter:drop-shadow(0 -14px 40px #ff3d4e)!important}
+.timer-card .ocean-wave-three,.timer-fullscreen .timer-card .ocean-wave-three{background:linear-gradient(180deg,#ffe1a1,#ff6b24 25%,rgba(255,145,32,.8) 58%,transparent)!important;filter:drop-shadow(0 -14px 40px #ff9a24)!important}
+.welcome-screen{background:radial-gradient(ellipse at 50% 42%,#542018 0%,#24101b 42%,#0b0912 82%)!important}
+.welcome-screen:before{background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,#ff4b24 45deg,transparent 105deg,#ffb52e 190deg,transparent 255deg,#ff315e 320deg,transparent 360deg)!important;opacity:.28!important;filter:blur(75px)!important}
+.welcome-mark{color:#ffc16b!important;background:linear-gradient(145deg,#59231c,#32101c)!important;border-color:#ff9a42!important;box-shadow:0 0 38px #ff5b2470,inset 0 0 25px #ffbd5218!important}
+.welcome-kicker{color:#ffad68!important}
+.welcome-content h1 span{background:linear-gradient(100deg,#ffbd55,#ff5934 52%,#ff7d85 95%)!important;background-clip:text!important;-webkit-background-clip:text!important}
+.welcome-wave i{background:linear-gradient(#ffe17a,#ff4b35)!important;box-shadow:0 0 13px #ff673b!important}
+.welcome-enter{background:linear-gradient(110deg,#ff4b24,#c52a4c)!important;border-color:#ffc16b!important;box-shadow:0 8px 38px #ff542f70,inset 0 1px #ffffff50!important}
