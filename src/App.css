@@ -2018,3 +2018,85 @@ input,select,textarea{accent-color:#58e7ce}
   background:linear-gradient(180deg,#d0f6ff 0%,#477dff 26%,rgba(71,125,255,.4) 60%,transparent 100%)!important;
   filter:drop-shadow(0 -10px 28px rgba(71,125,255,.65))!important;
 }
+
+
+/* GLOBAL THEME FIX: orange belongs only to .welcome-screen. */
+.study-app,.study-app .app-content{
+  color:#efffea!important;
+  background-color:#050b09!important;
+}
+.study-app .sidebar{background:#050b09!important;border-color:#174b32!important}
+.study-app .side-logo,.study-app .brand-mark{color:#a6ff00!important;filter:drop-shadow(0 0 10px #8dff00aa)!important}
+.study-app .nav-item{color:#9eb7a8!important}
+.study-app .nav-item.active{background:#10251a!important;color:#f1ffe8!important;box-shadow:inset 3px 0 #a6ff00,0 0 22px #72ff0025!important}
+.study-app .nav-item.active svg{color:#b6ff39!important;filter:drop-shadow(0 0 7px #a6ff00)!important}
+.study-app .side-bottom{background:#102319!important;color:#baff70!important}
+.study-app .topbar{border-color:#214c35!important}
+.study-app .brand span,.study-app .top-right>div span{color:#91b4a0!important}
+.study-app .brand span svg{color:#a6ff00!important}
+.study-app .glass:not(.spotify-card),.study-app .feature-card,.study-app .mobile-dnd-card{
+  background:linear-gradient(145deg,rgba(9,25,18,.97),rgba(5,14,11,.98))!important;
+  border-color:#285b3a!important;
+}
+.study-app .card-title,.study-app .card-title>button,.study-app .card-title a,.study-app .note-expand{color:#baff70!important}
+.study-app .card-title b,.study-app .feature-heading h1{color:#f1ffed!important}
+.study-app .mode-tabs{background:#07130d!important;border-color:#285d3a!important}
+.study-app .mode-tabs button{color:#b7cbbd!important}
+.study-app .mode-tabs button.chosen{background:linear-gradient(110deg,#a6ff00,#00d995)!important;color:#071006!important;box-shadow:0 0 22px #9dff0066!important}
+.study-app .timer-card{
+  border-color:#00e89a!important;
+  background:radial-gradient(ellipse at 12% 82%,rgba(0,232,154,.22),transparent 55%),radial-gradient(ellipse at 90% 80%,rgba(32,145,255,.20),transparent 58%),linear-gradient(145deg,#071a18,#09252a 55%,#10152d)!important;
+  box-shadow:0 0 24px rgba(0,232,154,.24),0 0 54px rgba(32,145,255,.16),inset 0 0 55px rgba(0,232,154,.08)!important;
+}
+.study-app .timer-card .timer-display,.study-app .timer-fullscreen .timer-card .timer-display,.study-app .feature-page .timer-display{
+  color:#a6ff00!important;
+  background:linear-gradient(100deg,#baff45 0%,#00e89a 52%,#65eaff 100%)!important;
+  background-clip:text!important;-webkit-background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  text-shadow:0 0 18px rgba(166,255,0,.32),0 0 42px rgba(0,232,154,.28),0 0 72px rgba(101,234,255,.2)!important;
+}
+.study-app .session-caption{color:#c9ff8b!important}
+.study-app .session-caption i{color:#77caa0!important}
+.study-app .timer-bars i{background:linear-gradient(0deg,#00d78a,#c5ff00)!important;box-shadow:0 0 10px #7dff00!important}
+.study-app .timer-buttons>button{background:#0a1b12!important;border-color:#397a42!important;color:#eaffdf!important}
+.study-app .timer-buttons .main-play{background:linear-gradient(135deg,#baff00,#00e89a)!important;border-color:#d7ff86!important;color:#061008!important;box-shadow:0 0 22px #9dff0088!important}
+.study-app .task-row{color:#d9e9dc!important}
+.study-app .task-row input{background:#07150d!important;border-color:#4b8152!important}
+.study-app .task-row input:checked{background:#a6ff00!important;border-color:#a6ff00!important}
+.study-app .task-row input:checked:after{color:#071006!important}
+.study-app .task-row small,.study-app .notes-card textarea::placeholder,.study-app .feature-tip,.study-app .empty-state,.study-app .settings-list span{color:#88aa91!important}
+.study-app .add-task input,.study-app .notes-card textarea,.study-app .large-notes,.study-app .planner-form input,.study-app .planner-form textarea,.study-app .doubts-input-row textarea{
+  background:#07150e!important;border-color:#285b3a!important;color:#efffea!important;
+}
+.study-app .add-task button{background:#15351f!important;border-color:#8dff00!important;color:#caff7a!important}
+.study-app .plan-options button,.study-app .light-modes button,.study-app .platform-picker button,.study-app .mobile-app,.study-app .doubt-suggestions button,.study-app .feature-actions button,.study-app .outline-feature{
+  background:#09180f!important;border-color:#285b3a!important;color:#d5e9d9!important;
+}
+.study-app .plan-options button.selected,.study-app .light-modes button.active,.study-app .platform-picker button.selected{
+  background:linear-gradient(120deg,#285c24,#8ab900)!important;border-color:#baff43!important;color:#071006!important;box-shadow:0 0 18px #9dff0044!important;
+}
+.study-app .progress-ring{background:radial-gradient(closest-side,#07150d 76%,transparent 78%),conic-gradient(#a6ff00 0 62%,#1b3a27 62% 100%)!important}
+.study-app .switch.on{background:#4e9e25!important}
+.study-app .switch.on i{background:#eaffd4!important;box-shadow:0 0 10px #a6ff00!important}
+.study-app .intensity input,.study-app .settings-list input[type=range]{accent-color:#a6ff00!important}
+.study-app .stats b,.study-app .metric-card,.study-app .analytics-row b,.study-app .saved-label,.study-app .self-test-score{color:#baff48!important}
+.study-app .primary-feature,.study-app .feature-actions .primary-feature{
+  background:linear-gradient(110deg,#a6ff00,#00d995)!important;border-color:#cfff75!important;color:#071006!important;box-shadow:0 0 18px #8dff0044!important;
+}
+.study-app .feature-heading>p:last-child{color:#8fae97!important}
+.study-app .large-task-list .task-row,.study-app .settings-list>div,.study-app .analytics-row{border-color:#214c31!important}
+.study-app .analytics-track{background:#193b27!important}
+.study-app .analytics-track span,.study-app .self-test-meter i{background:linear-gradient(90deg,#00d995,#baff00)!important;box-shadow:0 0 12px #8dff00!important}
+.study-app .self-test-drop{background:#09180f!important;border-color:#8dff00!important;color:#eaffdf!important}
+.study-app .self-test-drop:hover{background:#102b19!important;border-color:#caff63!important}
+.study-app .self-test-options label{background:#09180f!important;border-color:#285b3a!important;color:#d5e9d9!important}
+.study-app .self-test-options label.option-selected{background:#183d22!important;border-color:#a6ff00!important;color:#f1ffed!important}
+.study-app .self-test-options label>span{color:#baff48!important}
+.study-app .doubts-chat-head,.study-app .doubts-composer{border-color:#285b3a!important;background:#07150d!important}
+.study-app .doubts-bot-icon,.study-app .doubts-welcome-icon,.study-app .message-avatar,.study-app .mobile-dnd-icon{color:#caff63!important;background:#102b19!important;border-color:#4e9e25!important}
+.study-app .message-content{background:#0d2115!important;border-color:#285b3a!important}
+.study-app .doubt-message.user .message-content{background:#183d22!important;border-color:#4e9e25!important}
+.study-app .doubts-hero h1,.study-app .self-test-upload h2,.study-app .self-test-paper-head h2,.study-app .self-test-question h3,.study-app .doubts-welcome h2{color:#f1ffed!important}
+
+/* Keep the music-responsive wave outlines visible in emerald, cyan and blue. */
+.wave-field .wave{display:block!important;border-top:2px solid hsl(var(--music-hue) 100% 68% / .72)!important;box-shadow:0 -4px 18px hsl(var(--music-hue) 100% 58% / .48),0 -12px 38px hsl(var(--music-hue-2) 100% 58% / .22)!important}
