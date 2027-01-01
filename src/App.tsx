@@ -457,6 +457,7 @@ function App() {
                 <svg className="lamp-beam-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
                   <path className="lamp-beam-shape" d="M 478 104 Q 500 112 522 104 L 850 600 L 150 600 Z"/>
                 </svg>
+              </div>
               <div className="ocean-wave-layer ocean-wave-one" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-two" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-three" aria-hidden="true"/>
