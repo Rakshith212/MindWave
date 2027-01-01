@@ -447,20 +447,20 @@ function App() {
                     <linearGradient id="lampShade" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stopColor="#aeb4b7"/><stop offset=".32" stopColor="#5a6266"/><stop offset=".78" stopColor="#202629"/><stop offset="1" stopColor="#090b0d"/></linearGradient>
                     <linearGradient id="lampInside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff"/><stop offset="1" stopColor="#b8c0c4"/></linearGradient>
                   </defs>
-                  <!-- Heavy circular foot and short upright socket -->
+                  {/* Heavy circular foot and short upright socket */}
                   <ellipse cx="125" cy="563" rx="100" ry="17" fill="#050607" stroke="#858c90" strokeWidth="4"/>
                   <ellipse cx="125" cy="558" rx="88" ry="10" fill="url(#lampMetal)" stroke="#aab0b3" strokeWidth="2"/>
                   <path d="M119 550 L139 520 L155 530 L138 557Z" fill="url(#lampMetal)" stroke="#70777b" strokeWidth="2"/>
-                  <!-- Twin parallel spring arms rising from the base hinge -->
+                  {/* Twin parallel spring arms rising from the base hinge */}
                   <path d="M145 530 L275 360 L470 176" fill="none" stroke="#050708" strokeWidth="24" strokeLinecap="round"/>
                   <path d="M145 530 L275 360 L470 176" fill="none" stroke="url(#lampMetal)" strokeWidth="14" strokeLinecap="round"/>
                   <path d="M166 510 L288 353 L450 188" fill="none" stroke="#101416" strokeWidth="7" strokeLinecap="round"/>
                   <path d="M166 510 L288 353 L450 188" fill="none" stroke="#a5abae" strokeWidth="2.5" strokeLinecap="round" opacity=".9"/>
-                  <!-- Exposed tension spring -->
+                  {/* Exposed tension spring */}
                   <path d="M298 341 Q305 330 312 336 T326 328 T340 315 T354 303 T368 290 T382 278 T396 265" fill="none" stroke="#b7bdc0" strokeWidth="4" strokeLinecap="round"/>
                   <circle cx="275" cy="360" r="19" fill="#151a1d" stroke="#c3c8ca" strokeWidth="4"/>
                   <circle cx="275" cy="360" r="7" fill="#697176" stroke="#090b0d" strokeWidth="2"/>
-                  <!-- Head pivot and angled metal shade -->
+                  {/* Head pivot and angled metal shade */}
                   <path d="M450 181 L475 151" stroke="url(#lampMetal)" strokeWidth="17" strokeLinecap="round"/>
                   <circle cx="466" cy="164" r="14" fill="#30373a" stroke="#c2c7c9" strokeWidth="4"/>
                   <path d="M452 143 Q466 112 505 119 L574 140 Q618 157 650 204 L618 238 Q600 254 575 245 L493 211 Q454 195 452 143Z" fill="url(#lampShade)" stroke="#aeb5b8" strokeWidth="4"/>
