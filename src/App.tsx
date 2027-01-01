@@ -124,7 +124,8 @@ function App() {
       const elapsed = Math.min(initialRemaining, Math.floor((nowMs - startedAt) / 1000));
       const delta = elapsed - loggedSeconds;
       setRemaining(secondsLeft);
-      if (delta > 0) {
+      // Batch study-log updates to reduce React renders and local-storage writes.
+      if (delta >= 5 || secondsLeft === 0) {
         loggedSeconds = elapsed;
         const now = new Date(nowMs);
         const date = now.toLocaleDateString("en-CA");
@@ -153,7 +154,7 @@ function App() {
           setRunning(false);
         }
       }
-    }, 250);
+    }, 1000);
     return () => window.clearInterval(id);
   }, [running,dndMode,mode,repeatTimer,minutes]);
 
@@ -471,3 +472,5 @@ function App() {
   </main>;
 }
 export default App;
+
+[executed on device: Rakshith (70a7d295-88ee-406f-ac83-5a7110d4c32a)]
