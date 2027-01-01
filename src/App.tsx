@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Activity, AudioLines, BarChart3, BookOpen, CalendarDays, CheckSquare, Clock3, Home, Layers, Maximize2, Music2, Pause, Play, Plus, RotateCcw, Settings, Sun, Trash2, Target, CalendarCheck, Save, Bot, Send, Sparkles, GraduationCap, MessageCircle, Trash } from "lucide-react";
 import "./App.css";
 import { beginSpotifyLogin, finishSpotifyLogin, getSpotifyAccessToken, getSpotifyPlaylists } from "./spotifyAuth";
@@ -64,13 +64,12 @@ function App() {
   const [micActive, setMicActive] = useState(false);
   const [micError, setMicError] = useState("");
   const [brightness, setBrightness] = useState(62);
-  const [audioColour, setAudioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
+  const [audioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
   const [tasks, setTasks] = useState<string[]>([]);
   const [newTask, setNewTask] = useState("");
   const [done, setDone] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const [fullScreen, setFullScreen] = useState(false);
-  const audioStreamRef = useRef<MediaStream | null>(null);
   const embedUrl = useMemo(() => toEmbedUrl(spotifyLink), [spotifyLink]);
 
   useEffect(() => {
@@ -226,85 +225,11 @@ function App() {
     }
   }, [dataLoaded,tasks,done,taskDate,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult]);
 
-  // Request microphone access on launch so music-reactive lighting starts automatically.
-  // The browser still requires the user to approve microphone access.
-  useEffect(() => {
-    let disposed = false;
-    navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false})
-      .then(stream => {
-        if (disposed) { stream.getTracks().forEach(track=>track.stop()); return; }
-        audioStreamRef.current = stream;
-        setMicActive(true);
-        setMicError("");
-      })
-      .catch(() => {
-        if (!disposed) setMicError("Allow microphone access in Chrome to sync the lights with music. The lights remain on without it.");
-      });
-    return () => { disposed = true; };
-  }, []);
-
-  useEffect(() => {
-    if (!micActive || !audioStreamRef.current) return;
-    const AudioContextClass = window.AudioContext || (window as typeof window & {webkitAudioContext?: typeof AudioContext}).webkitAudioContext;
-    if (!AudioContextClass) { setMicError("Audio analysis is not supported in this browser."); setMicActive(false); return; }
-    const context = new AudioContextClass();
-    const resumeAudio = () => { if (context.state === "suspended") void context.resume(); };
-    window.addEventListener("pointerdown", resumeAudio);
-    window.addEventListener("keydown", resumeAudio);
-    resumeAudio();
-    const analyser = context.createAnalyser();
-    analyser.fftSize = 1024;
-    analyser.smoothingTimeConstant = 0.86;
-    analyser.minDecibels = -85;
-    analyser.maxDecibels = -18;
-    const source = context.createMediaStreamSource(audioStreamRef.current);
-    source.connect(analyser);
-    const bins = new Uint8Array(analyser.frequencyBinCount);
-    let frame = 0;
-    let last = 0;
-    let smoothed = 0;
-    const tick = (now: number) => {
-      if (now - last > 140) {
-        last = now;
-        analyser.getByteFrequencyData(bins);
-        const band = (a: number, b: number) => bins.slice(a,b).reduce((s,n)=>s+n,0) / Math.max(1,b-a) / 255;
-        const bass = band(1,18), mids = band(18,100), highs = band(100,300);
-        const raw = bass*.58 + mids*.27 + highs*.15;
-        smoothed = smoothed*.84 + raw*.16;
-        const energy = Math.min(.48, Math.pow(smoothed, .58)*1.9);
-        // Distinct music-reactive colour families. The microphone provides frequency
-        // energy, not genre labels, so the palette follows the dominant sound profile.
-        const profileTotal = Math.max(0.001, bass + mids + highs);
-        const bassShare = bass / profileTotal;
-        const midShare = mids / profileTotal;
-        const trebleShare = highs / profileTotal;
-        // Blend several recognisable families: blue, teal, cyan, green, amber and magenta.
-        // Colour is derived ONLY from the live frequency balance and beat transient.
-        // No clock/time-based hue animation: silence or steady sound cannot cause colour cycling.
-        const hue = Math.round(bassShare * 205 + midShare * 135 + trebleShare * 292);
-        const hue2 = Math.round(hue + 72);
-        const hue3 = Math.round(hue + 148);
-        const visibleEnergy = Math.min(.48, Math.max(.07, energy));
-        setAudioColour({hue:((hue%360)+360)%360, hue2:((hue2%360)+360)%360, hue3:((hue3%360)+360)%360, energy:visibleEnergy});
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("pointerdown", resumeAudio); window.removeEventListener("keydown", resumeAudio); source.disconnect(); void context.close(); };
-  }, [micActive]);
-
-  useEffect(() => () => audioStreamRef.current?.getTracks().forEach(t=>t.stop()), []);
-
-  const toggleLights = async () => {
-    if (micActive) {
-      audioStreamRef.current?.getTracks().forEach(t=>t.stop());
-      audioStreamRef.current = null; setMicActive(false); setMicError(""); return;
-    }
-    try {
-      setMicError("");
-      const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
-      audioStreamRef.current = stream; setMicActive(true);
-    } catch { setMicError("Microphone access was blocked. Allow access in your browser, then try again."); }
+  // Stable ambient mode: microphone analysis is intentionally disabled to avoid
+  // continuous React updates and expensive visual repaints on tablets.
+  const toggleLights = () => {
+    setMicActive(false);
+    setMicError("Music-reactive lighting is paused for a smoother, stable experience.");
   };
   const setPreset = (next: Mode) => { const duration = next === "Custom" ? customDuration : presets[next]; setMode(next); setMinutes(duration); setRemaining(duration*60); setRunning(false); setTimerCompleted(false); };
   const enableNotifications = async () => {
