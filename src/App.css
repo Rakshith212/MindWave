@@ -1811,3 +1811,15 @@ input,select,textarea{accent-color:#58e7ce}
 .study-app:after{opacity:1!important;background:radial-gradient(ellipse 72% 78% at 12% 72%,hsl(var(--music-hue) 100% 56% / calc(.16 + var(--music-energy) * .38)),transparent 72%),radial-gradient(ellipse 72% 78% at 88% 70%,hsl(var(--music-hue-2) 100% 56% / calc(.14 + var(--music-energy) * .36)),transparent 72%),radial-gradient(ellipse 70% 72% at 50% 105%,hsl(var(--music-hue-3) 100% 58% / calc(.12 + var(--music-energy) * .34)),transparent 75%),linear-gradient(180deg,#04111b22,#02091222)!important;filter:saturate(1.5)!important;transition:background .22s ease!important}
 .timer-card .ocean-wave-layer{opacity:calc(.04 + var(--music-energy) * .3)!important;filter:blur(24px) saturate(1.2)!important;transition:opacity .22s ease!important}
 .timer-card .timer-display,.timer-fullscreen .timer-card .timer-display{animation:none!important;transition:none!important;text-shadow:none!important}
+
+
+/* Visible full-page ambient backlights: keep the glow above the page background and below UI. */
+.study-app{isolation:isolate!important;position:relative!important;overflow-x:hidden!important}
+.wave-field{position:fixed!important;inset:0!important;z-index:1!important;display:block!important;opacity:1!important;overflow:hidden!important;pointer-events:none!important;mix-blend-mode:screen!important}
+.wave-field:before,.wave-field:after{content:""!important;display:block!important;position:absolute!important;pointer-events:none!important;width:76vw!important;height:68vh!important;border-radius:50%!important;filter:blur(72px) saturate(1.8)!important;mix-blend-mode:screen!important;opacity:1!important;animation:mw-backlight-drift 13s ease-in-out infinite alternate!important}
+.wave-field:before{left:-24vw!important;top:8vh!important;background:radial-gradient(ellipse,hsl(var(--music-hue) 100% 58% / .32) 0%,hsl(174 100% 50% / .14) 38%,transparent 72%)!important}
+.wave-field:after{right:-25vw!important;bottom:-8vh!important;background:radial-gradient(ellipse,hsl(var(--music-hue-2) 100% 60% / .3) 0%,hsl(205 100% 55% / .13) 40%,transparent 72%)!important;animation-delay:-6s!important}
+.wave-field .wave{opacity:calc(.38 + var(--music-energy) * .5)!important;filter:blur(18px) saturate(2.1) brightness(1.35)!important;box-shadow:0 0 75px hsl(var(--music-hue) 100% 62% / .75),0 0 145px hsl(var(--music-hue-2) 100% 58% / .4)!important}
+.sidebar,.app-content{position:relative!important;z-index:2!important}
+.study-app:after{z-index:0!important;pointer-events:none!important}
+@keyframes mw-backlight-drift{0%{transform:translate3d(-2%,0,0) scale(.92)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
