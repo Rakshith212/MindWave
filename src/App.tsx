@@ -254,7 +254,7 @@ function App() {
     resumeAudio();
     const analyser = context.createAnalyser();
     analyser.fftSize = 1024;
-    analyser.smoothingTimeConstant = 0.32;
+    analyser.smoothingTimeConstant = 0.88;
     analyser.minDecibels = -85;
     analyser.maxDecibels = -18;
     const source = context.createMediaStreamSource(audioStreamRef.current);
@@ -263,16 +263,15 @@ function App() {
     let frame = 0;
     let last = 0;
     let smoothed = 0;
-    let previousRaw = 0;
     const tick = (now: number) => {
-      if (now - last > 45) {
+      if (now - last > 220) {
         last = now;
         analyser.getByteFrequencyData(bins);
         const band = (a: number, b: number) => bins.slice(a,b).reduce((s,n)=>s+n,0) / Math.max(1,b-a) / 255;
         const bass = band(1,18), mids = band(18,100), highs = band(100,300);
         const raw = bass*.58 + mids*.27 + highs*.15;
-        smoothed = smoothed*.22 + raw*.78;
-        const energy = Math.min(1, Math.pow(smoothed, .48)*8.5);
+        smoothed = smoothed*.9 + raw*.1;
+        const energy = Math.min(.2, Math.pow(smoothed, .55)*1.35);
         // Distinct music-reactive colour families. The microphone provides frequency
         // energy, not genre labels, so the palette follows the dominant sound profile.
         const profileTotal = Math.max(0.001, bass + mids + highs);
@@ -280,14 +279,12 @@ function App() {
         const midShare = mids / profileTotal;
         const trebleShare = highs / profileTotal;
         // Blend several recognisable families: blue, teal, cyan, green, amber and magenta.
-        const beatPulse = Math.min(1, Math.max(0, (raw - previousRaw) * 7));
-        previousRaw = raw;
         // Colour is derived ONLY from the live frequency balance and beat transient.
         // No clock/time-based hue animation: silence or steady sound cannot cause colour cycling.
         const hue = Math.round(205 - bassShare * 32 + midShare * 18 + trebleShare * 78);
         const hue2 = Math.round(145 + bassShare * 42 - midShare * 18 + trebleShare * 132);
         const hue3 = Math.round(265 + bassShare * 22 - midShare * 48 + trebleShare * 74);
-        const visibleEnergy = Math.min(1, Math.max(.035, energy * .9 + beatPulse * .72));
+        const visibleEnergy = Math.min(.2, Math.max(.035, energy));
         setAudioColour({hue:((hue%360)+360)%360, hue2:((hue2%360)+360)%360, hue3:((hue3%360)+360)%360, energy:visibleEnergy});
       }
       frame = requestAnimationFrame(tick);
