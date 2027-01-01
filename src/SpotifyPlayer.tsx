@@ -143,7 +143,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
       const response = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(deviceId)}`, {
         method: "PUT",
         headers,
-        body: JSON.stringify({ context_uri: `spotify:playlist:${playlistId}` }),
+        body: JSON.stringify({ context_uri: `spotify:playlist:${playlistId}`, offset: { position: 0 }, position_ms: 0 }),
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
@@ -171,7 +171,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
     </div>
     <div className="mindwave-player-controls">
       <button type="button" aria-label="Previous track" disabled={!deviceId || busy} onClick={() => void runControl("previousTrack")}><SkipBack size={18}/></button>
-      <button type="button" className="mindwave-player-main" disabled={!deviceId || busy} onClick={playingPlaylistId === playlistId ? () => void runControl("togglePlay") : () => void startPlaylist()} aria-label={playingPlaylistId === playlistId && !paused ? "Pause" : "Play"}>{paused ? <Play size={19} fill="currentColor"/> : <Pause size={19} fill="currentColor"/>}</button>
+      <button type="button" className="mindwave-player-main" disabled={!deviceId || busy} onClick={playingPlaylistId === playlistId && !paused ? () => void runControl("togglePlay") : () => void startPlaylist()} aria-label={playingPlaylistId === playlistId && !paused ? "Pause" : "Play"}>{playingPlaylistId === playlistId && !paused ? <Pause size={19} fill="currentColor"/> : <Play size={19} fill="currentColor"/>}</button>
       <button type="button" aria-label="Next track" disabled={!deviceId || busy} onClick={() => void runControl("nextTrack")}><SkipForward size={18}/></button>
       <button type="button" className="mindwave-player-start" disabled={!deviceId || busy} onClick={() => void startPlaylist()}>{busy ? "Starting…" : "Play playlist"}</button>
     </div>
