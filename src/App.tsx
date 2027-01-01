@@ -478,5 +478,3 @@ function App() {
   </main>;
 }
 export default App;
-
-[executed on device: Rakshith (70a7d295-88ee-406f-ac83-5a7110d4c32a)]
