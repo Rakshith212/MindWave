@@ -3463,3 +3463,31 @@ input,select,textarea{accent-color:#58e7ce}
  clip-path:polygon(50% 0,62% 0,100% 100%,0 100%)!important;
 }
 .study-app .center-stage .timer-card .session-caption{z-index:7!important}
+
+
+/* Realistic desk-lamp silhouette: compact head, articulated arm, restrained beam. */
+.study-app .center-stage .timer-card .lamp-stand-art{
+ position:absolute!important;left:0!important;top:0!important;
+ width:60%!important;height:100%!important;z-index:5!important;
+ overflow:visible!important;pointer-events:none!important;
+}
+.study-app .center-stage .timer-card .lamp-beam-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ z-index:2!important;pointer-events:none!important;
+}
+.study-app .center-stage .timer-card .lamp-beam-shape{
+ fill:rgba(255,255,255,.105)!important;filter:blur(12px)!important;
+ animation:mw-live-beam 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .lamp-bulb-edge,
+.study-app .center-stage .timer-card .lamp-bulb-glow{
+ animation:mw-live-bulb 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+ left:26%!important;top:36%!important;width:48%!important;height:58%!important;
+ clip-path:polygon(45% 0,55% 0,100% 100%,0 100%)!important;
+}
+.study-app .center-stage .timer-card .session-caption{z-index:8!important}
+@media(max-width:760px){
+ .study-app .center-stage .timer-card .lamp-stand-art{width:70%!important}
+}
