@@ -1784,3 +1784,23 @@ input,select,textarea{accent-color:#58e7ce}
 @media (prefers-reduced-motion: reduce) {
   .wave-field, .wave-field .wave, .timer-bars i { animation: none !important; }
 }
+
+
+/* Stability-first mode: remove the animated intro and all reactive light repainting. */
+.welcome-screen,.welcome-screen *,.welcome-screen:before,.welcome-screen:after,.welcome-screen *:before,.welcome-screen *:after{animation:none!important;transition:none!important;transform:none!important;filter:none!important}
+.welcome-orbit-one,.welcome-orbit-two,.welcome-glow-a,.welcome-glow-b,.welcome-wave,.welcome-mark:before,.welcome-mark:after,.welcome-enter:before{display:none!important}
+.welcome-screen:before,.welcome-screen:after{opacity:.12!important}
+.welcome-mark,.welcome-content h1,.welcome-content h1 span,.welcome-kicker,.welcome-tagline,.welcome-enter,.welcome-content>small,.welcome-bottom{opacity:1!important}
+
+/* Static ambient colour: no analyser-driven flashes, transitions or timer glow. */
+.wave-field,.wave-field:before,.wave-field:after,.wave-field .wave,.study-app:after,.ocean-wave-layer,.timer-card,.timer-card:before,.timer-card:after,.timer-fullscreen .timer-card,.timer-fullscreen .timer-card:before,.timer-fullscreen .timer-card:after{animation:none!important;transition:none!important}
+.wave-field{opacity:.34!important}
+.wave-field .wave{opacity:.2!important;filter:blur(24px) saturate(1.1)!important;box-shadow:none!important}
+.study-app:after{opacity:.65!important;filter:none!important;background:radial-gradient(ellipse 70% 75% at 12% 72%,#087e9630,transparent 72%),radial-gradient(ellipse 70% 75% at 88% 70%,#176c9a2b,transparent 72%),linear-gradient(180deg,#04111b22,#02091222)!important}
+.ocean-wave-layer{opacity:.035!important;filter:none!important}
+.timer-card,.timer-fullscreen .timer-card{background:linear-gradient(145deg,#061923,#092331 55%,#071722)!important;box-shadow:0 12px 34px #0005,inset 0 1px #ffffff0b!important;border-color:#235061!important}
+.timer-card:before,.timer-card:after,.timer-fullscreen .timer-card:before,.timer-fullscreen .timer-card:after{opacity:0!important;box-shadow:none!important}
+.timer-card .timer-display,.timer-fullscreen .timer-card .timer-display{color:#c5e7e3!important;opacity:1!important;text-shadow:none!important;filter:none!important;animation:none!important;transition:none!important}
+.timer-bars i{animation:none!important}
+.audio-sync-indicator{display:none!important}
+.settings-list>div:first-child{display:none!important}
