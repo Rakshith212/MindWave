@@ -1721,3 +1721,49 @@ input,select,textarea{accent-color:#58e7ce}
   animation: none !important;
   transition: none !important;
 }
+
+
+/* Tablet layout: prioritize the timer, prevent cramped columns and improve touch targets. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .sidebar { width: 76px; flex-basis: 76px; padding: 18px 6px; gap: 8px; }
+  .nav-item { width: 62px; min-height: 62px; height: auto; padding: 9px 2px; font-size: 10px; gap: 5px; }
+  .nav-item svg { width: 20px; height: 20px; }
+  .app-content { padding: 0 20px 24px; }
+  .topbar { height: 76px; }
+  .main-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 20px; align-items: stretch; }
+  .center-stage { grid-row: 1; width: 100%; }
+  .timer-card { min-height: 330px; height: clamp(330px, 42vw, 470px); }
+  .timer-display { font-size: clamp(76px, 10vw, 128px); }
+  .mode-tabs { width: min(100%, 760px); }
+  .mode-tabs button { min-height: 44px; padding-inline: clamp(10px, 2vw, 20px); }
+  .timer-buttons { gap: 22px; }
+  .timer-buttons > button { min-width: 52px; min-height: 52px; }
+  .timer-buttons .main-play { min-width: 76px; min-height: 76px; }
+  .spotify-card { min-height: 0; }
+  .spotify-card iframe { height: clamp(190px, 28vw, 300px); }
+  .right-column { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tasks-card { min-height: 350px; }
+  .bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .bottom-card { min-width: 0; }
+  .feature-page { margin: 28px auto; padding-inline: 2px; }
+  .feature-page .timer-card { height: 340px; }
+  .feature-page .timer-display { font-size: clamp(76px, 10vw, 128px); }
+  input, textarea, select, button { touch-action: manipulation; }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .right-column { grid-template-columns: minmax(0, 1fr); }
+  .tasks-card { min-height: 300px; }
+  .timer-card { height: 360px; }
+}
+@media (max-width: 760px) {
+  .nav-item { min-height: 48px; }
+  .mode-tabs { overflow-x: auto; justify-content: flex-start; gap: 4px; padding: 4px; scrollbar-width: none; }
+  .mode-tabs::-webkit-scrollbar { display: none; }
+  .mode-tabs button { flex: 1 0 auto; min-height: 42px; white-space: nowrap; }
+  .timer-card { min-height: 250px; }
+  .timer-buttons { gap: 12px; }
+  .feature-actions button, .primary-feature, .outline-feature { min-height: 44px; }
+}
+@supports (padding: max(0px)) {
+  .app-content { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+}
