@@ -190,7 +190,7 @@ footer{max-width:1700px;margin:20px auto 0;color:#507080;font-size:9px;letter-sp
 .study-app.lights-still .wave{animation:none!important;opacity:.62!important;filter:blur(2px) saturate(1.12)}
 .study-app.lights-still:after{transition:background .5s ease;filter:saturate(1.08) brightness(calc(1 + var(--glow)*.22))}
 
-.timer-fullscreen .timer-page{position:fixed;inset:0;z-index:30;width:100vw;max-width:none;min-height:100vh;margin:0;padding:clamp(18px,4vw,56px);display:flex!important;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 70% 42%,#062334 0%,#03121c 42%,#02080f 82%)}
+.timer-fullscreen .timer-page{position:fixed;inset:0;z-index:30;width:100vw;max-width:none;min-height:100vh;margin:0;padding:clamp(18px,4vw,56px);display:flex!important;flex-direction:column;justify-content:center;background:rgba(1,4,9,.12)}
 .timer-fullscreen .timer-page .feature-heading,.timer-fullscreen .timer-page>.mode-tabs,.timer-fullscreen .timer-page>.custom-timer,.timer-fullscreen .timer-page>.feature-tip{display:none}
 .timer-fullscreen .timer-page .timer-card{width:100%;max-width:none;height:55vh;margin:0}
 .timer-fullscreen .timer-page .timer-display{font-size:clamp(86px,16vw,190px)}
@@ -209,3 +209,8 @@ footer{max-width:1700px;margin:20px auto 0;color:#507080;font-size:9px;letter-sp
 @keyframes ocean-current{0%{transform:translate3d(-2.5%,1.5%,0) rotate(-1.2deg)}100%{transform:translate3d(2.5%,-1.5%,0) rotate(1.2deg)}}
 @media(max-width:1024px) and (pointer:coarse){.wave-field .wave{filter:blur(10px) saturate(1.12);animation-duration:26s!important}.wave-field .wave-b{animation-duration:30s!important}.wave-field .wave-c{animation-duration:34s!important}}
 @media(prefers-reduced-motion:reduce){.wave-field .wave{animation:none!important;transition:none}}
+
+/* Keep the ambient ocean visible behind the enlarged clock. */
+.timer-fullscreen .timer-card{background:linear-gradient(145deg,rgba(4,16,27,.72),rgba(2,10,19,.68));backdrop-filter:blur(5px)}
+.timer-fullscreen .wave-field .wave{opacity:calc(.48 + var(--music-energy)*.4);filter:blur(10px) saturate(1.28);background:linear-gradient(180deg,rgba(var(--music-rgb),calc((.24 + var(--music-energy)*.18)*var(--glow))) 0%,rgba(var(--music-rgb-2),calc((.18 + var(--music-energy)*.16)*var(--glow))) 44%,rgba(var(--music-rgb-3),calc((.09 + var(--music-pulse)*.1)*var(--glow))) 76%,transparent 100%)}
+.timer-fullscreen .wave-field .wave-b{background:linear-gradient(180deg,rgba(var(--music-rgb-2),calc((.25 + var(--music-energy)*.18)*var(--glow))) 0%,rgba(var(--music-rgb),calc((.16 + var(--music-energy)*.14)*var(--glow))) 50%,rgba(var(--music-rgb-3),calc((.08 + var(--music-pulse)*.08)*var(--glow))) 78%,transparent 100%)}
