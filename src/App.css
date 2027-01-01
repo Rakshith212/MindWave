@@ -2344,3 +2344,36 @@ input,select,textarea{accent-color:#58e7ce}
   0%{filter:saturate(2.2) brightness(.9) hue-rotate(0deg)}
   100%{filter:saturate(3.2) brightness(1.35) hue-rotate(24deg)}
 }
+
+
+/* Animated aurora on the TOP half of the timer: flowing colour, not a static gradient. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background-size:260% 210%,260% 210%,260% 210%,260% 210%,260% 210%,100% 100%!important;
+  animation:mw-top-aurora 10s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    linear-gradient(115deg,transparent 0%,rgba(0,245,255,.18) 12%,transparent 24%,rgba(70,65,255,.22) 38%,transparent 50%,rgba(255,35,180,.22) 64%,transparent 76%,rgba(255,205,0,.20) 90%,transparent 100%),
+    linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 52%,rgba(0,0,0,.05) 100%)!important;
+  background-size:260% 100%,100% 100%!important;
+  background-position:0% 50%,center!important;
+  animation:mw-top-aurora-overlay 8s ease-in-out infinite alternate!important;
+  mix-blend-mode:screen!important;
+  opacity:1!important;
+}
+@keyframes mw-top-aurora{
+  0%{background-position:0% 50%,100% 45%,10% 55%,90% 50%,0% 45%,center}
+  50%{background-position:100% 45%,0% 55%,90% 45%,10% 55%,100% 50%,center}
+  100%{background-position:35% 55%,65% 45%,35% 50%,65% 50%,35% 45%,center}
+}
+@keyframes mw-top-aurora-overlay{
+  0%{background-position:0% 50%,center;filter:saturate(2.1) brightness(.95)}
+  100%{background-position:100% 50%,center;filter:saturate(3) brightness(1.25)}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .timer-card,.study-app .timer-card:before{animation:none!important}
+}
