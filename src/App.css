@@ -1684,3 +1684,5 @@ input,select,textarea{accent-color:#58e7ce}
  -webkit-text-fill-color:transparent!important;
  filter:drop-shadow(0 0 18px #54dfff55)!important;
 }
+
+.timer-complete-message{position:relative;z-index:2;margin:8px auto 0;text-align:center;color:#eaff9b;font-weight:700;font-size:clamp(12px,1.1vw,15px);text-shadow:0 0 14px rgba(166,255,0,.45)}
