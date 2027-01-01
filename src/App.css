@@ -2534,3 +2534,39 @@ input,select,textarea{accent-color:#58e7ce}
 @media(prefers-reduced-motion:reduce){
   .study-app .timer-card:after{animation:none!important}
 }
+
+
+/* Pastel aurora preview palette for the upper timer background. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 46% 68% at 10% 12%,rgba(164,225,232,.48),transparent 76%),
+    radial-gradient(ellipse 48% 72% at 46% 4%,rgba(177,190,244,.46),transparent 78%),
+    radial-gradient(ellipse 44% 68% at 88% 14%,rgba(224,190,235,.42),transparent 78%),
+    radial-gradient(ellipse 48% 72% at 54% 36%,rgba(185,224,218,.26),transparent 80%),
+    radial-gradient(ellipse 58% 92% at 4% 100%,rgba(20,190,205,.42),transparent 74%),
+    radial-gradient(ellipse 58% 90% at 30% 100%,rgba(55,105,220,.48),transparent 76%),
+    radial-gradient(ellipse 58% 92% at 62% 100%,rgba(125,80,190,.42),transparent 76%),
+    radial-gradient(ellipse 58% 92% at 98% 100%,rgba(190,85,145,.34),transparent 76%),
+    linear-gradient(145deg,#101b2b 0%,#172033 52%,#171a2b 100%)!important;
+  background-size:230% 190%,240% 190%,230% 190%,220% 190%,220% 190%,220% 190%,220% 190%,220% 190%,100% 100%!important;
+}
+.study-app .timer-card:after,
+.study-app .timer-fullscreen .timer-card:after,
+.study-app .feature-page .timer-card:after{
+  background:
+    radial-gradient(ellipse at 18% 48%,rgba(169,229,235,0) 0 24%,rgba(169,229,235,.42) 31%,rgba(169,229,235,.10) 42%,transparent 58%),
+    radial-gradient(ellipse at 52% 34%,rgba(184,198,246,0) 0 24%,rgba(184,198,246,.40) 32%,rgba(184,198,246,.10) 43%,transparent 60%),
+    radial-gradient(ellipse at 82% 45%,rgba(232,199,238,0) 0 24%,rgba(232,199,238,.36) 32%,rgba(232,199,238,.08) 44%,transparent 62%)!important;
+  filter:blur(14px) saturate(1.08)!important;
+  opacity:.95!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    linear-gradient(112deg,transparent 0%,rgba(176,226,231,.10) 20%,rgba(190,200,241,.15) 36%,transparent 50%,rgba(230,199,236,.14) 68%,transparent 84%)!important;
+  background-size:280% 100%!important;
+  animation:mw-soft-aurora-sheen 16s ease-in-out infinite alternate!important;
+}
