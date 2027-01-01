@@ -195,6 +195,6 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
       <button type="button" aria-label="Next track" disabled={!deviceId || busy} onClick={() => void runControl("nextTrack")}><SkipForward size={18}/></button>
       <button type="button" className="mindwave-player-start" disabled={!deviceId || busy} onClick={() => void startPlaylist()}>{busy ? "Starting…" : "Play playlist"}</button>
     </div>
-    <p className="mindwave-player-status" role="status>{status} · Shuffle {shuffleOn ? "on" : "off"}</p>
+    <p className="mindwave-player-status" role="status">{status} · Shuffle {shuffleOn ? "on" : "off"}</p>
   </div>;
 }
