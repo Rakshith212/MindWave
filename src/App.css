@@ -2268,3 +2268,44 @@ input,select,textarea{accent-color:#58e7ce}
   0%{background-position:0% 50%}
   100%{background-position:300% 50%}
 }
+
+
+/* Vivid, clearly separated colours in the light behind the timer digits. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 34% 88% at 5% 100%,rgba(0,245,255,.78) 0%,rgba(0,170,255,.34) 48%,transparent 78%),
+    radial-gradient(ellipse 36% 88% at 28% 105%,rgba(45,70,255,.72) 0%,rgba(80,45,230,.28) 50%,transparent 78%),
+    radial-gradient(ellipse 38% 90% at 54% 105%,rgba(255,25,170,.72) 0%,rgba(205,25,220,.30) 50%,transparent 80%),
+    radial-gradient(ellipse 35% 88% at 78% 105%,rgba(255,55,65,.70) 0%,rgba(255,85,35,.28) 50%,transparent 80%),
+    radial-gradient(ellipse 34% 90% at 100% 100%,rgba(255,195,0,.78) 0%,rgba(255,125,0,.30) 48%,transparent 78%),
+    linear-gradient(145deg,#071426 0%,#11102b 52%,#081426 100%)!important;
+  border-color:#8a5cff!important;
+  box-shadow:0 0 28px rgba(0,220,255,.28),0 0 48px rgba(255,35,170,.25),inset 0 0 65px rgba(80,45,255,.18)!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    radial-gradient(ellipse 30% 80% at 8% 100%,rgba(0,255,245,.55),transparent 75%),
+    radial-gradient(ellipse 30% 85% at 30% 100%,rgba(60,75,255,.52),transparent 75%),
+    radial-gradient(ellipse 32% 85% at 52% 100%,rgba(255,20,170,.55),transparent 75%),
+    radial-gradient(ellipse 30% 85% at 75% 100%,rgba(255,55,65,.50),transparent 75%),
+    radial-gradient(ellipse 30% 85% at 96% 100%,rgba(255,195,0,.55),transparent 75%)!important;
+  opacity:1!important;
+  animation:mw-vivid-backlight 5s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card .ocean-wave-one{
+  background:linear-gradient(180deg,rgba(0,255,255,.95),rgba(0,145,255,.65) 45%,transparent 100%)!important;
+}
+.study-app .timer-card .ocean-wave-two{
+  background:linear-gradient(180deg,rgba(255,75,205,.95),rgba(155,45,255,.65) 48%,transparent 100%)!important;
+}
+.study-app .timer-card .ocean-wave-three{
+  background:linear-gradient(180deg,rgba(255,220,55,.95),rgba(255,65,85,.68) 48%,transparent 100%)!important;
+}
+@keyframes mw-vivid-backlight{
+  0%{filter:saturate(1.8) brightness(.88) hue-rotate(0deg);opacity:.82}
+  100%{filter:saturate(2.5) brightness(1.2) hue-rotate(18deg);opacity:1}
+}
