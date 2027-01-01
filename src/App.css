@@ -998,7 +998,6 @@ input,select,textarea{accent-color:#58e7ce}
   color:#caff63!important;background:#102b19!important;border-color:#4e9e25!important;box-shadow:0 0 18px #8dff0020!important;
 }
 .doubts-input-row textarea{background:#09180f!important;border-color:#285b3a!important;color:#efffea!important}
-
 .message-content{background:#09180f!important;border-color:#285b3a!important}
 .doubt-message.user .message-content{background:#15351f!important;border-color:#4e9e25!important}
 .doubts-hero h1{color:#f1ffed!important}
@@ -1685,5 +1684,3 @@ input,select,textarea{accent-color:#58e7ce}
  -webkit-text-fill-color:transparent!important;
  filter:drop-shadow(0 0 18px #54dfff55)!important;
 }
-
-[executed on device: Rakshith (70a7d295-88ee-406f-ac83-5a7110d4c32a)]
