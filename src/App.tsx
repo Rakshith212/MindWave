@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Activity, AudioLines, BarChart3, BookOpen, CalendarDays, CheckSquare, Clock3, Home, Layers, Maximize2, Music2, Pause, Play, Plus, RotateCcw, Settings, Sun, Trash2, Target, CalendarCheck, Save, Bot, Send, Sparkles, GraduationCap, MessageCircle, Trash } from "lucide-react";
 import "./App.css";
 import { beginSpotifyLogin, finishSpotifyLogin, getSpotifyAccessToken, getSpotifyPlaylists } from "./spotifyAuth";
@@ -64,7 +64,9 @@ function App() {
   const [micActive, setMicActive] = useState(false);
   const [micError, setMicError] = useState("");
   const [brightness, setBrightness] = useState(62);
-  const [audioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
+  const [audioColour, setAudioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
+  const audioStreamRef = useRef<MediaStream | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
   const [tasks, setTasks] = useState<string[]>([]);
   const [newTask, setNewTask] = useState("");
   const [done, setDone] = useState<string[]>([]);
@@ -225,11 +227,56 @@ function App() {
     }
   }, [dataLoaded,tasks,done,taskDate,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult]);
 
-  // Stable ambient mode: microphone analysis is intentionally disabled to avoid
-  // continuous React updates and expensive visual repaints on tablets.
-  const toggleLights = () => {
-    setMicActive(false);
-    setMicError("Music-reactive lighting is paused for a smoother, stable experience.");
+  // Read the room audio at a capped 8 updates/second; never run a per-frame React loop.
+  const toggleLights = async () => {
+    if (micActive) {
+      audioStreamRef.current?.getTracks().forEach(track => track.stop());
+      audioStreamRef.current = null;
+      void audioContextRef.current?.close();
+      audioContextRef.current = null;
+      setMicActive(false);
+      setAudioColour({hue:190,hue2:218,hue3:270,energy:0.12});
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true},video:false});
+      const AudioContextClass = window.AudioContext || (window as typeof window & {webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
+      if (!AudioContextClass) throw new Error("Audio analysis is not supported in this browser.");
+      const context = new AudioContextClass();
+      await context.resume();
+      const analyser = context.createAnalyser();
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.82;
+      context.createMediaStreamSource(stream).connect(analyser);
+      const bins = new Uint8Array(analyser.frequencyBinCount);
+      audioStreamRef.current = stream;
+      audioContextRef.current = context;
+      setMicError("");
+      setMicActive(true);
+      let lastUpdate = 0;
+      const interval = window.setInterval(() => {
+        analyser.getByteFrequencyData(bins);
+        const band = (from:number,to:number) => {
+          let sum=0; for(let i=from;i<to;i++) sum+=bins[i]||0;
+          return sum/Math.max(1,to-from)/255;
+        };
+        const bass=band(1,8), mids=band(8,35), highs=band(35,100);
+        const energy=Math.min(1,(bass*.55+mids*.3+highs*.15)*1.8);
+        const now=Date.now();
+        if(now-lastUpdate<120)return;
+        lastUpdate=now;
+        setAudioColour(previous=>{
+          const next={hue:Math.round(184+bass*42),hue2:Math.round(202+mids*75),hue3:Math.round(245+highs*75),energy};
+          if(Math.abs(previous.energy-next.energy)<.035 && Math.abs(previous.hue-next.hue)<3 && Math.abs(previous.hue2-next.hue2)<4 && Math.abs(previous.hue3-next.hue3)<4)return previous;
+          return next;
+        });
+      },125);
+      const stopTracks=()=>{window.clearInterval(interval);stream.getTracks().forEach(track=>track.stop());void context.close();};
+      stream.getTracks().forEach(track=>track.addEventListener("ended",stopTracks,{once:true}));
+    } catch(error) {
+      setMicActive(false);
+      setMicError(error instanceof Error?error.message:"Could not start music sync. Allow microphone access and try again.");
+    }
   };
   const setPreset = (next: Mode) => { const duration = next === "Custom" ? customDuration : presets[next]; setMode(next); setMinutes(duration); setRemaining(duration*60); setRunning(false); setTimerCompleted(false); };
   const enableNotifications = async () => {
