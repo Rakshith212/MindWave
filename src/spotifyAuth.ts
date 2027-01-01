@@ -63,3 +63,21 @@ export async function getSpotifyPlaylists(token: string) {
   while (url) { const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } }); const data = await response.json().catch(() => ({})); if (!response.ok) { const detail = data.error?.message || data.error_description || `HTTP ${response.status}`; const guidance = response.status === 403 ? " Check the Spotify app access tier, approved users, and playlist scopes in the Spotify Developer Dashboard." : ""; throw new Error(`Spotify playlist request failed: ${detail}.${guidance}`); } all.push(...(data.items || [])); url = data.next; }
   return all;
 }
+export async function getSpotifyPlaylistTrackUris(token: string, playlistId: string): Promise<string[]> {
+  const uris: string[] = [];
+  let url: string | null = `https://api.spotify.com/v1/playlists/${encodeURIComponent(playlistId)}/items?limit=100&market=from_token&fields=items(item(type,uri,is_playable,is_local)),next`;
+  while (url) {
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const detail = data.error?.message || data.error_description || `HTTP ${response.status}`;
+      throw new Error(`Spotify playlist tracks request failed: ${detail}.`);
+    }
+    for (const entry of data.items || []) {
+      const item = entry.item || entry.track;
+      if (item?.type === "track" && item.uri && item.is_local !== true && item.is_playable !== false) uris.push(item.uri);
+    }
+    url = data.next || null;
+  }
+  return uris;
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Music2, Pause, Play, Shuffle, SkipBack, SkipForward } from "lucide-react";
-import { getSpotifyAccessToken } from "./spotifyAuth";
+import { getSpotifyAccessToken, getSpotifyPlaylistTrackUris } from "./spotifyAuth";
 
 type Track = { name: string; artists: { name: string }[]; album?: { images?: { url: string }[] } };
 type PlaybackState = { paused: boolean; shuffle?: boolean; track_window: { current_track: Track } };
@@ -118,7 +118,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
       const token = await getSpotifyAccessToken();
       if (!token) throw new Error("Reconnect Spotify to allow full playback inside MindWave.");
       setStatus("Turning shuffle off and starting your playlist…");
-      const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+      const trackUris = await getSpotifyPlaylistTrackUris(token, playlistId);\n      if (!trackUris.length) throw new Error("This playlist has no playable tracks available to this Spotify account.");\n      const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
       const shuffleResponse = await fetch(`https://api.spotify.com/v1/me/player/shuffle?state=false&device_id=${encodeURIComponent(deviceId)}`, {
         method: "PUT",
         headers,
@@ -144,7 +144,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
       const response = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(deviceId)}`, {
         method: "PUT",
         headers,
-        body: JSON.stringify({ context_uri: `spotify:playlist:${playlistId}`, offset: { position: 0 }, position_ms: 0 }),
+        body: JSON.stringify({ uris: trackUris, position_ms: 0 }),
       });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
