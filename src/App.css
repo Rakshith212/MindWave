@@ -1710,3 +1710,15 @@ input,select,textarea{accent-color:#58e7ce}
 .timer-card:after,
 .timer-card:before,
 .timer-fullscreen .timer-card:after { opacity: .12 !important; filter: blur(22px) saturate(.65) !important; box-shadow: none !important; }
+
+
+/* Quiet clock for study sessions: readable white, no glow or reactive flashing. */
+.timer-card .timer-display,
+.timer-fullscreen .timer-card .timer-display {
+  color: #9fb8c2 !important;
+  opacity: .82 !important;
+  text-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
