@@ -3445,3 +3445,21 @@ input,select,textarea{accent-color:#58e7ce}
  .study-app .center-stage .timer-card{height:clamp(360px,56svh,470px)!important;min-height:360px!important;padding:100px 10px 24px!important}
  .study-app .center-stage .timer-card .timer-display{font-size:clamp(70px,15vw,125px)!important}
 }
+
+
+/* Refined classic articulated task-lamp proportions and matching light origin. */
+.study-app .center-stage .timer-card .lamp-stand-art{z-index:5!important}
+.study-app .center-stage .timer-card .lamp-beam-art{z-index:2!important}
+.study-app .center-stage .timer-card .lamp-beam-shape{
+ fill:rgba(255,255,255,.13)!important;filter:blur(9px)!important;
+ animation:mw-live-beam 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .lamp-bulb-edge,
+.study-app .center-stage .timer-card .lamp-bulb-glow{
+ animation:mw-live-bulb 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+ left:13%!important;top:38%!important;width:80%!important;height:58%!important;
+ clip-path:polygon(50% 0,62% 0,100% 100%,0 100%)!important;
+}
+.study-app .center-stage .timer-card .session-caption{z-index:7!important}
