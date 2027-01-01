@@ -1715,8 +1715,8 @@ input,select,textarea{accent-color:#58e7ce}
 /* Quiet clock for study sessions: readable white, no glow or reactive flashing. */
 .timer-card .timer-display,
 .timer-fullscreen .timer-card .timer-display {
-  color: #9fb8c2 !important;
-  opacity: .82 !important;
+  color: #8fb9ad !important;
+  opacity: .9 !important;
   text-shadow: none !important;
   filter: none !important;
   animation: none !important;
