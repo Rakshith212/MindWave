@@ -3491,3 +3491,49 @@ input,select,textarea{accent-color:#58e7ce}
 @media(max-width:760px){
  .study-app .center-stage .timer-card .lamp-stand-art{width:70%!important}
 }
+
+
+/* Minimal torch spotlight: no lamp stand or articulated hardware. */
+.study-app .center-stage .timer-card .lamp-stand-art{display:none!important}
+.study-app .center-stage .timer-card{min-height:clamp(420px,62vh,720px)!important}
+.study-app .center-stage .timer-card .spotlight-fixture:before{
+ content:""!important;position:absolute!important;z-index:7!important;
+ top:18px!important;left:50%!important;transform:translateX(-50%) rotate(0deg)!important;
+ width:clamp(112px,13vw,168px)!important;height:34px!important;
+ border-radius:22px 22px 15px 15px!important;
+ background:linear-gradient(180deg,#34383b 0%,#171a1d 45%,#090a0b 100%)!important;
+ border:1px solid rgba(255,255,255,.35)!important;
+ box-shadow:0 5px 14px #000b,inset 0 2px 3px #ffffff24!important;
+}
+.study-app .center-stage .timer-card .lamp-beam-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;pointer-events:none!important}
+.study-app .center-stage .timer-card .lamp-beam-shape{
+ fill:rgba(255,255,255,.13)!important;filter:blur(13px)!important;
+ animation:mw-live-beam 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+ content:""!important;position:absolute!important;z-index:4!important;
+ left:12%!important;top:82px!important;width:76%!important;height:75%!important;
+ clip-path:polygon(47% 0,53% 0,100% 100%,0 100%)!important;
+ background-image:
+ radial-gradient(circle at 12% 18%,#ffffffd9 0 1px,transparent 2px),
+ radial-gradient(circle at 27% 42%,#ffffffb8 0 1px,transparent 2px),
+ radial-gradient(circle at 45% 26%,#ffffffd9 0 1.2px,transparent 2px),
+ radial-gradient(circle at 62% 57%,#ffffffc9 0 1px,transparent 2px),
+ radial-gradient(circle at 79% 32%,#ffffffc9 0 1px,transparent 2px),
+ radial-gradient(circle at 36% 73%,#ffffffb8 0 1px,transparent 2px),
+ radial-gradient(circle at 71% 82%,#ffffffb8 0 1px,transparent 2px)!important;
+ animation:mw-dust-drift 13s linear infinite,mw-dust-shimmer 3.1s ease-in-out infinite alternate!important;
+}
+.study-app .center-stage .timer-card .session-caption{z-index:8!important}
+.study-app.timer-fullscreen{position:fixed!important;inset:0!important;z-index:9999!important;width:100vw!important;height:100vh!important;min-height:100vh!important;overflow:auto!important;background:#000!important;padding:0!important}
+.study-app.timer-fullscreen .sidebar,.study-app.timer-fullscreen .topbar,.study-app.timer-fullscreen .spotify-card,.study-app.timer-fullscreen .right-column,.study-app.timer-fullscreen .mode-tabs{display:none!important}
+.study-app.timer-fullscreen .app-content{width:100%!important;height:100%!important;min-height:100vh!important;padding:0!important}
+.study-app.timer-fullscreen .dashboard,.study-app.timer-fullscreen .main-grid,.study-app.timer-fullscreen .center-stage{display:flex!important;width:100%!important;height:100%!important;min-height:100vh!important;max-width:none!important;margin:0!important;padding:0!important}
+.study-app.timer-fullscreen .center-stage{flex-direction:column!important;justify-content:center!important;align-items:stretch!important}
+.study-app.timer-fullscreen .timer-card{width:100vw!important;height:100vh!important;min-height:100vh!important;max-height:none!important;flex:1 1 100%!important;padding:clamp(120px,18vh,220px) 4vw 100px!important;border-radius:0!important}
+.study-app.timer-fullscreen .timer-display{font-size:clamp(100px,18vw,260px)!important}
+.study-app.timer-fullscreen .timer-buttons{position:fixed!important;bottom:28px!important;left:50%!important;transform:translateX(-50%)!important;z-index:20!important}
+@media(max-width:760px){
+ .study-app .center-stage .timer-card{min-height:420px!important}
+ .study-app.timer-fullscreen .timer-display{font-size:clamp(64px,18vw,150px)!important}
+}
