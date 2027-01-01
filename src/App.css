@@ -1823,3 +1823,31 @@ input,select,textarea{accent-color:#58e7ce}
 .sidebar,.app-content{position:relative!important;z-index:2!important}
 .study-app:after{z-index:0!important;pointer-events:none!important}
 @keyframes mw-backlight-drift{0%{transform:translate3d(-2%,0,0) scale(.92)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+
+
+/* FIX: make ambient backlights visible inside the fullscreen timer panel. */
+.timer-fullscreen .timer-card{
+  isolation:isolate!important;
+  background:
+    radial-gradient(ellipse 58% 62% at 12% 88%,hsl(var(--music-hue) 100% 54% / .42),transparent 74%),
+    radial-gradient(ellipse 58% 62% at 88% 88%,hsl(var(--music-hue-2) 100% 56% / .38),transparent 74%),
+    radial-gradient(ellipse 48% 52% at 50% 100%,hsl(var(--music-hue-3) 100% 58% / .30),transparent 76%),
+    linear-gradient(145deg,#071e29 0%,#082633 52%,#071b29 100%)!important;
+}
+.timer-fullscreen .timer-card .ocean-wave-layer{
+  z-index:2!important;
+  opacity:.9!important;
+  mix-blend-mode:screen!important;
+  filter:blur(2px) saturate(1.9) brightness(1.25)!important;
+}
+.timer-fullscreen .timer-card .ocean-wave-one{
+  background:linear-gradient(180deg,hsl(var(--music-hue) 100% 68% / .68),hsl(var(--music-hue) 100% 48% / .26) 42%,transparent 100%)!important;
+}
+.timer-fullscreen .timer-card .ocean-wave-two{
+  background:linear-gradient(180deg,hsl(var(--music-hue-2) 100% 68% / .58),hsl(var(--music-hue-2) 100% 45% / .22) 48%,transparent 100%)!important;
+}
+.timer-fullscreen .timer-card .ocean-wave-three{
+  background:linear-gradient(180deg,hsl(var(--music-hue-3) 100% 72% / .48),hsl(var(--music-hue-3) 100% 48% / .18) 52%,transparent 100%)!important;
+}
+.timer-fullscreen .timer-card .session-caption,
+.timer-fullscreen .timer-card .timer-display{z-index:5!important}
