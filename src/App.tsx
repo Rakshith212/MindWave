@@ -439,47 +439,7 @@ function App() {
             <article className="timer-card glass">
               <div className="spotlight-fixture" aria-hidden="true">
                 <svg className="lamp-beam-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
-                  <path className="lamp-beam-shape" d="M 450 245 Q 480 255 510 245 L 820 590 L 250 590 Z"/>
-                </svg>
-                <svg className="lamp-stand-art" viewBox="0 0 600 600" preserveAspectRatio="xMinYMid meet">
-                  <defs>
-                    <linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0" stopColor="#101416"/><stop offset=".2" stopColor="#424a4e"/><stop offset=".48" stopColor="#c1c7ca"/><stop offset=".68" stopColor="#596166"/><stop offset="1" stopColor="#111517"/>
-                    </linearGradient>
-                    <linearGradient id="lampShade" x1="0" y1="0" x2=".35" y2="1">
-                      <stop offset="0" stopColor="#737b80"/><stop offset=".4" stopColor="#343c40"/><stop offset="1" stopColor="#0b0e10"/>
-                    </linearGradient>
-                    <radialGradient id="lampReflector" cx=".5" cy=".2" r=".9">
-                      <stop offset="0" stopColor="#fff"/><stop offset=".55" stopColor="#e1e5e7"/><stop offset="1" stopColor="#929a9e"/>
-                    </radialGradient>
-                  </defs>
-                  {/* weighted circular base */}
-                  <ellipse cx="92" cy="566" rx="78" ry="15" fill="#080b0d" stroke="#626b70" strokeWidth="4"/>
-                  <ellipse cx="92" cy="561" rx="67" ry="8" fill="url(#lampMetal)" opacity=".9"/>
-                  <path d="M82 552 L103 531 L120 539 L104 561Z" fill="url(#lampMetal)" stroke="#596166" strokeWidth="2"/>
-                  {/* rear arm: two parallel metal bars */}
-                  <path d="M111 535 L245 362" stroke="#090c0e" strokeWidth="19" strokeLinecap="round"/>
-                  <path d="M111 535 L245 362" stroke="url(#lampMetal)" strokeWidth="11" strokeLinecap="round"/>
-                  <path d="M124 525 L253 358" stroke="#9da5a9" strokeWidth="2" opacity=".65"/>
-                  {/* elbow hinge */}
-                  <circle cx="245" cy="362" r="17" fill="#14191c" stroke="#8c9599" strokeWidth="4"/>
-                  <circle cx="245" cy="362" r="6" fill="#c2c8ca"/>
-                  {/* upper arm */}
-                  <path d="M254 350 L397 194" stroke="#080b0d" strokeWidth="19" strokeLinecap="round"/>
-                  <path d="M254 350 L397 194" stroke="url(#lampMetal)" strokeWidth="11" strokeLinecap="round"/>
-                  <path d="M265 340 L404 192" stroke="#c0c6c9" strokeWidth="2" opacity=".65"/>
-                  {/* tension spring along upper arm */}
-                  <path d="M282 322 Q289 312 296 318 T310 304 T324 290 T338 276 T352 262 T366 248" fill="none" stroke="#aeb6ba" strokeWidth="3" strokeLinecap="round"/>
-                  {/* shade hinge and short neck */}
-                  <circle cx="397" cy="194" r="13" fill="#20272b" stroke="#aeb6ba" strokeWidth="4"/>
-                  <path d="M400 190 L426 174" stroke="url(#lampMetal)" strokeWidth="14" strokeLinecap="round"/>
-                  {/* classic domed metal reflector shade */}
-                  <path d="M410 169 Q418 125 465 116 Q514 111 548 143 L579 190 Q584 202 574 211 L548 228 Q535 235 519 229 L443 204 Q411 194 410 169Z" fill="url(#lampShade)" stroke="#929ba0" strokeWidth="4"/>
-                  <path d="M416 170 Q430 132 469 128 Q515 126 548 151" fill="none" stroke="#d1d6d8" strokeWidth="3" opacity=".5"/>
-                  {/* reflector lip and glowing bulb, facing down */}
-                  <path d="M443 204 Q493 226 548 228 Q565 225 578 208" fill="none" stroke="#c6cdd0" strokeWidth="6"/>
-                  <path d="M454 209 Q500 235 548 235 Q562 231 572 215" fill="none" stroke="url(#lampReflector)" strokeWidth="11" strokeLinecap="round" className="lamp-bulb-edge"/>
-                  <ellipse cx="520" cy="231" rx="42" ry="10" fill="#fff" opacity=".96" className="lamp-bulb-glow"/>
+                  <path className="lamp-beam-shape" d="M 475 95 Q 500 105 525 95 L 870 600 L 130 600 Z"/>
                 </svg>
               </div>
               <div className="ocean-wave-layer ocean-wave-one" aria-hidden="true"/>
