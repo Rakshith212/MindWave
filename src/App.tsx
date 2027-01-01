@@ -254,7 +254,7 @@ function App() {
     resumeAudio();
     const analyser = context.createAnalyser();
     analyser.fftSize = 1024;
-    analyser.smoothingTimeConstant = 0.88;
+    analyser.smoothingTimeConstant = 0.78;
     analyser.minDecibels = -85;
     analyser.maxDecibels = -18;
     const source = context.createMediaStreamSource(audioStreamRef.current);
@@ -264,13 +264,13 @@ function App() {
     let last = 0;
     let smoothed = 0;
     const tick = (now: number) => {
-      if (now - last > 220) {
+      if (now - last > 120) {
         last = now;
         analyser.getByteFrequencyData(bins);
         const band = (a: number, b: number) => bins.slice(a,b).reduce((s,n)=>s+n,0) / Math.max(1,b-a) / 255;
         const bass = band(1,18), mids = band(18,100), highs = band(100,300);
         const raw = bass*.58 + mids*.27 + highs*.15;
-        smoothed = smoothed*.9 + raw*.1;
+        smoothed = smoothed*.76 + raw*.24;
         const energy = Math.min(.42, Math.pow(smoothed, .55)*1.9);
         // Distinct music-reactive colour families. The microphone provides frequency
         // energy, not genre labels, so the palette follows the dominant sound profile.
