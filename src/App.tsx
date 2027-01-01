@@ -439,20 +439,35 @@ function App() {
             <article className="timer-card glass">
               <div className="spotlight-fixture" aria-hidden="true">
                 <svg className="lamp-beam-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
-                  <path className="lamp-beam-shape" d="M 475 148 L 548 148 L 900 590 L 180 590 Z"/>
+                  <path className="lamp-beam-shape" d="M 535 238 Q 570 248 610 226 L 930 590 L 130 590 Z"/>
                 </svg>
                 <svg className="lamp-stand-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
                   <defs>
-                    <linearGradient id="lampMetal" x1="0" x2="1"><stop offset="0" stopColor="#090b0d"/><stop offset=".38" stopColor="#a5aaad"/><stop offset=".58" stopColor="#414649"/><stop offset="1" stopColor="#080a0b"/></linearGradient>
-                    <linearGradient id="lampShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#777d80"/><stop offset=".55" stopColor="#34393c"/><stop offset="1" stopColor="#090b0d"/></linearGradient>
+                    <linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#080a0c"/><stop offset=".22" stopColor="#555c60"/><stop offset=".48" stopColor="#c0c5c7"/><stop offset=".68" stopColor="#52585c"/><stop offset="1" stopColor="#080a0c"/></linearGradient>
+                    <linearGradient id="lampShade" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stopColor="#aeb4b7"/><stop offset=".32" stopColor="#5a6266"/><stop offset=".78" stopColor="#202629"/><stop offset="1" stopColor="#090b0d"/></linearGradient>
+                    <linearGradient id="lampInside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff"/><stop offset="1" stopColor="#b8c0c4"/></linearGradient>
                   </defs>
-                  <ellipse cx="112" cy="565" rx="92" ry="13" fill="url(#lampMetal)" stroke="#858b8d" strokeWidth="3"/>
-                  <path d="M112 550 L245 350 L455 170" fill="none" stroke="#080a0b" strokeWidth="22" strokeLinecap="round"/>
-                  <path d="M112 550 L245 350 L455 170" fill="none" stroke="url(#lampMetal)" strokeWidth="13" strokeLinecap="round"/>
-                  <circle cx="245" cy="350" r="15" fill="url(#lampMetal)" stroke="#aeb3b5" strokeWidth="3"/>
-                  <path d="M440 168 Q460 145 484 142 L555 158 Q588 172 612 215 L558 250 Q532 262 509 245 L458 208 Q438 193 440 168Z" fill="url(#lampShade)" stroke="#858b8d" strokeWidth="3"/>
-                  <path d="M458 202 Q506 224 558 250 L611 215" fill="none" stroke="#f4f5f6" strokeWidth="9" strokeLinecap="round" className="lamp-bulb-edge"/>
-                  <ellipse cx="535" cy="233" rx="62" ry="12" fill="#fff" opacity=".92" className="lamp-bulb-glow"/>
+                  <!-- Heavy circular foot and short upright socket -->
+                  <ellipse cx="125" cy="563" rx="100" ry="17" fill="#050607" stroke="#858c90" strokeWidth="4"/>
+                  <ellipse cx="125" cy="558" rx="88" ry="10" fill="url(#lampMetal)" stroke="#aab0b3" strokeWidth="2"/>
+                  <path d="M119 550 L139 520 L155 530 L138 557Z" fill="url(#lampMetal)" stroke="#70777b" strokeWidth="2"/>
+                  <!-- Twin parallel spring arms rising from the base hinge -->
+                  <path d="M145 530 L275 360 L470 176" fill="none" stroke="#050708" strokeWidth="24" strokeLinecap="round"/>
+                  <path d="M145 530 L275 360 L470 176" fill="none" stroke="url(#lampMetal)" strokeWidth="14" strokeLinecap="round"/>
+                  <path d="M166 510 L288 353 L450 188" fill="none" stroke="#101416" strokeWidth="7" strokeLinecap="round"/>
+                  <path d="M166 510 L288 353 L450 188" fill="none" stroke="#a5abae" strokeWidth="2.5" strokeLinecap="round" opacity=".9"/>
+                  <!-- Exposed tension spring -->
+                  <path d="M298 341 Q305 330 312 336 T326 328 T340 315 T354 303 T368 290 T382 278 T396 265" fill="none" stroke="#b7bdc0" strokeWidth="4" strokeLinecap="round"/>
+                  <circle cx="275" cy="360" r="19" fill="#151a1d" stroke="#c3c8ca" strokeWidth="4"/>
+                  <circle cx="275" cy="360" r="7" fill="#697176" stroke="#090b0d" strokeWidth="2"/>
+                  <!-- Head pivot and angled metal shade -->
+                  <path d="M450 181 L475 151" stroke="url(#lampMetal)" strokeWidth="17" strokeLinecap="round"/>
+                  <circle cx="466" cy="164" r="14" fill="#30373a" stroke="#c2c7c9" strokeWidth="4"/>
+                  <path d="M452 143 Q466 112 505 119 L574 140 Q618 157 650 204 L618 238 Q600 254 575 245 L493 211 Q454 195 452 143Z" fill="url(#lampShade)" stroke="#aeb5b8" strokeWidth="4"/>
+                  <path d="M454 176 Q520 205 575 245 Q606 258 628 234" fill="none" stroke="#d8dddf" strokeWidth="5" opacity=".75"/>
+                  <path d="M493 211 Q551 244 618 238" fill="none" stroke="#f7f9fa" strokeWidth="10" strokeLinecap="round" className="lamp-bulb-edge"/>
+                  <ellipse cx="560" cy="232" rx="58" ry="14" fill="url(#lampInside)" opacity=".98" className="lamp-bulb-glow"/>
+                  <ellipse cx="560" cy="234" rx="42" ry="8" fill="#fff" opacity=".95"/>
                 </svg>
               </div>
               <div className="ocean-wave-layer ocean-wave-one" aria-hidden="true"/>
