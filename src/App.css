@@ -3090,3 +3090,85 @@ input,select,textarea{accent-color:#58e7ce}
   .study-app .center-stage .timer-card .timer-display{font-size:clamp(70px,12vw,132px)!important}
 }
 @media(prefers-reduced-motion:reduce){.study-app .center-stage .timer-card .spotlight-lamp:after{animation:none!important}}
+
+
+/* Realistic monochrome study-lamp scene: black stage, white timer, moving dust. */
+.study-app .center-stage .timer-card{
+  background:#000!important;
+  border:1px solid rgba(255,255,255,.075)!important;
+  box-shadow:0 26px 80px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp{
+  background:linear-gradient(180deg,#202326 0%,#090b0d 55%,#030405 100%)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:0 9px 26px rgba(0,0,0,.95),inset 0 1px rgba(255,255,255,.09),inset 0 -5px 8px rgba(255,255,255,.025)!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp:after{
+  background:#fff!important;
+  box-shadow:0 0 5px 2px rgba(255,255,255,.98),0 0 18px 8px rgba(255,255,255,.54),0 0 42px 17px rgba(255,255,255,.16)!important;
+  animation:mw-live-bulb 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-beam{
+  background:linear-gradient(180deg,rgba(255,255,255,.27) 0%,rgba(255,255,255,.16) 26%,rgba(255,255,255,.075) 62%,rgba(255,255,255,.018) 90%,transparent 100%)!important;
+  filter:blur(10px)!important;
+  animation:mw-live-beam 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-pool{
+  background:radial-gradient(ellipse,rgba(255,255,255,.20) 0%,rgba(255,255,255,.075) 35%,rgba(255,255,255,.018) 58%,transparent 76%)!important;
+  animation:mw-live-pool 2.9s steps(1,end) infinite!important;
+}
+/* Fine suspended dust specks inside the cone; background remains completely still. */
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+  content:""!important;position:absolute!important;z-index:3!important;
+  left:24%!important;top:clamp(58px,8vh,82px)!important;width:52%!important;height:68%!important;
+  pointer-events:none!important;opacity:.72!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.92) 0 1px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.72) 0 .8px,transparent 1.6px),
+    radial-gradient(circle,rgba(255,255,255,.8) 0 1.1px,transparent 2px),
+    radial-gradient(circle,rgba(255,255,255,.58) 0 .7px,transparent 1.5px),
+    radial-gradient(circle,rgba(255,255,255,.85) 0 .9px,transparent 1.8px),
+    radial-gradient(circle,rgba(255,255,255,.6) 0 .7px,transparent 1.5px);
+  background-size:83px 97px,119px 131px,151px 113px,97px 157px,173px 149px,137px 181px;
+  background-position:8px 16px,34px 62px,70px 8px,21px 91px,98px 47px,56px 123px;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.55));
+  animation:mw-dust-drift 13s linear infinite, mw-dust-shimmer 3.1s ease-in-out infinite alternate!important;
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)!important;
+}
+.study-app .center-stage .timer-card .timer-display{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 0 22px rgba(255,255,255,.12),0 2px 35px rgba(255,255,255,.08)!important;
+}
+@keyframes mw-live-bulb{
+  0%,7%,9%,15%,17%,31%,33%,48%,50%,69%,71%,84%,86%,100%{opacity:1;filter:brightness(1.08)}
+  8%,16%,32%,49%,70%,85%{opacity:.58;filter:brightness(.62)}
+  22%{opacity:.9;filter:brightness(.92)}
+  23%{opacity:.72;filter:brightness(.76)}
+  24%{opacity:1;filter:brightness(1.18)}
+  57%{opacity:.82;filter:brightness(.88)}
+  58%{opacity:1;filter:brightness(1.12)}
+}
+@keyframes mw-live-beam{
+  0%,7%,9%,15%,17%,31%,33%,48%,50%,69%,71%,84%,86%,100%{opacity:.94}
+  8%,16%,32%,49%,70%,85%{opacity:.55}
+  22%,24%,58%{opacity:1}
+  23%,57%{opacity:.72}
+}
+@keyframes mw-live-pool{
+  0%,7%,9%,15%,17%,31%,33%,48%,50%,69%,71%,84%,86%,100%{opacity:.9}
+  8%,16%,32%,49%,70%,85%{opacity:.5}
+  22%,24%,58%{opacity:1}
+  23%,57%{opacity:.68}
+}
+@keyframes mw-dust-drift{
+  0%{background-position:8px 16px,34px 62px,70px 8px,21px 91px,98px 47px,56px 123px;transform:translate3d(-1%,0,0)}
+  50%{background-position:25px -16px,17px 31px,86px -19px,7px 56px,119px 16px,40px 88px;transform:translate3d(1%,0,0)}
+  100%{background-position:8px -48px,34px 0,70px -46px,21px 21px,98px -15px,56px 53px;transform:translate3d(-1%,0,0)}
+}
+@keyframes mw-dust-shimmer{0%{opacity:.38}45%{opacity:.76}100%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){
+  .study-app .center-stage .timer-card .spotlight-lamp:after,
+  .study-app .center-stage .timer-card .spotlight-beam,
+  .study-app .center-stage .timer-card .spotlight-pool,
+  .study-app .center-stage .timer-card .spotlight-fixture:after{animation:none!important}
+}
