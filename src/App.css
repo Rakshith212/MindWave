@@ -1698,14 +1698,13 @@ input,select,textarea{accent-color:#58e7ce}
 .timer-card:after,
 .timer-card:before,
 .timer-fullscreen .timer-card:after {
-  animation: none !important;
-  transition: opacity .75s ease, filter .75s ease, background .75s ease !important;
+  transition: opacity .16s ease, filter .16s ease, background .16s ease, box-shadow .16s ease !important;
 }
-.wave-field { opacity: .42 !important; mix-blend-mode: screen !important; }
+.wave-field { opacity: .72 !important; mix-blend-mode: screen !important; animation: light-spectrum 24s linear infinite !important; }
 .wave-field:before,
 .wave-field:after { opacity: calc(.18 + var(--music-energy) * .42) !important; }
-.wave-field .wave { opacity: calc(.42 + var(--music-energy) * .58) !important; filter: blur(18px) saturate(1.8) !important; box-shadow: 0 0 54px hsl(var(--music-hue) 100% 62% / .52), 0 0 110px hsl(var(--music-hue-2) 100% 58% / .28) !important; transition: border-color .55s ease, box-shadow .55s ease, opacity .55s ease !important; }
-.study-app:after { opacity: 1 !important; background: radial-gradient(ellipse 72% 78% at 12% 72%, hsl(var(--music-hue) 100% 56% / calc(.22 + var(--music-energy) * .58)), transparent 72%), radial-gradient(ellipse 72% 78% at 88% 70%, hsl(var(--music-hue-2) 100% 56% / calc(.20 + var(--music-energy) * .56)), transparent 72%), radial-gradient(ellipse 70% 72% at 50% 105%, hsl(var(--music-hue-3) 100% 58% / calc(.18 + var(--music-energy) * .52)), transparent 75%), linear-gradient(180deg, #04111b22, #02091222) !important; filter: saturate(1.8) brightness(calc(1.05 + var(--music-energy) * .65)) !important; transition: background .55s ease, filter .55s ease !important; }
+.wave-field .wave { opacity: calc(.48 + var(--music-energy) * .52) !important; filter: blur(12px) saturate(2.5) brightness(calc(1.15 + var(--music-energy) * 1.15)) !important; box-shadow: 0 0 calc(70px + var(--music-energy) * 90px) hsl(var(--music-hue) 100% 62% / .88), 0 0 150px hsl(var(--music-hue-2) 100% 58% / .62) !important; transition: border-color .16s ease, box-shadow .16s ease, opacity .16s ease, filter .16s ease !important; }
+.study-app:after { opacity: 1 !important; background: radial-gradient(ellipse 72% 78% at 12% 72%, hsl(var(--music-hue) 100% 56% / calc(.30 + var(--music-energy) * .68)), transparent 72%), radial-gradient(ellipse 72% 78% at 88% 70%, hsl(var(--music-hue-2) 100% 56% / calc(.28 + var(--music-energy) * .66)), transparent 72%), radial-gradient(ellipse 70% 72% at 50% 105%, hsl(var(--music-hue-3) 100% 58% / calc(.26 + var(--music-energy) * .62)), transparent 75%), linear-gradient(180deg, #04111b22, #02091222) !important; filter: saturate(2.4) brightness(calc(1.12 + var(--music-energy) * 1.1)) !important; transition: background .16s ease, filter .16s ease !important; }
 .ocean-wave-layer { opacity: calc(.16 + var(--music-energy) * .62) !important; filter: blur(23px) saturate(1.25) !important; }
 .timer-card:after,
 .timer-card:before,
