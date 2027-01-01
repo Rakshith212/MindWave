@@ -438,10 +438,25 @@ function App() {
             <div className="mode-tabs">{(["Pomodoro","Deep Focus","Long Focus","Custom"] as Mode[]).map(item=><button key={item} className={mode===item?"chosen":""} onClick={()=>setPreset(item)}>{item}{item==="Custom"?` · ${customDuration}m`:""}</button>)}</div>
             <article className="timer-card glass">
               <div className="spotlight-fixture" aria-hidden="true">
-                <svg className="lamp-beam-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
-                  <path className="lamp-beam-shape" d="M 475 95 Q 500 105 525 95 L 870 600 L 130 600 Z"/>
+                <svg className="torch-hero" viewBox="0 0 260 110">
+                  <defs>
+                    <linearGradient id="torchBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#687078"/><stop offset=".22" stopColor="#252b31"/><stop offset=".58" stopColor="#0b0e12"/><stop offset=".82" stopColor="#343b42"/><stop offset="1" stopColor="#080a0d"/></linearGradient>
+                    <linearGradient id="torchRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#11161b"/><stop offset=".45" stopColor="#c4cbd0"/><stop offset="1" stopColor="#252b31"/></linearGradient>
+                    <radialGradient id="torchLens" cx=".5" cy=".45" r=".6"><stop offset="0" stopColor="#fff"/><stop offset=".35" stopColor="#eaf5ff"/><stop offset=".72" stopColor="#7f9aaa"/><stop offset="1" stopColor="#17232c"/></radialGradient>
+                  </defs>
+                  <ellipse cx="130" cy="88" rx="64" ry="12" fill="#fff" opacity=".08"/>
+                  <path d="M42 24 Q52 13 75 13 L180 13 Q197 13 207 25 L207 53 Q197 65 180 65 L75 65 Q52 65 42 53Z" fill="url(#torchBody)" stroke="#929ba3" strokeWidth="2"/>
+                  <path d="M58 21 L177 21 Q189 21 195 28" fill="none" stroke="#d5dce1" strokeWidth="2" opacity=".45"/>
+                  <path d="M75 14 L75 64 M91 15 L91 63 M164 15 L164 63" stroke="#080b0e" strokeWidth="3" opacity=".8"/>
+                  <path d="M181 13 Q215 17 220 30 L220 49 Q215 62 181 65Z" fill="#151b20" stroke="#aab3ba" strokeWidth="3"/>
+                  <ellipse cx="219" cy="39" rx="13" ry="27" fill="url(#torchRim)" stroke="#d4dce1" strokeWidth="2"/>
+                  <ellipse cx="222" cy="39" rx="8" ry="20" fill="url(#torchLens)" className="torch-lens"/>
+                  <path d="M224 20 Q236 39 224 58" fill="none" stroke="#fff" strokeWidth="2" opacity=".75"/>
+                  <path d="M48 29 L35 29 L35 49 L48 49" fill="#151a1f" stroke="#77818a" strokeWidth="2"/>
                 </svg>
-              </div>
+                <svg className="lamp-beam-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
+                  <path className="lamp-beam-shape" d="M 478 104 Q 500 112 522 104 L 850 600 L 150 600 Z"/>
+                </svg>
               <div className="ocean-wave-layer ocean-wave-one" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-two" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-three" aria-hidden="true"/>
