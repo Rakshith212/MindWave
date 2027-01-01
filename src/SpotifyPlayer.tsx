@@ -51,6 +51,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
   const [deviceId, setDeviceId] = useState("");
   const [paused, setPaused] = useState(true);
   const [track, setTrack] = useState<Track | null>(null);
+  const [playingPlaylistId, setPlayingPlaylistId] = useState("");
   const [status, setStatus] = useState("Connecting the MindWave player to Spotify…");
   const [busy, setBusy] = useState(false);
 
@@ -149,6 +150,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
         if (response.status === 403) throw new Error("Spotify could not start in MindWave. Confirm this is a Premium account and that this Spotify app is allowed to use playback.");
         throw new Error(data.error?.message || `Spotify playback could not start (HTTP ${response.status}).`);
       }
+      setPlayingPlaylistId(playlistId);
       setStatus("Playing the selected playlist in order.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Spotify playback could not start.");
@@ -169,7 +171,7 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
     </div>
     <div className="mindwave-player-controls">
       <button type="button" aria-label="Previous track" disabled={!deviceId || busy} onClick={() => void runControl("previousTrack")}><SkipBack size={18}/></button>
-      <button type="button" className="mindwave-player-main" disabled={!deviceId || busy} onClick={track ? () => void runControl("togglePlay") : () => void startPlaylist()} aria-label={paused ? "Play" : "Pause"}>{paused ? <Play size={19} fill="currentColor"/> : <Pause size={19} fill="currentColor"/>}</button>
+      <button type="button" className="mindwave-player-main" disabled={!deviceId || busy} onClick={playingPlaylistId === playlistId ? () => void runControl("togglePlay") : () => void startPlaylist()} aria-label={playingPlaylistId === playlistId && !paused ? "Pause" : "Play"}>{paused ? <Play size={19} fill="currentColor"/> : <Pause size={19} fill="currentColor"/>}</button>
       <button type="button" aria-label="Next track" disabled={!deviceId || busy} onClick={() => void runControl("nextTrack")}><SkipForward size={18}/></button>
       <button type="button" className="mindwave-player-start" disabled={!deviceId || busy} onClick={() => void startPlaylist()}>{busy ? "Starting…" : "Play playlist"}</button>
     </div>
