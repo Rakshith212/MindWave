@@ -266,32 +266,29 @@ function App() {
       const context = new AudioContextClass();
       await context.resume();
       const analyser = context.createAnalyser();
-      analyser.fftSize = 512;
-      analyser.smoothingTimeConstant = 0.58;
+      // Keep microphone analysis lightweight on tablets: fewer FFT bins and fewer React updates.
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.72;
       context.createMediaStreamSource(stream).connect(analyser);
       const bins = new Uint8Array(analyser.frequencyBinCount);
       audioStreamRef.current = stream;
       audioContextRef.current = context;
       setMicError("");
       setMicActive(true);
-      let lastUpdate = 0;
       audioIntervalRef.current = window.setInterval(() => {
         analyser.getByteFrequencyData(bins);
         const band = (from:number,to:number) => {
           let sum=0; for(let i=from;i<to;i++) sum+=bins[i]||0;
           return sum/Math.max(1,to-from)/255;
         };
-        const bass=band(1,8), mids=band(8,35), highs=band(35,100);
+        const bass=band(1,6), mids=band(6,24), highs=band(24,64);
         const energy=Math.min(1,(bass*.55+mids*.3+highs*.15)*2.35);
-        const now=Date.now();
-        if(now-lastUpdate<75)return;
-        lastUpdate=now;
         setAudioColour(previous=>{
           const next={hue:Math.round(185+bass*105),hue2:Math.round(190+mids*145),hue3:Math.round(230+highs*125),energy};
-          if(Math.abs(previous.energy-next.energy)<.018 && Math.abs(previous.hue-next.hue)<2 && Math.abs(previous.hue2-next.hue2)<2 && Math.abs(previous.hue3-next.hue3)<2)return previous;
+          if(Math.abs(previous.energy-next.energy)<.04 && Math.abs(previous.hue-next.hue)<5 && Math.abs(previous.hue2-next.hue2)<5 && Math.abs(previous.hue3-next.hue3)<5)return previous;
           return next;
         });
-      },75);
+      },150);
       const stopTracks=()=>{if(audioIntervalRef.current!==null)window.clearInterval(audioIntervalRef.current);audioIntervalRef.current=null;stream?.getTracks().forEach(track=>track.stop());void context.close();audioStreamRef.current=null;audioContextRef.current=null;setMicActive(false);setAudioColour({hue:190,hue2:218,hue3:270,energy:0.12});};
       stream.getAudioTracks().forEach(track=>track.addEventListener("ended",stopTracks,{once:true}));
     } catch(error) {
