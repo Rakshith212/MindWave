@@ -3608,3 +3608,75 @@ input,select,textarea{accent-color:#58e7ce}
 .study-app.timer-fullscreen .spotlight-fixture:after{
  top:clamp(170px,22vh,230px)!important;
 }
+
+
+/* Final torch treatment: broad reflector head, knurled grip, lens aimed down. */
+.study-app .center-stage .timer-card .torch-hero{
+ position:absolute!important;z-index:12!important;top:clamp(4px,1.2vh,16px)!important;
+ left:50%!important;transform:translateX(-50%)!important;
+ width:clamp(150px,13vw,205px)!important;height:clamp(165px,25vh,245px)!important;
+ overflow:visible!important;filter:drop-shadow(0 10px 18px #000e)!important;
+}
+.study-app .center-stage .timer-card .torch-lens{
+ animation:mw-live-bulb 2.9s steps(1,end) infinite!important;
+ filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 28px rgba(255,245,220,.8))!important;
+}
+.study-app .center-stage .timer-card .lamp-beam-art{z-index:2!important}
+.study-app .center-stage .timer-card .lamp-beam-shape{
+ d:path("M 450 220 Q 500 232 550 220 L 940 600 L 60 600 Z")!important;
+ fill:rgba(244,239,224,.15)!important;filter:blur(20px)!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+ top:clamp(170px,24vh,240px)!important;left:9%!important;width:82%!important;height:72%!important;
+ clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)!important;
+}
+.study-app.timer-fullscreen .app-content,
+.study-app.timer-fullscreen .dashboard,
+.study-app.timer-fullscreen .main-grid,
+.study-app.timer-fullscreen .center-stage{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ min-height:0!important;max-height:100dvh!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;display:block!important;
+}
+.study-app.timer-fullscreen .timer-card{
+ position:absolute!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;
+ overflow:hidden!important;border:0!important;border-radius:0!important;background:#000!important;
+ display:block!important;
+}
+.study-app.timer-fullscreen .torch-hero{
+ top:clamp(4px,1vh,14px)!important;width:clamp(155px,13vw,210px)!important;
+ height:clamp(165px,24vh,245px)!important;
+}
+.study-app.timer-fullscreen .timer-display{
+ position:absolute!important;z-index:10!important;left:50%!important;top:57%!important;
+ transform:translate(-50%,-50%)!important;margin:0!important;padding:0!important;
+ width:100%!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(76px,13.5vw,210px)!important;line-height:.95!important;
+}
+.study-app.timer-fullscreen .session-caption{
+ position:absolute!important;z-index:11!important;left:50%!important;right:auto!important;
+ top:40%!important;transform:translateX(-50%)!important;width:max-content!important;
+ max-width:90vw!important;text-align:center!important;font-size:clamp(9px,1.1vw,14px)!important;
+}
+.study-app.timer-fullscreen .timer-bars{display:none!important}
+.study-app.timer-fullscreen .timer-buttons{
+ position:fixed!important;z-index:40!important;left:50%!important;right:auto!important;
+ bottom:clamp(16px,4vh,42px)!important;transform:translateX(-50%)!important;
+ margin:0!important;width:max-content!important;
+}
+.study-app.timer-fullscreen .spotlight-fixture:after{
+ top:clamp(175px,25vh,245px)!important;height:68%!important;
+}
+.study-app.timer-fullscreen .lamp-beam-art{position:absolute!important;inset:0!important}
+@media(max-width:760px){
+ .study-app.timer-fullscreen .timer-display{top:56%!important;font-size:clamp(58px,15vw,112px)!important}
+ .study-app.timer-fullscreen .session-caption{top:39%!important}
+ .study-app.timer-fullscreen .timer-buttons{bottom:12px!important}
+}
+@media(max-height:600px){
+ .study-app.timer-fullscreen .torch-hero{height:145px!important;width:120px!important}
+ .study-app.timer-fullscreen .timer-display{top:57%!important;font-size:clamp(58px,12vw,130px)!important}
+ .study-app.timer-fullscreen .session-caption{top:35%!important}
+ .study-app.timer-fullscreen .timer-buttons{bottom:8px!important}
+}
