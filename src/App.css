@@ -3172,3 +3172,80 @@ input,select,textarea{accent-color:#58e7ce}
   .study-app .center-stage .timer-card .spotlight-pool,
   .study-app .center-stage .timer-card .spotlight-fixture:after{animation:none!important}
 }
+
+
+/* Articulated desk lamp: visible weighted base, two metal arms and a tilted shade. */
+.study-app .center-stage .timer-card .desk-lamp-base{
+  position:absolute!important;z-index:4!important;
+  left:clamp(22px,7.5%,92px)!important;bottom:clamp(24px,6%,52px)!important;
+  width:clamp(104px,15%,170px)!important;height:clamp(15px,2.5%,23px)!important;
+  border-radius:50% 50% 42% 42%!important;
+  background:linear-gradient(180deg,#55595b 0%,#202426 30%,#080a0b 78%,#030404 100%)!important;
+  border:1px solid rgba(255,255,255,.2)!important;
+  box-shadow:0 12px 22px rgba(0,0,0,.95),inset 0 2px 3px rgba(255,255,255,.2)!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-arm{
+  position:absolute!important;z-index:4!important;
+  width:clamp(7px,.8vw,11px)!important;
+  border-radius:8px!important;
+  background:linear-gradient(90deg,#080a0b 0%,#555a5d 35%,#202426 68%,#050607 100%)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:0 2px 9px rgba(0,0,0,.9),inset 0 0 2px rgba(255,255,255,.24)!important;
+  transform-origin:bottom center!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-arm-lower{
+  left:clamp(68px,13%,145px)!important;bottom:clamp(38px,9%,78px)!important;
+  height:clamp(125px,24%,205px)!important;transform:rotate(24deg)!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-arm-upper{
+  left:clamp(111px,20%,218px)!important;bottom:clamp(155px,34%,270px)!important;
+  height:clamp(100px,20%,172px)!important;transform:rotate(48deg)!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-joint{
+  position:absolute!important;z-index:5!important;
+  left:clamp(102px,19%,205px)!important;bottom:clamp(148px,33%,260px)!important;
+  width:clamp(17px,2vw,24px)!important;aspect-ratio:1!important;border-radius:50%!important;
+  background:radial-gradient(circle at 32% 28%,#85898a 0%,#34393b 38%,#080a0b 76%)!important;
+  border:1px solid rgba(255,255,255,.22)!important;
+  box-shadow:0 3px 10px #000,inset 0 1px 2px rgba(255,255,255,.25)!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp{
+  top:clamp(42px,8%,70px)!important;left:clamp(190px,34%,360px)!important;
+  width:clamp(118px,16%,178px)!important;height:clamp(58px,9%,82px)!important;
+  transform:rotate(24deg)!important;
+  border-radius:58% 42% 24% 24%!important;
+  clip-path:polygon(0 0,100% 0,88% 75%,70% 100%,24% 100%,10% 76%)!important;
+  background:linear-gradient(180deg,#55595b 0%,#24282a 42%,#080a0b 100%)!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp:after{
+  left:18%!important;right:12%!important;bottom:1px!important;height:8px!important;
+  border-radius:50%!important;background:#fff!important;
+  box-shadow:0 0 6px 3px rgba(255,255,255,.98),0 0 24px 11px rgba(255,255,255,.62),0 0 48px 22px rgba(255,255,255,.18)!important;
+}
+.study-app .center-stage .timer-card .spotlight-beam{
+  top:clamp(95px,17%,145px)!important;left:clamp(225px,40%,420px)!important;
+  width:min(60%,570px)!important;height:66%!important;
+  transform:translateX(-20%) rotate(12deg)!important;
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)!important;
+}
+.study-app .center-stage .timer-card .spotlight-pool{
+  left:57%!important;bottom:8%!important;width:min(68%,640px)!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+  left:32%!important;top:clamp(120px,21%,175px)!important;width:48%!important;height:58%!important;
+  clip-path:polygon(27% 0,73% 0,100% 100%,0 100%)!important;
+}
+@media(max-width:900px){
+  .study-app .center-stage .timer-card .desk-lamp-base{left:18px!important;bottom:25px!important;width:96px!important}
+  .study-app .center-stage .timer-card .desk-lamp-arm-lower{left:62px!important;bottom:38px!important;height:112px!important}
+  .study-app .center-stage .timer-card .desk-lamp-arm-upper{left:100px!important;bottom:135px!important;height:88px!important}
+  .study-app .center-stage .timer-card .desk-lamp-joint{left:92px!important;bottom:128px!important}
+  .study-app .center-stage .timer-card .spotlight-lamp{left:clamp(160px,36%,290px)!important;top:38px!important}
+  .study-app .center-stage .timer-card .spotlight-beam{left:clamp(195px,42%,330px)!important;top:100px!important;width:64%!important}
+}
+@media(max-height:700px) and (orientation:landscape){
+  .study-app .center-stage .timer-card .desk-lamp-arm-lower{height:95px!important}
+  .study-app .center-stage .timer-card .desk-lamp-arm-upper{height:72px!important;bottom:118px!important}
+  .study-app .center-stage .timer-card .desk-lamp-joint{bottom:111px!important}
+  .study-app .center-stage .timer-card .spotlight-lamp{top:28px!important}
+}
