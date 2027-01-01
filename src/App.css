@@ -1767,3 +1767,20 @@ input,select,textarea{accent-color:#58e7ce}
 @supports (padding: max(0px)) {
   .app-content { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
 }
+
+
+/* Tablet performance pass: fewer expensive repaints and calmer visual motion. */
+@media (max-width: 1100px) {
+  .wave-field { animation: none !important; opacity: .48 !important; }
+  .wave-field .wave { animation: none !important; transition: opacity .45s ease, filter .45s ease, box-shadow .45s ease !important; filter: blur(20px) saturate(1.45) !important; }
+  .wave-field:before, .wave-field:after { transition: opacity .45s ease !important; }
+  .study-app:after { transition: background .45s ease, filter .45s ease !important; }
+  .ocean-wave-layer { transition: opacity .45s ease, filter .45s ease !important; }
+  .timer-card, .timer-fullscreen .timer-card { transition: background .45s ease, box-shadow .45s ease, border-color .45s ease !important; }
+  .timer-card:before, .timer-card:after, .timer-fullscreen .timer-card:after { transition: opacity .45s ease, filter .45s ease !important; }
+  .timer-card .timer-display, .timer-fullscreen .timer-card .timer-display { animation: none !important; text-shadow: none !important; filter: none !important; transition: none !important; }
+  .timer-bars i { animation-duration: 1.4s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-field, .wave-field .wave, .timer-bars i { animation: none !important; }
+}
