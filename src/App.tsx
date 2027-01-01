@@ -268,7 +268,7 @@ function App() {
       const analyser = context.createAnalyser();
       // Keep microphone analysis lightweight on tablets: fewer FFT bins and fewer React updates.
       analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.72;
+      analyser.smoothingTimeConstant = 0.42;
       context.createMediaStreamSource(stream).connect(analyser);
       const bins = new Uint8Array(analyser.frequencyBinCount);
       audioStreamRef.current = stream;
@@ -282,13 +282,15 @@ function App() {
           return sum/Math.max(1,to-from)/255;
         };
         const bass=band(1,6), mids=band(6,24), highs=band(24,64);
-        const energy=Math.min(1,(bass*.55+mids*.3+highs*.15)*2.35);
+        // Boost quieter tablet-speaker input so the lighting visibly follows beats.
+        const rawEnergy=Math.min(1,(bass*.62+mids*.28+highs*.10)*3.6);
+        const energy=Math.pow(rawEnergy,0.72);
         setAudioColour(previous=>{
-          const next={hue:Math.round(185+bass*105),hue2:Math.round(190+mids*145),hue3:Math.round(230+highs*125),energy};
-          if(Math.abs(previous.energy-next.energy)<.04 && Math.abs(previous.hue-next.hue)<5 && Math.abs(previous.hue2-next.hue2)<5 && Math.abs(previous.hue3-next.hue3)<5)return previous;
+          const next={hue:Math.round(165+bass*145),hue2:Math.round(175+mids*165),hue3:Math.round(205+highs*145),energy};
+          if(Math.abs(previous.energy-next.energy)<.025 && Math.abs(previous.hue-next.hue)<3 && Math.abs(previous.hue2-next.hue2)<3 && Math.abs(previous.hue3-next.hue3)<3)return previous;
           return next;
         });
-      },150);
+      },100);
       const stopTracks=()=>{if(audioIntervalRef.current!==null)window.clearInterval(audioIntervalRef.current);audioIntervalRef.current=null;stream?.getTracks().forEach(track=>track.stop());void context.close();audioStreamRef.current=null;audioContextRef.current=null;setMicActive(false);setAudioColour({hue:190,hue2:218,hue3:270,energy:0.12});};
       stream.getAudioTracks().forEach(track=>track.addEventListener("ended",stopTracks,{once:true}));
     } catch(error) {
