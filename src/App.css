@@ -2500,3 +2500,37 @@ input,select,textarea{accent-color:#58e7ce}
   50%{background-position:100% 40%,0% 0%,85% 30%,50% 50%;filter:saturate(1.55) brightness(1.18)}
   100%{background-position:35% 10%,65% 30%,35% 0%,100% 50%;filter:saturate(1.35) brightness(1.12)}
 }
+
+
+/* Layered, drifting northern-light ribbons in the upper timer area. */
+.study-app .timer-card:after,
+.study-app .timer-fullscreen .timer-card:after,
+.study-app .feature-page .timer-card:after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  left:-24%!important;
+  top:-12%!important;
+  width:150%!important;
+  height:78%!important;
+  border-radius:48% 52% 55% 45% / 38% 42% 58% 62%!important;
+  background:
+    radial-gradient(ellipse at 18% 48%,rgba(35,205,210,.0) 0 24%,rgba(35,205,210,.42) 31%,rgba(35,205,210,.10) 42%,transparent 58%),
+    radial-gradient(ellipse at 52% 34%,rgba(75,130,220,.0) 0 24%,rgba(85,135,220,.40) 32%,rgba(85,135,220,.10) 43%,transparent 60%),
+    radial-gradient(ellipse at 82% 45%,rgba(145,105,190,.0) 0 24%,rgba(155,115,195,.36) 32%,rgba(155,115,195,.08) 44%,transparent 62%)!important;
+  filter:blur(13px) saturate(1.35)!important;
+  opacity:.95!important;
+  transform:translate3d(-5%,0,0) rotate(-4deg) scaleY(.92)!important;
+  animation:mw-aurora-ribbons 17s ease-in-out infinite alternate!important;
+  mix-blend-mode:screen!important;
+}
+@keyframes mw-aurora-ribbons{
+  0%{transform:translate3d(-7%,1%,0) rotate(-5deg) scaleY(.90);filter:blur(13px) saturate(1.25) brightness(.92)}
+  45%{transform:translate3d(3%,4%,0) rotate(2deg) scaleY(1.04);filter:blur(11px) saturate(1.5) brightness(1.12)}
+  100%{transform:translate3d(8%,-1%,0) rotate(-2deg) scaleY(.96);filter:blur(14px) saturate(1.35) brightness(1.02)}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .timer-card:after{animation:none!important}
+}
