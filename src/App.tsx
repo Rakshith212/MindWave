@@ -271,7 +271,7 @@ function App() {
         const bass = band(1,18), mids = band(18,100), highs = band(100,300);
         const raw = bass*.58 + mids*.27 + highs*.15;
         smoothed = smoothed*.9 + raw*.1;
-        const energy = Math.min(.2, Math.pow(smoothed, .55)*1.35);
+        const energy = Math.min(.42, Math.pow(smoothed, .55)*1.9);
         // Distinct music-reactive colour families. The microphone provides frequency
         // energy, not genre labels, so the palette follows the dominant sound profile.
         const profileTotal = Math.max(0.001, bass + mids + highs);
@@ -284,7 +284,7 @@ function App() {
         const hue = Math.round(205 - bassShare * 32 + midShare * 18 + trebleShare * 78);
         const hue2 = Math.round(145 + bassShare * 42 - midShare * 18 + trebleShare * 132);
         const hue3 = Math.round(265 + bassShare * 22 - midShare * 48 + trebleShare * 74);
-        const visibleEnergy = Math.min(.2, Math.max(.035, energy));
+        const visibleEnergy = Math.min(.42, Math.max(.045, energy));
         setAudioColour({hue:((hue%360)+360)%360, hue2:((hue2%360)+360)%360, hue3:((hue3%360)+360)%360, energy:visibleEnergy});
       }
       frame = requestAnimationFrame(tick);
