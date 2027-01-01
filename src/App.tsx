@@ -437,7 +437,24 @@ function App() {
           <section className="center-stage">
             <div className="mode-tabs">{(["Pomodoro","Deep Focus","Long Focus","Custom"] as Mode[]).map(item=><button key={item} className={mode===item?"chosen":""} onClick={()=>setPreset(item)}>{item}{item==="Custom"?` · ${customDuration}m`:""}</button>)}</div>
             <article className="timer-card glass">
-              <div className="spotlight-fixture" aria-hidden="true"><div className="desk-lamp-base"/><div className="desk-lamp-arm desk-lamp-arm-lower"/><div className="desk-lamp-arm desk-lamp-arm-upper"/><div className="desk-lamp-joint"/><div className="spotlight-lamp"/><div className="spotlight-beam"/><div className="spotlight-pool"/></div>
+              <div className="spotlight-fixture" aria-hidden="true">
+                <svg className="lamp-beam-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
+                  <path className="lamp-beam-shape" d="M 475 148 L 548 148 L 900 590 L 180 590 Z"/>
+                </svg>
+                <svg className="lamp-stand-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="lampMetal" x1="0" x2="1"><stop offset="0" stopColor="#090b0d"/><stop offset=".38" stopColor="#a5aaad"/><stop offset=".58" stopColor="#414649"/><stop offset="1" stopColor="#080a0b"/></linearGradient>
+                    <linearGradient id="lampShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#777d80"/><stop offset=".55" stopColor="#34393c"/><stop offset="1" stopColor="#090b0d"/></linearGradient>
+                  </defs>
+                  <ellipse cx="112" cy="565" rx="92" ry="13" fill="url(#lampMetal)" stroke="#858b8d" strokeWidth="3"/>
+                  <path d="M112 550 L245 350 L455 170" fill="none" stroke="#080a0b" strokeWidth="22" strokeLinecap="round"/>
+                  <path d="M112 550 L245 350 L455 170" fill="none" stroke="url(#lampMetal)" strokeWidth="13" strokeLinecap="round"/>
+                  <circle cx="245" cy="350" r="15" fill="url(#lampMetal)" stroke="#aeb3b5" strokeWidth="3"/>
+                  <path d="M440 168 Q460 145 484 142 L555 158 Q588 172 612 215 L558 250 Q532 262 509 245 L458 208 Q438 193 440 168Z" fill="url(#lampShade)" stroke="#858b8d" strokeWidth="3"/>
+                  <path d="M458 202 Q506 224 558 250 L611 215" fill="none" stroke="#f4f5f6" strokeWidth="9" strokeLinecap="round" className="lamp-bulb-edge"/>
+                  <ellipse cx="535" cy="233" rx="62" ry="12" fill="#fff" opacity=".92" className="lamp-bulb-glow"/>
+                </svg>
+              </div>
               <div className="ocean-wave-layer ocean-wave-one" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-two" aria-hidden="true"/>
               <div className="ocean-wave-layer ocean-wave-three" aria-hidden="true"/>
