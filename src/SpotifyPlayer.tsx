@@ -126,19 +126,19 @@ export default function SpotifyPlayer({ playlistId }: { playlistId: string }) {
         if (shuffleResponse.status === 403) throw new Error("Spotify did not allow MindWave to turn shuffle off. Reconnect Spotify and approve playback controls.");
         throw new Error(data.error?.message || `Spotify shuffle could not be turned off (HTTP ${shuffleResponse.status}).`);
       }
-      let shuffleDisabled = false;
-      for (let attempt = 0; attempt < 6; attempt += 1) {
-        const stateResponse = await fetch("https://api.spotify.com/v1/me/player", { headers: { Authorization: `Bearer ${token}` } });
-        if (stateResponse.ok) {
-          const state = await stateResponse.json().catch(() => null);
-          if (state && state.shuffle_state === false && (!state.device?.id || state.device.id === deviceId)) {
-            shuffleDisabled = true;
-            break;
-          }
+      await new Promise(resolve => window.setTimeout(resolve, 300));
+      const stateResponse = await fetch("https://api.spotify.com/v1/me/player", { headers: { Authorization: `Bearer ${token}` } });
+      if (stateResponse.ok) {
+        const state = await stateResponse.json().catch(() => null);
+        if (state?.device?.id === deviceId && state.shuffle_state === true) {
+          const retryResponse = await fetch(`https://api.spotify.com/v1/me/player/shuffle?state=false&device_id=${encodeURIComponent(deviceId)}`, {
+            method: "PUT",
+            headers,
+          });
+          if (!retryResponse.ok) throw new Error("Spotify could not turn shuffle off. Reconnect Spotify and approve playback controls.");
+          await new Promise(resolve => window.setTimeout(resolve, 300));
         }
-        await new Promise(resolve => window.setTimeout(resolve, 200));
       }
-      if (!shuffleDisabled) throw new Error("Spotify did not confirm shuffle is off yet. Tap Play playlist again in a moment.");
       const response = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(deviceId)}`, {
         method: "PUT",
         headers,
