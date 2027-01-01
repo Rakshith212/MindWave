@@ -1947,3 +1947,74 @@ input,select,textarea{accent-color:#58e7ce}
 .welcome-content h1 span{background:linear-gradient(100deg,#ffbd55,#ff5934 52%,#ff7d85 95%)!important;background-clip:text!important;-webkit-background-clip:text!important}
 .welcome-wave i{background:linear-gradient(#ffe17a,#ff4b35)!important;box-shadow:0 0 13px #ff673b!important}
 .welcome-enter{background:linear-gradient(110deg,#ff4b24,#c52a4c)!important;border-color:#ffc16b!important;box-shadow:0 8px 38px #ff542f70,inset 0 1px #ffffff50!important}
+
+
+/* Final palette correction: orange is reserved for the opening intro only. */
+.welcome-screen{
+  background:
+    radial-gradient(ellipse at 50% 48%,#8b3218 0%,#4b1b18 36%,#1b1015 72%,#090b12 100%)!important;
+}
+.welcome-screen:after{
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(255,104,35,.30),transparent 55%),
+    linear-gradient(135deg,rgba(255,111,38,.10),transparent 60%)!important;
+}
+.welcome-mark{
+  background:linear-gradient(145deg,#78301b,#32131b)!important;
+  border-color:#ffad65!important;
+  box-shadow:0 0 30px #ff713b66,inset 0 0 25px #ffc16b18!important;
+}
+.welcome-kicker{color:#ffbd83!important}
+.welcome-content h1 span{
+  background:linear-gradient(100deg,#ffd16b,#ff6338 55%,#ff9b61)!important;
+  background-clip:text!important;-webkit-background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+.welcome-wave i{background:linear-gradient(#ffe08a,#ff5838)!important;box-shadow:0 0 13px #ff713b!important}
+.welcome-enter{
+  background:linear-gradient(110deg,#ff6338,#e94b29)!important;
+  border-color:#ffc16b!important;color:#fff7ed!important;
+  box-shadow:0 0 24px #ff633866!important;
+}
+
+/* Main app stays emerald/teal/blue; restore the flowing clock waves and their fine lines. */
+.study-app{
+  background:
+    radial-gradient(ellipse at 12% 78%,rgba(0,232,154,.16),transparent 40%),
+    radial-gradient(ellipse at 88% 76%,rgba(32,145,255,.18),transparent 42%),
+    linear-gradient(135deg,#050b09 0%,#071b18 48%,#080d20 100%)!important;
+}
+.study-app:before{
+  background:
+    radial-gradient(ellipse at 14% 78%,rgba(0,232,154,.16),transparent 42%),
+    radial-gradient(ellipse at 88% 76%,rgba(32,145,255,.17),transparent 44%),
+    linear-gradient(135deg,#050b09,#071b18 52%,#080d20)!important;
+}
+.wave-field .wave{
+  display:block!important;
+  border:0!important;
+  border-top:2px solid hsl(var(--music-hue) 100% 68% / .72)!important;
+  box-shadow:0 -4px 18px hsl(var(--music-hue) 100% 58% / .48),0 -12px 38px hsl(var(--music-hue-2) 100% 58% / .22)!important;
+  opacity:calc(.22 + var(--music-energy)*.48)!important;
+  filter:blur(1.5px) saturate(1.5)!important;
+}
+.wave-field .wave-b{border-top-color:hsl(var(--music-hue-2) 100% 68% / .72)!important}
+.wave-field .wave-c{border-top-color:hsl(var(--music-hue-3) 100% 68% / .68)!important}
+.timer-card .ocean-wave-layer,
+.timer-fullscreen .timer-card .ocean-wave-layer{
+  display:block!important;
+  opacity:.72!important;
+  filter:blur(12px) saturate(1.5)!important;
+}
+.timer-card .ocean-wave-one,.timer-fullscreen .timer-card .ocean-wave-one{
+  background:linear-gradient(180deg,#a6ff00 0%,#00e89a 24%,rgba(0,232,154,.48) 58%,transparent 100%)!important;
+  filter:drop-shadow(0 -10px 28px rgba(0,232,154,.7))!important;
+}
+.timer-card .ocean-wave-two,.timer-fullscreen .timer-card .ocean-wave-two{
+  background:linear-gradient(180deg,#9affed 0%,#00bfff 26%,rgba(0,191,255,.42) 60%,transparent 100%)!important;
+  filter:drop-shadow(0 -10px 28px rgba(0,191,255,.7))!important;
+}
+.timer-card .ocean-wave-three,.timer-fullscreen .timer-card .ocean-wave-three{
+  background:linear-gradient(180deg,#d0f6ff 0%,#477dff 26%,rgba(71,125,255,.4) 60%,transparent 100%)!important;
+  filter:drop-shadow(0 -10px 28px rgba(71,125,255,.65))!important;
+}
