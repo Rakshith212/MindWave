@@ -3017,3 +3017,76 @@ input,select,textarea{accent-color:#58e7ce}
 @media(prefers-reduced-motion:reduce){
   .study-app .timer-card .spotlight-beam,.study-app .timer-card .spotlight-pool{animation:none!important}
 }
+
+
+/* Tablet-safe study lamp timer: static room, only the lamp bulb flickers. */
+.study-app .dashboard{min-height:0!important}
+.study-app .center-stage{min-width:0!important;width:100%!important;max-width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:clamp(12px,2vh,22px)!important}
+.study-app .center-stage .mode-tabs{align-self:center!important;max-width:100%!important;flex-wrap:wrap!important}
+.study-app .center-stage .timer-card{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:clamp(340px,56svh,560px)!important;min-height:0!important;max-height:560px!important;
+  padding:clamp(78px,12vh,126px) clamp(16px,3vw,40px) clamp(28px,5vh,54px)!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+  gap:clamp(10px,2vh,22px)!important;
+  background:radial-gradient(ellipse 70% 52% at 50% 100%,rgba(178,157,125,.10),transparent 72%),linear-gradient(155deg,#1b2022 0%,#121719 58%,#0c1012 100%)!important;
+  border:1px solid rgba(222,215,199,.12)!important;border-radius:22px!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important;animation:none!important;
+}
+.study-app .center-stage .timer-card:before,.study-app .center-stage .timer-card:after{display:none!important;animation:none!important}
+.study-app .center-stage .timer-card .spotlight-fixture{inset:0!important;overflow:hidden!important}
+.study-app .center-stage .timer-card .spotlight-lamp{
+  top:0!important;left:50%!important;transform:translateX(-50%)!important;
+  width:clamp(112px,15vw,176px)!important;height:clamp(55px,8vh,78px)!important;
+  border:0!important;border-radius:0 0 48% 48%!important;
+  clip-path:polygon(0 0,100% 0,83% 78%,68% 100%,32% 100%,17% 78%)!important;
+  background:linear-gradient(180deg,#34383a 0%,#24292b 58%,#111618 100%)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 -2px 5px rgba(255,255,255,.08)!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp:after{
+  left:24%!important;right:24%!important;bottom:0!important;height:7px!important;
+  background:#fff4d9!important;border-radius:50%!important;
+  box-shadow:0 0 9px 3px rgba(255,239,202,.82),0 0 30px 12px rgba(255,225,174,.25)!important;
+  animation:mw-bulb-flicker 6.8s linear infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp:before{
+  content:""!important;position:absolute!important;left:48%!important;top:-45px!important;
+  width:4px!important;height:48px!important;border-radius:4px!important;
+  background:linear-gradient(90deg,#15191a,#55595a,#15191a)!important;box-shadow:0 0 4px rgba(0,0,0,.6)!important;
+}
+.study-app .center-stage .timer-card .spotlight-beam{
+  top:clamp(50px,7vh,72px)!important;left:50%!important;width:min(72%,650px)!important;height:72%!important;
+  transform:translateX(-50%)!important;transform-origin:top center!important;
+  clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)!important;
+  background:linear-gradient(180deg,rgba(255,244,218,.19),rgba(255,238,205,.085) 48%,rgba(255,230,190,.025) 85%,transparent)!important;
+  filter:blur(13px)!important;opacity:.92!important;animation:none!important;
+}
+.study-app .center-stage .timer-card .spotlight-pool{
+  bottom:8%!important;width:min(70%,620px)!important;height:13%!important;
+  background:radial-gradient(ellipse,rgba(255,235,199,.16),rgba(255,225,180,.06) 42%,transparent 74%)!important;
+  filter:blur(16px)!important;opacity:.9!important;animation:none!important;
+}
+.study-app .center-stage .timer-card .session-caption{margin:0!important;letter-spacing:.22em!important;font-size:clamp(9px,1vw,12px)!important}
+.study-app .center-stage .timer-card .timer-display{
+  font-size:clamp(76px,14vw,184px)!important;line-height:.92!important;letter-spacing:-.075em!important;
+  white-space:nowrap!important;max-width:100%!important;font-variant-numeric:tabular-nums!important;
+}
+.study-app .center-stage .timer-card .timer-bars{display:none!important}
+.study-app .center-stage .timer-buttons{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:clamp(8px,1.4vw,16px)!important}
+@keyframes mw-bulb-flicker{
+  0%,8%,10%,18%,20%,52%,54%,100%{opacity:1;filter:brightness(1)}
+  9%,19%,53%{opacity:.72;filter:brightness(.76)}
+  63%{opacity:.94;filter:brightness(.92)}64%{opacity:.82;filter:brightness(.8)}65%{opacity:1;filter:brightness(1.08)}
+}
+@media(max-width:900px){
+  .study-app .center-stage .timer-card{height:clamp(310px,52svh,470px)!important;padding-top:90px!important}
+  .study-app .center-stage .timer-card .timer-display{font-size:clamp(72px,16vw,150px)!important}
+}
+@media(max-height:700px) and (orientation:landscape){
+  .study-app .center-stage{gap:10px!important}
+  .study-app .center-stage .timer-card{height:clamp(260px,57svh,390px)!important;padding-top:68px!important;padding-bottom:22px!important}
+  .study-app .center-stage .timer-card .spotlight-lamp{height:48px!important;width:118px!important}
+  .study-app .center-stage .timer-card .spotlight-beam{top:44px!important}
+  .study-app .center-stage .timer-card .timer-display{font-size:clamp(70px,12vw,132px)!important}
+}
+@media(prefers-reduced-motion:reduce){.study-app .center-stage .timer-card .spotlight-lamp:after{animation:none!important}}
