@@ -422,7 +422,7 @@ function App() {
       <div className="side-bottom"><Sun size={18}/></div>
     </aside>
     <div className="app-content">
-      <header className="topbar"><div className="brand"><div className="brand-mark"><AudioLines size={22}/></div><div><b>MindWave</b><span>Where music meets learning</span></div></div><div className="top-right"><div><b>{localNow.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}</b><span>{localNow.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric",year:"numeric"})} · {Intl.DateTimeFormat().resolvedOptions().timeZone}</span></div><span className="bell">♧</span><span className="avatar">R</span></div><CloudSync data={cloudData} onRestore={restoreCloudData}/></header>
+      <header className="topbar"><div className="brand"><div className="brand-mark"><AudioLines size={22}/></div><div><b>MindWave</b><span>Where music meets learning</span></div></div><div className="top-right"><div><b>{localNow.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})}</b><span>{localNow.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric",year:"numeric"})} · {Intl.DateTimeFormat().resolvedOptions().timeZone}</span></div></div><CloudSync data={cloudData} onRestore={restoreCloudData}/></header>
       <section className="dashboard">
       {<div style={{display:page==="Home"?"":"none"}}><>
         <section className="main-grid">
