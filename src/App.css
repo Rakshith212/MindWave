@@ -2570,3 +2570,65 @@ input,select,textarea{accent-color:#58e7ce}
   background-size:280% 100%!important;
   animation:mw-soft-aurora-sheen 16s ease-in-out infinite alternate!important;
 }
+
+
+/* Premium flowing aurora v2: more depth, narrower light ribbons, less washed-out banding. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 38% 52% at 14% 14%,rgba(42,190,210,.30),transparent 78%),
+    radial-gradient(ellipse 42% 58% at 50% 2%,rgba(91,117,224,.30),transparent 80%),
+    radial-gradient(ellipse 36% 54% at 88% 12%,rgba(190,112,205,.26),transparent 78%),
+    linear-gradient(155deg,#071522 0%,#10182d 52%,#111326 100%)!important;
+  background-size:180% 180%,190% 180%,180% 180%,100% 100%!important;
+  animation:mw-aurora-depth 18s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    linear-gradient(118deg,transparent 0%,rgba(56,213,219,.04) 19%,rgba(65,191,222,.22) 28%,rgba(108,128,239,.20) 39%,transparent 49%,rgba(183,116,220,.18) 62%,rgba(244,151,204,.12) 70%,transparent 82%),
+    radial-gradient(ellipse 58% 40% at 28% 55%,rgba(40,202,214,.16),transparent 72%),
+    radial-gradient(ellipse 54% 42% at 78% 40%,rgba(172,112,219,.14),transparent 74%)!important;
+  background-size:260% 160%,190% 170%,190% 170%!important;
+  animation:mw-aurora-flow 13s ease-in-out infinite alternate!important;
+  opacity:.92!important;
+  mix-blend-mode:screen!important;
+}
+.study-app .timer-card:after,
+.study-app .timer-fullscreen .timer-card:after,
+.study-app .feature-page .timer-card:after{
+  left:-30%!important;
+  top:4%!important;
+  width:160%!important;
+  height:62%!important;
+  border-radius:50%!important;
+  background:
+    linear-gradient(105deg,transparent 22%,rgba(50,214,222,.02) 31%,rgba(67,204,224,.34) 39%,rgba(103,145,238,.24) 47%,transparent 57%),
+    linear-gradient(105deg,transparent 42%,rgba(168,125,226,.02) 50%,rgba(194,132,225,.26) 57%,rgba(238,151,211,.18) 64%,transparent 74%)!important;
+  filter:blur(22px) saturate(1.18)!important;
+  opacity:.8!important;
+  transform:translate3d(-5%,0,0) rotate(-7deg) scaleY(.85)!important;
+  animation:mw-aurora-ribbons-v2 15s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card .ocean-wave-layer{
+  opacity:.62!important;
+  filter:saturate(1.15) brightness(.88)!important;
+}
+@keyframes mw-aurora-depth{
+  0%{background-position:0% 20%,100% 0%,20% 10%,center}
+  100%{background-position:100% 5%,0% 20%,85% 0%,center}
+}
+@keyframes mw-aurora-flow{
+  0%{background-position:0% 50%,0% 40%,100% 60%;filter:saturate(1.05) brightness(.9)}
+  100%{background-position:100% 50%,100% 60%,0% 40%;filter:saturate(1.32) brightness(1.12)}
+}
+@keyframes mw-aurora-ribbons-v2{
+  0%{transform:translate3d(-8%,2%,0) rotate(-8deg) scaleY(.82)}
+  50%{transform:translate3d(2%,-1%,0) rotate(-2deg) scaleY(1.02)}
+  100%{transform:translate3d(9%,2%,0) rotate(5deg) scaleY(.88)}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .timer-card,.study-app .timer-card:before,.study-app .timer-card:after{animation:none!important}
+}
