@@ -100,7 +100,7 @@ function App() {
 
   useEffect(() => {
     if (!showWelcome) return;
-    const introTimer = window.setTimeout(() => setShowWelcome(false), 4800);
+    const introTimer = window.setTimeout(() => setShowWelcome(false), 2200);
     return () => window.clearTimeout(introTimer);
   }, [showWelcome]);
 
@@ -268,10 +268,11 @@ function App() {
       await context.resume();
       const analyser = context.createAnalyser();
       // Keep microphone analysis lightweight on tablets: fewer FFT bins and fewer React updates.
-      analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.42;
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.16;
       context.createMediaStreamSource(stream).connect(analyser);
       const bins = new Uint8Array(analyser.frequencyBinCount);
+      let smoothedEnergy = 0;
       audioStreamRef.current = stream;
       audioContextRef.current = context;
       setMicError("");
@@ -282,16 +283,20 @@ function App() {
           let sum=0; for(let i=from;i<to;i++) sum+=bins[i]||0;
           return sum/Math.max(1,to-from)/255;
         };
-        const bass=band(1,6), mids=band(6,24), highs=band(24,64);
-        // Boost quieter tablet-speaker input so the lighting visibly follows beats.
-        const rawEnergy=Math.min(1,(bass*.62+mids*.28+highs*.10)*3.6);
-        const energy=Math.pow(rawEnergy,0.72);
-        setAudioColour(previous=>{
-          const next={hue:Math.round(165+bass*145),hue2:Math.round(175+mids*165),hue3:Math.round(205+highs*145),energy};
-          if(Math.abs(previous.energy-next.energy)<.025 && Math.abs(previous.hue-next.hue)<3 && Math.abs(previous.hue2-next.hue2)<3 && Math.abs(previous.hue3-next.hue3)<3)return previous;
-          return next;
-        });
-      },100);
+        const bass=band(1,10), mids=band(10,45), highs=band(45,120);
+        // Fast attack and slower release keep beat response immediate without React re-rendering.
+        const rawEnergy=Math.min(1,(bass*.68+mids*.23+highs*.09)*4.8);
+        smoothedEnergy = rawEnergy > smoothedEnergy ? smoothedEnergy*.18+rawEnergy*.82 : smoothedEnergy*.58+rawEnergy*.42;
+        const energy=Math.min(1,Math.pow(smoothedEnergy,.62));
+        const root=document.querySelector<HTMLElement>(".study-app");
+        if(root){
+          root.style.setProperty("--music-hue",String(Math.round(92+bass*82)));
+          root.style.setProperty("--music-hue-2",String(Math.round(138+mids*62)));
+          root.style.setProperty("--music-hue-3",String(Math.round(178+highs*52)));
+          root.style.setProperty("--music-energy",energy.toFixed(3));
+          root.style.setProperty("--music-flash",Math.max(energy,rawEnergy>.48?1:0).toFixed(3));
+        }
+      },50);
       const stopTracks=()=>{if(audioIntervalRef.current!==null)window.clearInterval(audioIntervalRef.current);audioIntervalRef.current=null;stream?.getTracks().forEach(track=>track.stop());void context.close();audioStreamRef.current=null;audioContextRef.current=null;setMicActive(false);setAudioColour({hue:190,hue2:218,hue3:270,energy:0.12});};
       stream.getAudioTracks().forEach(track=>track.addEventListener("ended",stopTracks,{once:true}));
     } catch(error) {
@@ -408,7 +413,7 @@ function App() {
   };
 
   return <main className={`study-app ${ambient?"lights-on":"lights-off"} ${fullScreen?"timer-fullscreen":""}`} style={{"--glow":brightness/100,"--music-hue":audioColour.hue,"--music-hue-2":audioColour.hue2,"--music-hue-3":audioColour.hue3,"--music-energy":audioColour.energy} as CSSProperties}>
-    {showWelcome && <section className="welcome-screen" aria-label="Welcome to MindWave"><div className="welcome-orbit welcome-orbit-one"/><div className="welcome-orbit welcome-orbit-two"/><div className="welcome-glow welcome-glow-a"/><div className="welcome-glow welcome-glow-b"/><div className="welcome-content"><div className="welcome-mark"><AudioLines size={34}/><span/></div><p className="welcome-kicker">YOUR PERSONAL FOCUS UNIVERSE</p><h1>Welcome to <span>MindWave</span></h1><p className="welcome-tagline">where music meets learning <span>🎶</span></p><div className="welcome-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><button className="welcome-enter" onClick={()=>setShowWelcome(false)}>Enter MindWave <span>↗</span></button><small>Find your rhythm. Focus on what matters.</small></div><div className="welcome-bottom">MINDWAVE <span>·</span> FOCUS · FLOW · GROW</div></section>}
+    {showWelcome && <section className="welcome-screen" aria-label="Welcome to MindWave"><div className="welcome-orbit welcome-orbit-one"/><div className="welcome-orbit welcome-orbit-two"/><div className="welcome-glow welcome-glow-a"/><div className="welcome-glow welcome-glow-b"/><div className="welcome-content"><div className="welcome-mark"><AudioLines size={34}/><span/></div><p className="welcome-kicker">YOUR PERSONAL FOCUS UNIVERSE</p><h1>Welcome to <span>MindWave</span></h1><p className="welcome-tagline">where music meets learning <span>🎶</span></p><div className="welcome-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><small>Find your rhythm. Focus on what matters.</small></div><div className="welcome-bottom">MINDWAVE <span>·</span> FOCUS · FLOW · GROW</div></section>}
     <div className="wave-field"><div className="wave wave-a"/><div className="wave wave-b"/><div className="wave wave-c"/></div>
     <aside className="sidebar">
       <div className="side-logo"><Layers size={30}/></div>
@@ -472,4 +477,3 @@ function App() {
   </main>;
 }
 export default App;
-
