@@ -2757,3 +2757,69 @@ input,select,textarea{accent-color:#58e7ce}
   50%{transform:translate3d(1%,-2%,0) rotate(1deg) scaleY(1.02)}
   100%{transform:translate3d(9%,1%,0) rotate(6deg) scaleY(.88)}
 }
+
+
+/* Apple-inspired Liquid Titanium timer: restrained obsidian surfaces with vivid spectral light. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 42% 58% at 12% 8%,rgba(0,112,255,.30),transparent 72%),
+    radial-gradient(ellipse 40% 58% at 48% 0%,rgba(112,35,255,.28),transparent 74%),
+    radial-gradient(ellipse 42% 58% at 90% 8%,rgba(255,45,105,.24),transparent 72%),
+    radial-gradient(ellipse 48% 52% at 50% 42%,rgba(0,190,180,.12),transparent 78%),
+    linear-gradient(155deg,#05070c 0%,#0b101a 48%,#090811 100%)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.10)!important;
+  background-size:180% 170%,180% 170%,180% 170%,180% 170%,100% 100%!important;
+  animation:mw-liquid-titanium 20s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    linear-gradient(118deg,transparent 8%,rgba(0,0,0,0) 18%,rgba(0,145,255,.82) 27%,rgba(0,225,220,.70) 34%,transparent 44%,rgba(112,55,255,.82) 55%,rgba(255,45,125,.72) 65%,transparent 78%),
+    radial-gradient(ellipse 34% 45% at 25% 38%,rgba(0,190,255,.30),transparent 75%),
+    radial-gradient(ellipse 38% 48% at 76% 35%,rgba(255,55,135,.24),transparent 75%)!important;
+  background-size:280% 170%,190% 170%,190% 170%!important;
+  animation:mw-liquid-flow 13s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+  opacity:.9!important;
+  mix-blend-mode:screen!important;
+}
+.study-app .timer-card:after,
+.study-app .timer-fullscreen .timer-card:after,
+.study-app .feature-page .timer-card:after{
+  left:-26%!important;
+  top:1%!important;
+  width:152%!important;
+  height:67%!important;
+  border-radius:50% 50% 44% 56% / 44% 42% 58% 56%!important;
+  background:
+    linear-gradient(108deg,transparent 17%,rgba(0,115,255,.02) 25%,rgba(0,145,255,.78) 33%,rgba(0,225,210,.52) 40%,transparent 51%),
+    linear-gradient(108deg,transparent 38%,rgba(105,40,255,.02) 47%,rgba(125,45,255,.78) 55%,rgba(255,45,135,.66) 64%,transparent 76%)!important;
+  filter:blur(15px) saturate(1.65)!important;
+  opacity:.9!important;
+  animation:mw-liquid-ribbon 18s cubic-bezier(.45,0,.55,1) infinite alternate!important;
+  mix-blend-mode:screen!important;
+}
+.study-app .timer-card .ocean-wave-layer{
+  opacity:.68!important;
+  filter:saturate(1.45) contrast(1.12) brightness(.88)!important;
+}
+@keyframes mw-liquid-titanium{
+  0%{background-position:0% 10%,100% 0%,20% 15%,80% 30%,center}
+  100%{background-position:100% 30%,0% 20%,85% 0%,15% 50%,center}
+}
+@keyframes mw-liquid-flow{
+  0%{background-position:0% 50%,0% 40%,100% 60%;filter:saturate(1.5) brightness(.88)}
+  50%{background-position:50% 45%,60% 55%,35% 40%;filter:saturate(1.9) brightness(1.08)}
+  100%{background-position:100% 50%,100% 60%,0% 45%;filter:saturate(1.7) brightness(.98)}
+}
+@keyframes mw-liquid-ribbon{
+  0%{transform:translate3d(-7%,2%,0) rotate(-6deg) scaleY(.86)}
+  50%{transform:translate3d(0%,-1%,0) rotate(0deg) scaleY(1.02)}
+  100%{transform:translate3d(7%,1%,0) rotate(5deg) scaleY(.9)}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .timer-card,.study-app .timer-card:before,.study-app .timer-card:after{animation:none!important}
+}
