@@ -1699,14 +1699,14 @@ input,select,textarea{accent-color:#58e7ce}
 .timer-card:before,
 .timer-fullscreen .timer-card:after {
   animation: none !important;
-  transition: opacity 1.8s ease, filter 1.8s ease, background 1.8s ease !important;
+  transition: opacity .75s ease, filter .75s ease, background .75s ease !important;
 }
-.wave-field { opacity: .34 !important; mix-blend-mode: normal !important; }
+.wave-field { opacity: .42 !important; mix-blend-mode: screen !important; }
 .wave-field:before,
-.wave-field:after { opacity: calc(.10 + var(--music-energy) * .28) !important; }
-.wave-field .wave { opacity: calc(.10 + var(--music-energy) * .62) !important; filter: blur(28px) saturate(.9) !important; box-shadow: none !important; }
-.study-app:after { opacity: calc(.22 + var(--music-energy) * .42) !important; filter: saturate(.85) !important; }
-.ocean-wave-layer { opacity: calc(.08 + var(--music-energy) * .48) !important; filter: blur(26px) saturate(.9) !important; }
+.wave-field:after { opacity: calc(.18 + var(--music-energy) * .42) !important; }
+.wave-field .wave { opacity: calc(.22 + var(--music-energy) * .72) !important; filter: blur(25px) saturate(1.35) !important; box-shadow: 0 0 42px hsl(var(--music-hue) 88% 62% / .22) !important; }
+.study-app:after { opacity: calc(.34 + var(--music-energy) * .48) !important; filter: saturate(1.2) !important; }
+.ocean-wave-layer { opacity: calc(.16 + var(--music-energy) * .62) !important; filter: blur(23px) saturate(1.25) !important; }
 .timer-card:after,
 .timer-card:before,
 .timer-fullscreen .timer-card:after { opacity: .12 !important; filter: blur(22px) saturate(.65) !important; box-shadow: none !important; }
