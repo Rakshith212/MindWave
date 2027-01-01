@@ -2100,3 +2100,76 @@ input,select,textarea{accent-color:#58e7ce}
 
 /* Keep the music-responsive wave outlines visible in emerald, cyan and blue. */
 .wave-field .wave{display:block!important;border-top:2px solid hsl(var(--music-hue) 100% 68% / .72)!important;box-shadow:0 -4px 18px hsl(var(--music-hue) 100% 58% / .48),0 -12px 38px hsl(var(--music-hue-2) 100% 58% / .22)!important}
+
+
+/* HARD OVERRIDE: every screen after the welcome intro uses green, never sunset orange. */
+.study-app{
+  --cyan:#a6ff00!important;
+  background:
+    radial-gradient(ellipse at 15% 80%,rgba(0,232,154,.20),transparent 42%),
+    radial-gradient(ellipse at 85% 78%,rgba(0,150,255,.18),transparent 44%),
+    linear-gradient(135deg,#04110b 0%,#082318 48%,#061629 100%)!important;
+  color:#efffea!important;
+}
+.study-app:before{
+  background:
+    radial-gradient(ellipse at 12% 78%,rgba(0,232,154,.18),transparent 45%),
+    radial-gradient(ellipse at 88% 75%,rgba(0,145,255,.17),transparent 46%),
+    linear-gradient(135deg,#04110b,#082318 52%,#061629)!important;
+}
+.study-app:after{
+  background:
+    radial-gradient(ellipse 72% 78% at 10% 76%,rgba(0,232,154,.20),transparent 72%),
+    radial-gradient(ellipse 72% 78% at 90% 74%,rgba(0,145,255,.18),transparent 72%),
+    radial-gradient(ellipse 65% 70% at 50% 105%,rgba(166,255,0,.10),transparent 75%)!important;
+}
+.study-app .glass:not(.spotify-card),
+.study-app .feature-card,.study-app .mobile-dnd-card{
+  background:linear-gradient(145deg,#0b2417,#07150f)!important;
+  border-color:#286b43!important;
+}
+.study-app .mode-tabs,.study-app .timer-buttons>button,
+.study-app .plan-options button,.study-app .light-modes button,
+.study-app .feature-actions button,.study-app .outline-feature{
+  background-color:#0b2618!important;
+  border-color:#397d50!important;
+  color:#eaffdf!important;
+}
+.study-app .mode-tabs button.chosen,
+.study-app .plan-options button.selected,.study-app .light-modes button.active,
+.study-app .platform-picker button.selected{
+  background:linear-gradient(120deg,#a6ff00,#00d995)!important;
+  border-color:#cfff75!important;color:#071006!important;
+}
+.study-app .timer-card{
+  background:
+    radial-gradient(ellipse at 12% 85%,rgba(0,232,154,.30),transparent 58%),
+    radial-gradient(ellipse at 88% 82%,rgba(0,145,255,.25),transparent 60%),
+    linear-gradient(145deg,#09251a,#082a2b 55%,#0a1930)!important;
+  border-color:#00e89a!important;
+  box-shadow:0 0 28px rgba(0,232,154,.30),0 0 62px rgba(0,145,255,.18),inset 0 0 58px rgba(0,232,154,.10)!important;
+}
+.study-app .timer-buttons .main-play,.study-app .primary-feature,
+.study-app .feature-actions .primary-feature,.study-app .add-task button{
+  background:linear-gradient(120deg,#a6ff00,#00d995)!important;
+  border-color:#cfff75!important;color:#071006!important;
+}
+.study-app .stats b,.study-app .metric-card,.study-app .analytics-row b,
+.study-app .saved-label,.study-app .self-test-score{color:#baff48!important}
+.study-app .progress-ring{
+  background:radial-gradient(closest-side,#07150d 76%,transparent 78%),conic-gradient(#a6ff00 0 62%,#1b4930 62% 100%)!important;
+}
+.study-app .analytics-track{background:#193b27!important}
+.study-app .analytics-track span,.study-app .self-test-meter i{
+  background:linear-gradient(90deg,#00d995,#baff00)!important;
+}
+.study-app .add-task input,.study-app .notes-card textarea,
+.study-app .large-notes,.study-app .planner-form input,
+.study-app .planner-form textarea,.study-app .doubts-input-row textarea{
+  background:#071a10!important;border-color:#286b43!important;color:#efffea!important;
+}
+.study-app .task-row input:checked{background:#a6ff00!important;border-color:#a6ff00!important}
+.study-app .wave-field .wave{border-top-color:hsl(var(--music-hue) 100% 68% / .75)!important}
+.study-app .timer-card .ocean-wave-one{background:linear-gradient(180deg,#c5ff4a,#00e89a 45%,transparent)!important}
+.study-app .timer-card .ocean-wave-two{background:linear-gradient(180deg,#a5fff0,#00bfff 45%,transparent)!important}
+.study-app .timer-card .ocean-wave-three{background:linear-gradient(180deg,#d0f6ff,#477dff 45%,transparent)!important}
