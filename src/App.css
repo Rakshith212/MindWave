@@ -2698,3 +2698,62 @@ input,select,textarea{accent-color:#58e7ce}
 @media(prefers-reduced-motion:reduce){
   .study-app .timer-card,.study-app .timer-card:before,.study-app .timer-card:after{animation:none!important}
 }
+
+
+/* Deep neon spectrum correction: dark saturated hues, no pastel or milky highlights. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 48% 65% at 8% 10%,rgba(0,92,255,.34),transparent 70%),
+    radial-gradient(ellipse 45% 65% at 50% 0%,rgba(72,0,190,.38),transparent 72%),
+    radial-gradient(ellipse 48% 65% at 96% 12%,rgba(190,0,95,.30),transparent 72%),
+    linear-gradient(145deg,#02040d 0%,#07091c 48%,#0b0315 100%)!important;
+  background-size:190% 180%,190% 180%,190% 180%,100% 100%!important;
+  animation:mw-deep-neon-base 14s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    linear-gradient(110deg,transparent 4%,rgba(0,0,0,0) 14%,rgba(0,75,255,.86) 24%,rgba(0,210,255,.78) 32%,transparent 43%,rgba(90,0,255,.86) 54%,rgba(210,0,145,.82) 66%,transparent 80%),
+    radial-gradient(ellipse 42% 54% at 22% 48%,rgba(0,95,255,.42),transparent 72%),
+    radial-gradient(ellipse 42% 54% at 78% 42%,rgba(155,0,255,.40),transparent 72%)!important;
+  background-size:280% 170%,190% 170%,190% 170%!important;
+  animation:mw-deep-neon-flow 9s ease-in-out infinite alternate!important;
+  opacity:.94!important;
+  mix-blend-mode:screen!important;
+}
+.study-app .timer-card:after,
+.study-app .timer-fullscreen .timer-card:after,
+.study-app .feature-page .timer-card:after{
+  left:-30%!important;
+  top:2%!important;
+  width:165%!important;
+  height:68%!important;
+  background:
+    linear-gradient(108deg,transparent 16%,rgba(0,35,180,.04) 24%,rgba(0,88,255,.82) 33%,rgba(0,220,255,.68) 40%,transparent 51%),
+    linear-gradient(108deg,transparent 38%,rgba(60,0,150,.02) 46%,rgba(115,0,255,.86) 55%,rgba(255,0,145,.72) 65%,transparent 77%)!important;
+  filter:blur(12px) saturate(1.9)!important;
+  opacity:.92!important;
+  animation:mw-deep-neon-ribbons 11s ease-in-out infinite alternate!important;
+  mix-blend-mode:screen!important;
+}
+.study-app .timer-card .ocean-wave-layer{
+  opacity:.72!important;
+  filter:saturate(1.9) contrast(1.18) brightness(.82)!important;
+}
+@keyframes mw-deep-neon-base{
+  0%{background-position:0% 0%,100% 0%,20% 10%,center}
+  100%{background-position:100% 20%,0% 15%,85% 0%,center}
+}
+@keyframes mw-deep-neon-flow{
+  0%{background-position:0% 50%,0% 45%,100% 55%;filter:saturate(1.65) brightness(.86)}
+  50%{background-position:55% 45%,55% 55%,45% 45%;filter:saturate(2.05) brightness(1.08)}
+  100%{background-position:100% 50%,100% 55%,0% 45%;filter:saturate(1.85) brightness(.98)}
+}
+@keyframes mw-deep-neon-ribbons{
+  0%{transform:translate3d(-8%,2%,0) rotate(-7deg) scaleY(.84)}
+  50%{transform:translate3d(1%,-2%,0) rotate(1deg) scaleY(1.02)}
+  100%{transform:translate3d(9%,1%,0) rotate(6deg) scaleY(.88)}
+}
