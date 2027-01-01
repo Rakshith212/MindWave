@@ -2419,3 +2419,46 @@ input,select,textarea{accent-color:#58e7ce}
 @media(prefers-reduced-motion:reduce){
   .study-app .timer-card,.study-app .timer-card:before{animation:none!important}
 }
+
+
+/* Soft premium aurora ribbons across the TOP half; retain the existing moving lower waves. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 42% 66% at 12% 12%,rgba(32,155,205,.36),transparent 76%),
+    radial-gradient(ellipse 46% 70% at 48% 4%,rgba(72,105,190,.34),transparent 78%),
+    radial-gradient(ellipse 42% 68% at 88% 14%,rgba(133,91,174,.30),transparent 78%),
+    radial-gradient(ellipse 48% 75% at 55% 35%,rgba(42,125,160,.18),transparent 80%),
+    radial-gradient(ellipse 58% 92% at 4% 100%,rgba(20,190,205,.42),transparent 74%),
+    radial-gradient(ellipse 58% 90% at 30% 100%,rgba(55,105,220,.48),transparent 76%),
+    radial-gradient(ellipse 58% 92% at 62% 100%,rgba(125,80,190,.42),transparent 76%),
+    radial-gradient(ellipse 58% 92% at 98% 100%,rgba(190,85,145,.34),transparent 76%),
+    linear-gradient(145deg,#071321 0%,#10182b 52%,#111326 100%)!important;
+  background-size:230% 190%,240% 190%,230% 190%,220% 190%,220% 190%,220% 190%,220% 190%,220% 190%,100% 100%!important;
+  animation:mw-soft-aurora-top 22s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    linear-gradient(112deg,transparent 0%,rgba(85,185,215,.04) 20%,rgba(100,125,205,.13) 34%,transparent 48%,rgba(160,115,195,.12) 65%,transparent 82%),
+    linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 52%,rgba(0,0,0,.03) 100%)!important;
+  background-size:280% 100%,100% 100%!important;
+  background-position:0% 50%,center!important;
+  animation:mw-soft-aurora-sheen 16s ease-in-out infinite alternate!important;
+  opacity:.9!important;
+  mix-blend-mode:screen!important;
+}
+@keyframes mw-soft-aurora-top{
+  0%{background-position:0% 0%,100% 10%,20% 0%,90% 20%,0% 55%,100% 45%,15% 50%,85% 50%,center}
+  50%{background-position:100% 12%,0% 0%,85% 10%,10% 0%,100% 45%,0% 55%,85% 50%,15% 50%,center}
+  100%{background-position:35% 5%,65% 10%,35% 0%,65% 15%,35% 50%,65% 50%,30% 45%,70% 55%,center}
+}
+@keyframes mw-soft-aurora-sheen{
+  0%{background-position:0% 50%,center;filter:saturate(1.05) brightness(.92)}
+  100%{background-position:100% 50%,center;filter:saturate(1.35) brightness(1.12)}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .timer-card,.study-app .timer-card:before{animation:none!important}
+}
