@@ -1,5 +1,5 @@
 const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID as string;
-const REDIRECT_URI = `${window.location.origin}/`;
+const REDIRECT_URI = (import.meta.env.VITE_SPOTIFY_REDIRECT_URI as string | undefined)?.trim() || `${window.location.origin}/`;
 const SCOPES = "playlist-read-private playlist-read-collaborative user-read-private";
 const VERIFIER_KEY = "studyspace_spotify_verifier";
 const STATE_KEY = "studyspace_spotify_state";
@@ -12,7 +12,7 @@ function saveTokens(data: {access_token:string;refresh_token?:string;expires_in?
   localStorage.setItem(TOKEN_KEY, JSON.stringify(tokens)); return tokens.access_token;
 }
 function readTokens(): StoredTokens | null {
-  try { const value = localStorage.getItem(TOKEN_KEY); if (!value) return null; const parsed = JSON.parse(value) as StoredTokens; return parsed.access_token && parsed.refresh_token ? parsed : null; } catch { return null; }
+  try { const value = localStorage.getItem(TOKEN_KEY); if (!value) return null; const parsed = JSON.parse(value) as StoredTokens; return parsed.access_token && parsed.refresh_token && Number.isFinite(parsed.expires_at) ? parsed : null; } catch { return null; }
 }
 export function clearSpotifyTokens() { localStorage.removeItem(TOKEN_KEY); }
 export async function getSpotifyAccessToken(): Promise<string | null> {
@@ -21,7 +21,14 @@ export async function getSpotifyAccessToken(): Promise<string | null> {
   const body = new URLSearchParams({ client_id: CLIENT_ID, grant_type: "refresh_token", refresh_token: tokens.refresh_token });
   const response = await fetch("https://accounts.spotify.com/api/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) { clearSpotifyTokens(); throw new Error("Your Spotify session expired. Please connect Spotify again."); }
+  if (!response.ok) {
+    const detail = data.error_description || data.error || `HTTP ${response.status}`;
+    if (response.status === 400 || response.status === 401) {
+      clearSpotifyTokens();
+      throw new Error("Your Spotify session expired. Please connect Spotify again.");
+    }
+    throw new Error(`Spotify token refresh failed: ${detail}. Try again shortly.`);
+  }
   return saveTokens(data);
 }
 function base64url(bytes: Uint8Array) { return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, ""); }
@@ -53,6 +60,6 @@ export function finishSpotifyLogin(): Promise<string | null> {
 export async function getSpotifyPlaylists(token: string) {
   const all: {id:string;name:string;images?:{url:string}[];tracks?:{total:number};owner?:{display_name:string}}[] = [];
   let url: string | null = "https://api.spotify.com/v1/me/playlists?limit=50";
-  while (url) { const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } }); const data = await response.json().catch(() => ({})); if (!response.ok) { const detail = data.error?.message || data.error_description || `HTTP ${response.status}`; throw new Error(`Spotify playlist request failed: ${detail}`); } all.push(...(data.items || [])); url = data.next; }
+  while (url) { const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } }); const data = await response.json().catch(() => ({})); if (!response.ok) { const detail = data.error?.message || data.error_description || `HTTP ${response.status}`; const guidance = response.status === 403 ? " Check the Spotify app access tier, approved users, and playlist scopes in the Spotify Developer Dashboard." : ""; throw new Error(`Spotify playlist request failed: ${detail}.${guidance}`); } all.push(...(data.items || [])); url = data.next; }
   return all;
 }

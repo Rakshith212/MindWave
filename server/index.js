@@ -6,7 +6,34 @@ import { fileURLToPath } from "node:url";
 import { GoogleGenAI } from "@google/genai";
 
 const app = express();
-app.use(express.json({ limit: "30mb" }));
+app.set("trust proxy", 1);
+app.use(express.json({ limit: "50mb" }));
+
+function createRateLimiter({ limit, windowMs, message }) {
+  const clients = new Map();
+  let lastCleanup = Date.now();
+  return (req, res, next) => {
+    const now = Date.now();
+    if (now - lastCleanup > windowMs) {
+      for (const [key, value] of clients) if (now >= value.resetAt) clients.delete(key);
+      lastCleanup = now;
+    }
+    const key = req.ip || req.socket.remoteAddress || "unknown";
+    let bucket = clients.get(key);
+    if (!bucket || now >= bucket.resetAt) {
+      bucket = { count: 0, resetAt: now + windowMs };
+      clients.set(key, bucket);
+    }
+    if (bucket.count >= limit) {
+      res.set("Retry-After", String(Math.max(1, Math.ceil((bucket.resetAt - now) / 1000))));
+      return res.status(429).json({ error: message });
+    }
+    bucket.count += 1;
+    return next();
+  };
+}
+const chatRateLimit = createRateLimiter({ limit: 60, windowMs: 60_000, message: "Too many tutor requests. Please wait a minute and try again." });
+const testRateLimit = createRateLimiter({ limit: 10, windowMs: 15 * 60_000, message: "Too many test-paper requests. Please wait and try again." });
 const PORT = Number(process.env.PORT || process.env.AI_SERVER_PORT || 3001);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
@@ -32,7 +59,7 @@ async function generateWithFallback(contents, systemInstruction, maxOutputTokens
   throw lastError || new Error("All configured Gemini models are unavailable.");
 }
 
-app.post("/api/chat", async (req, res) => {
+app.post("/api/chat", chatRateLimit, async (req, res) => {
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: "Gemini API key is not configured." });
   const incoming = req.body?.messages;
   if (!Array.isArray(incoming) || incoming.length === 0 || incoming.length > 20) return res.status(400).json({ error: "Send between 1 and 20 chat messages." });
@@ -49,7 +76,7 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-app.post("/api/self-test/generate", async (req, res) => {
+app.post("/api/self-test/generate", testRateLimit, async (req, res) => {
   if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: "Gemini API key is not configured. Check the server environment settings." });
   const files = req.body?.files || req.body?.images;
   if (!Array.isArray(files) || files.length < 1 || files.length > 5) return res.status(400).json({ error: "Upload between 1 and 5 study files (PDF or images)." });
@@ -77,6 +104,12 @@ app.post("/api/self-test/generate", async (req, res) => {
 
 app.use(express.static(path.resolve(__dirname, "../dist")));
 app.get(/.*/, (_req, res) => res.sendFile(path.resolve(__dirname, "../dist/index.html")));
+
+app.use((error, _req, res, _next) => {
+  if (error?.type === "entity.too.large") return res.status(413).json({ error: "The uploaded study files are too large. Use smaller files and try again." });
+  console.error("Request processing failed:", error?.message || error);
+  return res.status(400).json({ error: "The request could not be processed." });
+});
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`MindWave server listening on port ${PORT}`);
