@@ -14,6 +14,21 @@ const cleanSavedTasks = (value: unknown): string[] => Array.isArray(value) ? val
 const cleanSavedNotes = (value: unknown): string => typeof value === "string" && value !== sampleNotes ? value : "";
 const localDateValue = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
 const presets: Record<Mode, number> = { Pomodoro: 25, "Deep Focus": 50, "Long Focus": 90, Custom: 60 };
+const lightPalette = [
+  [22, 139, 255], // Electric blue
+  [0, 191, 174], // Ocean teal
+  [0, 229, 229], // Bright cyan
+  [32, 214, 107], // Emerald green
+  [255, 170, 50], // Warm amber
+  [227, 77, 206], // Magenta
+] as const;
+function blendLightPalette(weights: number[]): string {
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  if (total < 0.0001) return "22,139,255";
+  return [0, 1, 2].map(channel => Math.round(
+    lightPalette.reduce((sum, color, index) => sum + color[channel] * weights[index], 0) / total
+  )).join(",");
+}
 
 function toEmbedUrl(value: string) {
   try {
@@ -91,7 +106,7 @@ function App() {
   const [micActive, setMicActive] = useState(false);
   const [micError, setMicError] = useState("");
   const [brightness, setBrightness] = useState(62);
-  const [audioColour, setAudioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
+  const [audioColour, setAudioColour] = useState({ color: "22,139,255", color2: "0,191,174", color3: "0,229,229", energy: 0.12, pulse: 0 });
   const [tasks, setTasks] = useState<string[]>([]);
   const [newTask, setNewTask] = useState("");
   const [done, setDone] = useState<string[]>([]);
@@ -258,12 +273,15 @@ function App() {
     let frame = 0;
     let last = 0;
     let smoothedEnergy = 0.12;
-    let smoothedHue = 190;
     let smoothedBass = 0;
     let smoothedMids = 0;
     let smoothedHighs = 0;
+    let previousBass = 0;
+    let previousLevel = 0;
+    let smoothedPulse = 0;
     let lastEnergy = 0.12;
-    let lastHue = 190;
+    let lastPulse = 0;
+    let lastColors = ["22,139,255", "0,191,174", "0,229,229"];
     const band = (a: number, b: number) => {
       let sum = 0;
       for (let i = a; i < b; i++) sum += bins[i];
@@ -277,17 +295,43 @@ function App() {
         smoothedMids = smoothedMids * 0.86 + band(18, 100) * 0.14;
         smoothedHighs = smoothedHighs * 0.9 + band(100, 300) * 0.1;
         const level = smoothedBass * 0.58 + smoothedMids * 0.27 + smoothedHighs * 0.15;
-        const targetEnergy = level < 0.045 ? 0.1 : Math.min(0.78, Math.pow(level, 0.72) * 2.4);
+        const targetEnergy = level < 0.045 ? 0.1 : Math.min(0.82, Math.pow(level, 0.72) * 2.4);
         const energySmoothing = targetEnergy > smoothedEnergy ? 0.1 : 0.055;
         smoothedEnergy += (targetEnergy - smoothedEnergy) * energySmoothing;
-        const targetHue = 185 + smoothedBass * 70 + smoothedMids * 45 + smoothedHighs * 25;
-        smoothedHue += (targetHue - smoothedHue) * 0.09;
-        const hue = Math.round(smoothedHue);
+        const bassRise = Math.max(0, smoothedBass - previousBass);
+        const levelRise = Math.max(0, level - previousLevel);
+        const pulseTarget = Math.min(1, bassRise * 18 + levelRise * 6);
+        smoothedPulse = Math.max(pulseTarget, smoothedPulse * 0.72);
+        previousBass = smoothedBass;
+        previousLevel = level;
+
+        const color = blendLightPalette([
+          smoothedBass * 0.72 + smoothedMids * 0.12,
+          smoothedBass * 0.16 + smoothedMids * 0.54,
+          smoothedMids * 0.16 + smoothedHighs * 0.62,
+          smoothedMids * 0.68,
+          smoothedBass * 0.44 + smoothedMids * 0.12,
+          smoothedHighs * 0.26 + smoothedMids * 0.08,
+        ]);
+        const color2 = blendLightPalette([
+          smoothedBass * 0.9, smoothedBass * 0.1, 0, smoothedMids * 0.12, smoothedBass * 0.65, 0,
+        ]);
+        const color3 = blendLightPalette([
+          0, smoothedMids * 0.16, smoothedHighs * 0.62, smoothedMids * 0.38, 0, smoothedHighs * 0.3,
+        ]);
+        const colors = [color, color2, color3];
+        const colorChanged = colors.some((next, index) => {
+          const beforeChannels = lastColors[index].split(",").map(Number);
+          const nextChannels = next.split(",").map(Number);
+          return nextChannels.some((channel, channelIndex) => Math.abs(channel - beforeChannels[channelIndex]) >= 5);
+        });
         const energy = Math.round(smoothedEnergy * 100) / 100;
-        if (Math.abs(hue - lastHue) >= 1 || Math.abs(energy - lastEnergy) >= 0.02) {
-          lastHue = hue;
+        const pulse = Math.round(smoothedPulse * 100) / 100;
+        if (colorChanged || Math.abs(energy - lastEnergy) >= 0.035 || Math.abs(pulse - lastPulse) >= 0.16) {
+          lastColors = colors;
           lastEnergy = energy;
-          setAudioColour({hue, hue2:(hue+75)%360, hue3:(hue+155)%360, energy});
+          lastPulse = pulse;
+          setAudioColour({color, color2, color3, energy, pulse});
         }
       }
       frame = requestAnimationFrame(tick);
@@ -301,7 +345,7 @@ function App() {
   const toggleLights = async () => {
     if (micActive) {
       audioStreamRef.current?.getTracks().forEach(t=>t.stop());
-      audioStreamRef.current = null; setMicActive(false); setMicError(""); setAudioColour({hue:190,hue2:218,hue3:270,energy:0.12}); return;
+      audioStreamRef.current = null; setMicActive(false); setMicError(""); setAudioColour({color:"22,139,255",color2:"0,191,174",color3:"0,229,229",energy:0.12,pulse:0}); return;
     }
     try {
       setMicError("");
@@ -403,9 +447,9 @@ function App() {
     setRunning(false);
   };
 
-  return <main className={`study-app ${ambient?"lights-on":"lights-off"} ${micActive?"music-sync-active":"lights-still"} ${fullScreen?"timer-fullscreen":""}`} style={{"--glow":brightness/100,"--music-hue":audioColour.hue,"--music-hue-2":audioColour.hue2,"--music-hue-3":audioColour.hue3,"--music-energy":audioColour.energy} as CSSProperties}>
+  return <main className={`study-app ${ambient?"lights-on":"lights-off"} ${micActive?"music-sync-active":"lights-still"} ${fullScreen?"timer-fullscreen":""}`} style={{"--glow":brightness/100,"--music-rgb":audioColour.color,"--music-rgb-2":audioColour.color2,"--music-rgb-3":audioColour.color3,"--music-energy":audioColour.energy,"--music-pulse":audioColour.pulse} as CSSProperties}>
     {showWelcome && <section className="welcome-screen" aria-label="Welcome to MindWave"><div className="welcome-orbit welcome-orbit-one"/><div className="welcome-orbit welcome-orbit-two"/><div className="welcome-glow welcome-glow-a"/><div className="welcome-glow welcome-glow-b"/><div className="welcome-content"><div className="welcome-mark"><AudioLines size={34}/><span/></div><p className="welcome-kicker">YOUR PERSONAL FOCUS UNIVERSE</p><h1>Welcome to <span>MindWave</span></h1><p className="welcome-tagline">where music meets learning <span>🎶</span></p><div className="welcome-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><button className="welcome-enter" onClick={()=>{if(!isInstalledApp)localStorage.setItem(welcomeDismissedKey,"1");setShowWelcome(false);}}>Enter MindWave <span>↗</span></button><small>Find your rhythm. Focus on what matters.</small></div><div className="welcome-bottom">MINDWAVE <span>·</span> FOCUS · FLOW · GROW</div></section>}
-    <div className="wave-field"><div className="wave wave-a"/><div className="wave wave-b"/><div className="wave wave-c"/></div>
+    <div className="wave-field" aria-hidden="true"><div className="wave wave-a"/><div className="wave wave-b"/><div className="wave wave-c"/><div className="wave wave-d"/></div>
     <aside className="sidebar">
       <div className="side-logo"><Layers size={30}/></div>
       {[[Home,"Home"],[Clock3,"Timer"],[GraduationCap,"Self Test"],[CheckSquare,"Tasks"],[BookOpen,"Notes"],[CalendarDays,"Planner"],[BarChart3,"Analytics"],[Settings,"Settings"]].map(([Icon,label]:any)=><button key={label} className={page===label?"nav-item active":"nav-item"} onClick={()=>setPage(label)}><Icon size={22}/><span>{label}</span></button>)}
