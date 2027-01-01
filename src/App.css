@@ -3537,3 +3537,52 @@ input,select,textarea{accent-color:#58e7ce}
  .study-app .center-stage .timer-card{min-height:420px!important}
  .study-app.timer-fullscreen .timer-display{font-size:clamp(64px,18vw,150px)!important}
 }
+
+
+/* Premium torch fixture and full-screen viewport correction */
+.study-app .center-stage .timer-card .torch-hero{
+ position:absolute!important;z-index:8!important;top:12px!important;left:50%!important;
+ transform:translateX(-50%)!important;width:clamp(170px,19vw,250px)!important;
+ height:clamp(72px,10vh,112px)!important;overflow:visible!important;
+ filter:drop-shadow(0 9px 10px #000c)!important;pointer-events:none!important;
+}
+.study-app .center-stage .timer-card .torch-lens{
+ animation:mw-live-bulb 2.9s steps(1,end) infinite!important;
+ filter:drop-shadow(0 0 9px #fff) drop-shadow(0 0 24px #e9f5ff)!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:before{display:none!important}
+.study-app .center-stage .timer-card .lamp-beam-shape{
+ fill:rgba(232,243,255,.17)!important;filter:blur(16px)!important;
+ transform-origin:50% 0!important;animation:mw-live-beam 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+ left:15%!important;top:95px!important;width:70%!important;height:72%!important;
+ opacity:.88!important;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%)!important;
+}
+.study-app.timer-fullscreen{position:fixed!important;inset:0!important;z-index:99999!important;
+ width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important}
+.study-app.timer-fullscreen .app-content{position:absolute!important;inset:0!important;width:100vw!important;
+ height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+.study-app.timer-fullscreen .dashboard{position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important}
+.study-app.timer-fullscreen .main-grid{position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important}
+.study-app.timer-fullscreen .center-stage{position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important}
+.study-app.timer-fullscreen .timer-card{position:absolute!important;inset:0!important;width:100vw!important;
+ height:100dvh!important;min-height:0!important;max-height:none!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:0!important}
+.study-app.timer-fullscreen .timer-display{position:relative!important;z-index:9!important;
+ font-size:clamp(110px,19vw,300px)!important;line-height:1!important;margin:0!important}
+.study-app.timer-fullscreen .session-caption{position:absolute!important;right:5vw!important;top:50%!important;
+ transform:translateY(-50%)!important;max-width:28vw!important;text-align:right!important}
+.study-app.timer-fullscreen .torch-hero{top:clamp(20px,5vh,65px)!important;width:clamp(190px,18vw,300px)!important}
+.study-app.timer-fullscreen .timer-buttons{position:fixed!important;bottom:clamp(18px,4vh,48px)!important;
+ left:50%!important;transform:translateX(-50%)!important;z-index:30!important}
+.study-app.timer-fullscreen .spotlight-fixture:after{top:clamp(115px,17vh,180px)!important;height:70%!important}
+.study-app.timer-fullscreen .lamp-beam-art{inset:0!important}
+@media(max-width:760px){
+ .study-app.timer-fullscreen .timer-display{font-size:clamp(62px,17vw,150px)!important}
+ .study-app.timer-fullscreen .session-caption{right:3vw!important;max-width:25vw!important;font-size:9px!important}
+}
