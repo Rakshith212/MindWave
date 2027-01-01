@@ -452,7 +452,7 @@ function App() {
     <div className="wave-field" aria-hidden="true"><div className="wave wave-a"/><div className="wave wave-b"/><div className="wave wave-c"/><div className="wave wave-d"/></div>
     <aside className="sidebar">
       <div className="side-logo"><Layers size={30}/></div>
-      {[[Home,"Home"],[Clock3,"Timer"],[GraduationCap,"Self Test"],[CheckSquare,"Tasks"],[BookOpen,"Notes"],[CalendarDays,"Planner"],[BarChart3,"Analytics"],[Settings,"Settings"]].map(([Icon,label]:any)=><button key={label} className={page===label?"nav-item active":"nav-item"} onClick={()=>setPage(label)}><Icon size={22}/><span>{label}</span></button>)}
+      {[[Home,"Home"],[Clock3,"Timer"],[GraduationCap,"Self Test"],[CheckSquare,"Tasks"],[BookOpen,"Notes"],[CalendarDays,"Planner"],[BarChart3,"Analytics"],[Settings,"Settings"]].map(([Icon,label]:any)=><button key={label} className={page===label?"nav-item active":"nav-item"} onClick={()=>{setFullScreen(false);setPage(label);}}><Icon size={22}/><span>{label}</span></button>)}
       <div className="side-bottom"><Sun size={18}/></div>
     </aside>
     <div className="app-content">
