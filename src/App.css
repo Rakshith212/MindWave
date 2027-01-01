@@ -3249,3 +3249,76 @@ input,select,textarea{accent-color:#58e7ce}
   .study-app .center-stage .timer-card .desk-lamp-joint{bottom:111px!important}
   .study-app .center-stage .timer-card .spotlight-lamp{top:28px!important}
 }
+
+
+/* Corrected desk-lamp geometry and full-size focus stage. */
+.study-app .center-stage .timer-card{
+  width:100%!important;max-width:none!important;
+  height:clamp(500px,72svh,760px)!important;
+  min-height:500px!important;max-height:760px!important;
+  padding:clamp(150px,20vh,210px) clamp(24px,4vw,64px) clamp(48px,7vh,76px)!important;
+  justify-content:center!important;gap:clamp(14px,2.5vh,28px)!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-base{
+  left:clamp(24px,5%,76px)!important;bottom:clamp(28px,5%,54px)!important;
+  width:clamp(120px,14%,190px)!important;height:clamp(17px,2.3%,25px)!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-arm-lower{
+  left:clamp(76px,10.2%,138px)!important;bottom:clamp(43px,8%,82px)!important;
+  height:clamp(155px,29%,245px)!important;transform:rotate(34deg)!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-arm-upper{
+  left:clamp(158px,23%,300px)!important;bottom:clamp(180px,38%,320px)!important;
+  height:clamp(125px,23%,195px)!important;transform:rotate(48deg)!important;
+}
+.study-app .center-stage .timer-card .desk-lamp-joint{
+  left:clamp(150px,22%,285px)!important;bottom:clamp(170px,37%,310px)!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp{
+  left:clamp(300px,42%,560px)!important;top:clamp(32px,5%,58px)!important;
+  width:clamp(142px,18%,220px)!important;height:clamp(68px,10%,100px)!important;
+  transform:rotate(27deg)!important;transform-origin:50% 50%!important;
+}
+.study-app .center-stage .timer-card .spotlight-lamp:after{
+  left:16%!important;right:10%!important;bottom:1px!important;height:10px!important;
+}
+.study-app .center-stage .timer-card .spotlight-beam{
+  top:clamp(110px,16%,160px)!important;left:clamp(360px,48%,650px)!important;
+  width:min(62%,760px)!important;height:70%!important;
+  transform:translateX(-18%) rotate(15deg)!important;
+  transform-origin:top center!important;
+  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)!important;
+}
+.study-app .center-stage .timer-card .spotlight-pool{
+  left:58%!important;bottom:7%!important;width:min(72%,820px)!important;height:17%!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+  left:42%!important;top:clamp(145px,21%,215px)!important;
+  width:43%!important;height:58%!important;
+  clip-path:polygon(26% 0,74% 0,100% 100%,0 100%)!important;
+}
+.study-app .center-stage .timer-card .timer-display{
+  font-size:clamp(110px,17vw,238px)!important;
+  line-height:.9!important;letter-spacing:-.075em!important;
+}
+.study-app .center-stage .timer-card .session-caption{font-size:clamp(11px,1.05vw,15px)!important}
+@media(min-width:901px){
+  .study-app .center-stage{width:100%!important;max-width:none!important}
+}
+@media(max-width:900px){
+  .study-app .center-stage .timer-card{
+    height:clamp(420px,68svh,620px)!important;min-height:420px!important;
+    padding:128px 16px 42px!important;
+  }
+  .study-app .center-stage .timer-card .desk-lamp-base{left:16px!important;bottom:22px!important;width:88px!important}
+  .study-app .center-stage .timer-card .desk-lamp-arm-lower{left:57px!important;bottom:34px!important;height:118px!important;transform:rotate(34deg)!important}
+  .study-app .center-stage .timer-card .desk-lamp-arm-upper{left:120px!important;bottom:143px!important;height:94px!important;transform:rotate(48deg)!important}
+  .study-app .center-stage .timer-card .desk-lamp-joint{left:111px!important;bottom:135px!important}
+  .study-app .center-stage .timer-card .spotlight-lamp{left:clamp(175px,39%,310px)!important;top:32px!important;width:clamp(112px,18%,160px)!important;height:58px!important}
+  .study-app .center-stage .timer-card .spotlight-beam{left:clamp(210px,46%,350px)!important;top:96px!important;width:62%!important}
+  .study-app .center-stage .timer-card .spotlight-fixture:after{left:35%!important;top:116px!important;width:48%!important}
+  .study-app .center-stage .timer-card .timer-display{font-size:clamp(76px,14vw,150px)!important}
+}
+@media(max-height:700px) and (orientation:landscape){
+  .study-app .center-stage .timer-card{height:clamp(420px,76svh,620px)!important;min-height:420px!important}
+}
