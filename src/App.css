@@ -3372,3 +3372,36 @@ input,select,textarea{accent-color:#58e7ce}
  .study-app .center-stage .timer-card .timer-display{font-size:clamp(78px,15vw,158px)!important}
 }
 @media(max-height:700px) and (orientation:landscape){.study-app .center-stage .timer-card{height:clamp(450px,80svh,650px)!important;min-height:450px!important}}
+
+
+/* Replace disconnected CSS rods with a single continuous vector desk lamp. */
+.study-app .center-stage .timer-card .spotlight-fixture{inset:0!important;overflow:hidden!important}
+.study-app .center-stage .timer-card .spotlight-fixture>.desk-lamp-base,
+.study-app .center-stage .timer-card .spotlight-fixture>.desk-lamp-arm,
+.study-app .center-stage .timer-card .spotlight-fixture>.desk-lamp-joint,
+.study-app .center-stage .timer-card .spotlight-fixture>.spotlight-lamp,
+.study-app .center-stage .timer-card .spotlight-fixture>.spotlight-beam,
+.study-app .center-stage .timer-card .spotlight-fixture>.spotlight-pool{display:none!important}
+.study-app .center-stage .timer-card .lamp-beam-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;
+ overflow:visible!important;pointer-events:none!important;
+}
+.study-app .center-stage .timer-card .lamp-beam-shape{
+ fill:rgba(255,255,255,.15)!important;filter:blur(7px)!important;
+ animation:mw-live-beam 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .lamp-stand-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:4!important;
+ overflow:visible!important;pointer-events:none!important;
+}
+.study-app .center-stage .timer-card .lamp-bulb-edge,
+.study-app .center-stage .timer-card .lamp-bulb-glow{
+ animation:mw-live-bulb 2.9s steps(1,end) infinite!important;
+}
+.study-app .center-stage .timer-card .spotlight-fixture:after{
+ left:25%!important;top:24%!important;width:62%!important;height:68%!important;
+ clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)!important;
+}
+@media(max-width:900px){
+ .study-app .center-stage .timer-card{height:clamp(470px,72svh,660px)!important;min-height:470px!important}
+}
