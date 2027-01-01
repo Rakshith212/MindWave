@@ -2309,3 +2309,38 @@ input,select,textarea{accent-color:#58e7ce}
   0%{filter:saturate(1.8) brightness(.88) hue-rotate(0deg);opacity:.82}
   100%{filter:saturate(2.5) brightness(1.2) hue-rotate(18deg);opacity:1}
 }
+
+
+/* Strong full-height rainbow backlight: colours must be obvious, not pastel haze. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 48% 90% at 0% 100%,rgba(0,255,255,.95),transparent 72%),
+    radial-gradient(ellipse 48% 90% at 24% 100%,rgba(35,75,255,.92),transparent 72%),
+    radial-gradient(ellipse 48% 90% at 50% 100%,rgba(255,0,170,.92),transparent 72%),
+    radial-gradient(ellipse 48% 90% at 76% 100%,rgba(255,35,55,.92),transparent 72%),
+    radial-gradient(ellipse 48% 90% at 100% 100%,rgba(255,205,0,.95),transparent 72%),
+    linear-gradient(160deg,#071426 0%,#11102b 100%)!important;
+  background-blend-mode:screen,screen,screen,screen,screen,normal!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  inset:0!important;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,0) 20%,rgba(0,0,0,.05) 42%,rgba(0,0,0,0) 100%),
+    linear-gradient(90deg,rgba(0,255,255,.32) 0%,rgba(35,75,255,.30) 24%,rgba(255,0,170,.34) 50%,rgba(255,35,55,.30) 76%,rgba(255,205,0,.34) 100%)!important;
+  opacity:1!important;
+  mix-blend-mode:screen!important;
+  animation:mw-vivid-backlight 4s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card .ocean-wave-layer{
+  opacity:1!important;
+  filter:saturate(2.8) brightness(1.35) contrast(1.2)!important;
+  mix-blend-mode:screen!important;
+}
+@keyframes mw-vivid-backlight{
+  0%{filter:saturate(2.2) brightness(.9) hue-rotate(0deg)}
+  100%{filter:saturate(3.2) brightness(1.35) hue-rotate(24deg)}
+}
