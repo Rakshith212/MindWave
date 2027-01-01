@@ -2632,3 +2632,69 @@ input,select,textarea{accent-color:#58e7ce}
 @media(prefers-reduced-motion:reduce){
   .study-app .timer-card,.study-app .timer-card:before,.study-app .timer-card:after{animation:none!important}
 }
+
+
+/* MindWave vivid light system: saturated jewel-tone aurora, high contrast and layered motion. */
+.study-app .timer-card,
+.study-app .timer-fullscreen .timer-card,
+.study-app .feature-page .timer-card{
+  background:
+    radial-gradient(ellipse 48% 68% at 8% 8%,rgba(0,224,255,.34),transparent 72%),
+    radial-gradient(ellipse 48% 68% at 52% 0%,rgba(30,91,255,.38),transparent 74%),
+    radial-gradient(ellipse 45% 64% at 96% 8%,rgba(188,35,255,.32),transparent 74%),
+    radial-gradient(ellipse 60% 65% at 50% 52%,rgba(8,20,55,.45),transparent 78%),
+    linear-gradient(145deg,#030916 0%,#071329 48%,#100923 100%)!important;
+  background-size:190% 180%,200% 180%,190% 180%,180% 180%,100% 100%!important;
+  animation:mw-vivid-base 16s ease-in-out infinite alternate!important;
+}
+.study-app .timer-card:before,
+.study-app .timer-fullscreen .timer-card:before,
+.study-app .feature-page .timer-card:before{
+  background:
+    linear-gradient(112deg,transparent 4%,rgba(0,255,232,.02) 15%,rgba(0,220,255,.42) 25%,rgba(0,102,255,.34) 36%,transparent 47%,rgba(139,42,255,.42) 59%,rgba(255,36,180,.30) 70%,transparent 84%),
+    radial-gradient(ellipse 42% 55% at 22% 48%,rgba(0,225,255,.24),transparent 72%),
+    radial-gradient(ellipse 45% 56% at 78% 42%,rgba(180,30,255,.23),transparent 72%),
+    radial-gradient(ellipse 38% 48% at 52% 18%,rgba(255,48,120,.12),transparent 76%)!important;
+  background-size:300% 180%,190% 180%,190% 180%,180% 180%!important;
+  animation:mw-vivid-flow 10s ease-in-out infinite alternate!important;
+  opacity:1!important;
+  mix-blend-mode:screen!important;
+}
+.study-app .timer-card:after,
+.study-app .timer-fullscreen .timer-card:after,
+.study-app .feature-page .timer-card:after{
+  left:-32%!important;
+  top:0!important;
+  width:165%!important;
+  height:70%!important;
+  border-radius:48% 52% 46% 54% / 42% 48% 52% 58%!important;
+  background:
+    linear-gradient(108deg,transparent 16%,rgba(0,235,255,.06) 25%,rgba(0,220,255,.48) 33%,rgba(25,95,255,.38) 42%,transparent 53%),
+    linear-gradient(108deg,transparent 38%,rgba(145,40,255,.04) 47%,rgba(181,35,255,.44) 56%,rgba(255,35,165,.32) 66%,transparent 78%),
+    linear-gradient(108deg,transparent 50%,rgba(255,55,105,.02) 58%,rgba(255,65,125,.22) 66%,transparent 80%)!important;
+  filter:blur(17px) saturate(1.5)!important;
+  opacity:.95!important;
+  animation:mw-vivid-ribbons 12s ease-in-out infinite alternate!important;
+  mix-blend-mode:screen!important;
+}
+.study-app .timer-card .ocean-wave-layer{
+  opacity:.78!important;
+  filter:saturate(1.5) contrast(1.08) brightness(.96)!important;
+}
+@keyframes mw-vivid-base{
+  0%{background-position:0% 10%,100% 0%,20% 10%,50% 50%,center}
+  100%{background-position:100% 35%,0% 20%,85% 0%,45% 55%,center}
+}
+@keyframes mw-vivid-flow{
+  0%{background-position:0% 50%,0% 45%,100% 55%,20% 40%;filter:saturate(1.35) brightness(.92)}
+  50%{background-position:55% 45%,55% 55%,45% 45%,75% 50%;filter:saturate(1.8) brightness(1.16)}
+  100%{background-position:100% 50%,100% 55%,0% 45%,35% 60%;filter:saturate(1.55) brightness(1.05)}
+}
+@keyframes mw-vivid-ribbons{
+  0%{transform:translate3d(-9%,2%,0) rotate(-8deg) scaleY(.82)}
+  50%{transform:translate3d(1%,-2%,0) rotate(1deg) scaleY(1.05)}
+  100%{transform:translate3d(10%,1%,0) rotate(7deg) scaleY(.88)}
+}
+@media(prefers-reduced-motion:reduce){
+  .study-app .timer-card,.study-app .timer-card:before,.study-app .timer-card:after{animation:none!important}
+}
