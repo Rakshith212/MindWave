@@ -1824,6 +1824,24 @@ input,select,textarea{accent-color:#58e7ce}
 .study-app:after{z-index:0!important;pointer-events:none!important}
 @keyframes mw-backlight-drift{0%{transform:translate3d(-2%,0,0) scale(.92)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
 
+/* Tablet layout and low-power microphone-sync rendering. */
+@media (min-width:761px) and (max-width:1100px){
+  .timer-card{width:100%!important;min-width:0!important;height:clamp(300px,42vh,440px)!important;padding:clamp(22px,4vh,42px) 14px 18px!important}
+  .timer-card .timer-display{font-size:clamp(66px,9.5vw,112px)!important;letter-spacing:-.065em!important;line-height:1.08!important;max-width:100%!important;white-space:nowrap!important}
+  .timer-card .session-caption{font-size:clamp(10px,1.3vw,13px)!important;text-align:center}
+}
+@media (max-width:760px){
+  .timer-card{min-width:0!important;width:100%!important;padding-left:10px!important;padding-right:10px!important}
+  .timer-card .timer-display{font-size:clamp(58px,14vw,96px)!important;letter-spacing:-.065em!important;line-height:1.08!important;max-width:100%!important;white-space:nowrap!important}
+}
+/* Avoid costly full-screen blur and animated repainting on tablet GPUs.
+   Audio-reactive hue and energy still update the static glow colours. */
+.wave-field:before,.wave-field:after{animation:none!important;filter:blur(34px) saturate(1.25)!important;will-change:auto!important}
+.wave-field .wave{animation:none!important;filter:blur(12px) saturate(1.25)!important;box-shadow:0 0 34px hsl(var(--music-hue) 100% 62% / .45),0 0 58px hsl(var(--music-hue-2) 100% 58% / .22)!important;transition:opacity .18s linear!important;will-change:auto!important}
+.timer-card:before,.timer-card:after{animation:none!important}
+.timer-card{contain:layout paint!important}
+
+
 
 /* FIX: make ambient backlights visible inside the fullscreen timer panel. */
 .timer-fullscreen .timer-card{
