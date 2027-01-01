@@ -67,6 +67,7 @@ function App() {
   const [audioColour, setAudioColour] = useState({ hue: 190, hue2: 218, hue3: 270, energy: 0.12 });
   const audioStreamRef = useRef<MediaStream | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
+  const audioIntervalRef = useRef<number | null>(null);
   const [tasks, setTasks] = useState<string[]>([]);
   const [newTask, setNewTask] = useState("");
   const [done, setDone] = useState<string[]>([]);
@@ -228,9 +229,16 @@ function App() {
   }, [dataLoaded,tasks,done,taskDate,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult]);
 
   const isAndroidDevice = /Android/i.test(navigator.userAgent);
+  useEffect(() => () => {
+    if (audioIntervalRef.current !== null) window.clearInterval(audioIntervalRef.current);
+    audioStreamRef.current?.getTracks().forEach(track => track.stop());
+    void audioContextRef.current?.close();
+  }, []);
   // Android uses microphone capture; desktop uses direct shared-tab audio.
   const toggleLights = async () => {
     if (micActive) {
+      if (audioIntervalRef.current !== null) window.clearInterval(audioIntervalRef.current);
+      audioIntervalRef.current = null;
       audioStreamRef.current?.getTracks().forEach(track => track.stop());
       audioStreamRef.current = null;
       void audioContextRef.current?.close();
@@ -267,7 +275,7 @@ function App() {
       setMicError("");
       setMicActive(true);
       let lastUpdate = 0;
-      const interval = window.setInterval(() => {
+      audioIntervalRef.current = window.setInterval(() => {
         analyser.getByteFrequencyData(bins);
         const band = (from:number,to:number) => {
           let sum=0; for(let i=from;i<to;i++) sum+=bins[i]||0;
@@ -284,7 +292,7 @@ function App() {
           return next;
         });
       },75);
-      const stopTracks=()=>{window.clearInterval(interval);stream?.getTracks().forEach(track=>track.stop());void context.close();setMicActive(false);};
+      const stopTracks=()=>{if(audioIntervalRef.current!==null)window.clearInterval(audioIntervalRef.current);audioIntervalRef.current=null;stream?.getTracks().forEach(track=>track.stop());void context.close();audioStreamRef.current=null;audioContextRef.current=null;setMicActive(false);setAudioColour({hue:190,hue2:218,hue3:270,energy:0.12});};
       stream.getAudioTracks().forEach(track=>track.addEventListener("ended",stopTracks,{once:true}));
     } catch(error) {
       stream?.getTracks().forEach(track=>track.stop());
