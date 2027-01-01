@@ -438,27 +438,32 @@ function App() {
             <div className="mode-tabs">{(["Pomodoro","Deep Focus","Long Focus","Custom"] as Mode[]).map(item=><button key={item} className={mode===item?"chosen":""} onClick={()=>setPreset(item)}>{item}{item==="Custom"?` · ${customDuration}m`:""}</button>)}</div>
             <article className="timer-card glass">
               <div className="spotlight-fixture" aria-hidden="true">
-                <svg className="torch-hero" viewBox="0 0 260 280" role="img" aria-label="Flashlight shining down">
+                <svg className="torch-hero" viewBox="0 0 320 300" role="img" aria-label="Realistic black metal flashlight shining down">
                   <defs>
-                    <linearGradient id="torchBodyReal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#050708"/><stop offset=".14" stopColor="#59636a"/><stop offset=".28" stopColor="#171d22"/><stop offset=".52" stopColor="#303940"/><stop offset=".76" stopColor="#090d10"/><stop offset=".91" stopColor="#75818a"/><stop offset="1" stopColor="#080a0c"/></linearGradient>
-                    <linearGradient id="torchRidge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#080b0e"/><stop offset=".5" stopColor="#9ba5ad"/><stop offset="1" stopColor="#101519"/></linearGradient>
-                    <radialGradient id="torchReflector" cx=".5" cy=".48" r=".56"><stop offset="0" stopColor="#fff"/><stop offset=".2" stopColor="#f7fbff"/><stop offset=".38" stopColor="#d5e2e9"/><stop offset=".7" stopColor="#647783"/><stop offset="1" stopColor="#10171c"/></radialGradient>
+                    <linearGradient id="torchBarrel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#050709"/><stop offset=".12" stopColor="#626b72"/><stop offset=".22" stopColor="#161c21"/><stop offset=".48" stopColor="#303940"/><stop offset=".72" stopColor="#080c0f"/><stop offset=".9" stopColor="#7d878e"/><stop offset="1" stopColor="#090c0f"/></linearGradient>
+                    <linearGradient id="torchHeadMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#89939a"/><stop offset=".16" stopColor="#252d33"/><stop offset=".48" stopColor="#080c10"/><stop offset=".8" stopColor="#48525a"/><stop offset="1" stopColor="#11171c"/></linearGradient>
+                    <linearGradient id="torchBezel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d5dce0"/><stop offset=".18" stopColor="#424c54"/><stop offset=".42" stopColor="#0a0e12"/><stop offset=".72" stopColor="#8d989f"/><stop offset="1" stopColor="#151b20"/></linearGradient>
+                    <radialGradient id="torchReflector" cx=".5" cy=".43" r=".6"><stop offset="0" stopColor="#fff"/><stop offset=".14" stopColor="#f8fcff"/><stop offset=".3" stopColor="#dce8ee"/><stop offset=".57" stopColor="#81939d"/><stop offset=".84" stopColor="#303c44"/><stop offset="1" stopColor="#0a1015"/></radialGradient>
+                    <linearGradient id="torchGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".9"/><stop offset=".38" stopColor="#dceaf2" stopOpacity=".25"/><stop offset="1" stopColor="#fff" stopOpacity=".04"/></linearGradient>
                   </defs>
-                  <ellipse cx="130" cy="265" rx="78" ry="11" fill="#fff" opacity=".08"/>
-                  <rect x="91" y="10" width="78" height="150" rx="24" fill="url(#torchBodyReal)" stroke="#87929a" strokeWidth="3"/>
-                  <path d="M101 28 Q130 17 159 28 M101 143 Q130 154 159 143" fill="none" stroke="#c2cbd1" strokeWidth="2" opacity=".5"/>
-                  <path d="M96 48 H164 M94 57 H166 M93 66 H167 M93 75 H167 M93 84 H167 M94 93 H166 M96 102 H164" stroke="#070a0c" strokeWidth="4"/>
-                  <path d="M99 51 H161 M98 87 H162" stroke="#aeb8bf" strokeWidth="1.5" opacity=".45"/>
-                  <rect x="112" y="118" width="36" height="19" rx="7" fill="#090d10" stroke="#66727a" strokeWidth="2"/>
-                  <rect x="119" y="122" width="22" height="10" rx="4" fill="#202a31"/>
-                  <path d="M91 144 Q75 151 69 169 L61 199 Q59 213 75 222 L185 222 Q201 213 199 199 L191 169 Q185 151 169 144Z" fill="url(#torchBodyReal)" stroke="#9aa5ad" strokeWidth="3"/>
-                  <path d="M75 169 Q130 151 185 169 M66 198 Q130 215 194 198" fill="none" stroke="#d1d9de" strokeWidth="2" opacity=".55"/>
-                  <ellipse cx="130" cy="218" rx="78" ry="29" fill="#080d11" stroke="#9ba6ae" strokeWidth="5"/>
-                  <ellipse cx="130" cy="218" rx="65" ry="22" fill="url(#torchRidge)" stroke="#d6dfe5" strokeWidth="3"/>
-                  <ellipse cx="130" cy="218" rx="53" ry="17" fill="url(#torchReflector)" stroke="#f2f7fa" strokeWidth="2" className="torch-lens"/>
-                  <ellipse cx="130" cy="218" rx="29" ry="9" fill="#fff" opacity=".88"/>
-                  <circle cx="130" cy="218" r="5" fill="#fff"/>
-                  <path d="M69 181 L52 188 M191 181 L208 188" stroke="#c0c9cf" strokeWidth="3" opacity=".7"/>
+                  <ellipse cx="160" cy="282" rx="104" ry="10" fill="#fff" opacity=".07"/>
+                  {/* machined aluminium barrel and textured grip */}
+                  <path d="M119 16 Q160 5 201 16 L207 178 Q203 201 185 207 L135 207 Q117 201 113 178Z" fill="url(#torchBarrel)" stroke="#7e8991" strokeWidth="3"/>
+                  <path d="M126 28 Q160 17 194 28 M126 169 Q160 181 194 169" fill="none" stroke="#d3dbe0" strokeWidth="2" opacity=".42"/>
+                  {Array.from({length:9},(_,i)=><path key={i} d={`M118 ${48+i*12} Q160 ${57+i*12} 202 ${48+i*12}`} fill="none" stroke={i%2?"#080b0e":"#87929a"} strokeWidth={i%2?4:1.5} opacity={i%2?.9:.42}/>)}
+                  <rect x="142" y="112" width="36" height="24" rx="8" fill="#080c0f" stroke="#8b969d" strokeWidth="2"/>
+                  <rect x="148" y="118" width="24" height="12" rx="5" fill="#25313a" stroke="#aab5bc" strokeWidth="1"/>
+                  <circle cx="160" cy="124" r="3" fill="#c6d2d9"/>
+                  <path d="M117 180 Q105 184 92 198 L73 221 Q66 234 78 245 Q160 267 242 245 Q254 234 247 221 L228 198 Q215 184 203 180Z" fill="url(#torchHeadMetal)" stroke="#929da5" strokeWidth="3"/>
+                  <path d="M91 207 Q160 229 229 207 M77 231 Q160 255 243 231" fill="none" stroke="#c4cdd3" strokeWidth="2" opacity=".52"/>
+                  {/* oversized scalloped tactical bezel */}
+                  <path d="M69 222 Q160 194 251 222 L264 250 Q263 267 245 273 Q160 296 75 273 Q57 267 56 250Z" fill="url(#torchBezel)" stroke="#b4bec5" strokeWidth="4"/>
+                  <ellipse cx="160" cy="250" rx="91" ry="29" fill="#05090c" stroke="#d5dde2" strokeWidth="4"/>
+                  <ellipse cx="160" cy="249" rx="78" ry="22" fill="url(#torchReflector)" stroke="#6f7d86" strokeWidth="3"/>
+                  <ellipse cx="160" cy="247" rx="64" ry="16" fill="url(#torchGlass)" stroke="#f5fbff" strokeWidth="2" className="torch-lens"/>
+                  <ellipse cx="160" cy="247" rx="35" ry="9" fill="#fff" opacity=".78"/>
+                  <circle cx="160" cy="247" r="6" fill="#fff"/>
+                  <path d="M77 239 Q160 263 243 239" fill="none" stroke="#fff" strokeWidth="1.5" opacity=".55"/>
                 </svg>
                 <svg className="lamp-beam-art" viewBox="0 0 1000 600" preserveAspectRatio="none">
                   <path className="lamp-beam-shape" d="M 478 104 Q 500 112 522 104 L 850 600 L 150 600 Z"/>
