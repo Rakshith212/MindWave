@@ -1,0 +1,13 @@
+.study-app .mindwave-spotify-player { display: grid; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; background: rgba(0, 0, 0, 0.35); }
+.study-app .mindwave-player-now { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.study-app .mindwave-player-now img, .study-app .mindwave-player-art { width: 52px; height: 52px; flex: none; border-radius: 8px; object-fit: cover; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); }
+.study-app .mindwave-player-track { display: grid; min-width: 0; }
+.study-app .mindwave-player-track b, .study-app .mindwave-player-track span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.study-app .mindwave-player-track span { font-size: 12px; opacity: 0.7; }
+.study-app .mindwave-player-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.study-app .mindwave-player-controls button { min-width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: #fff; cursor: pointer; }
+.study-app .mindwave-player-controls button:disabled { opacity: 0.4; cursor: default; }
+.study-app .mindwave-player-controls .mindwave-player-main { background: #1ed760; color: #000; border: 0; min-width: 52px; height: 52px; }
+.study-app .mindwave-player-controls .mindwave-player-shuffle.is-on { color: #1ed760; }
+.study-app .mindwave-player-controls .mindwave-player-start { flex-basis: 100%; font-weight: 700; }
+.study-app .mindwave-player-status { margin: 0; font-size: 12px; opacity: 0.75; text-align: center; }
