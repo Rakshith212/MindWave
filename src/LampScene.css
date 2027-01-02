@@ -1,0 +1,90 @@
+.study-app .lamp-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.study-app .lamp-scene .desk-lamp {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Only the bulb glow changes; the metal stays steady. */
+.study-app .lamp-bulb {
+  opacity: var(--lamp-level, 1);
+}
+
+/* The doubled class outranks the older timer-card layers in App.css. */
+.study-app .timer-card.lamp-card.lamp-card {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: clamp(420px, 64svh, 620px) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  background: #050505 !important;
+  padding: var(--content-top, 40%) var(--content-right, 8px) var(--content-bottom, 16px) var(--content-left, 8px) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.study-app .timer-card.lamp-card.lamp-card::before,
+.study-app .timer-card.lamp-card.lamp-card::after {
+  display: none !important;
+}
+
+/* A white clock, whatever colour effects the older styles apply. */
+.study-app .timer-card.lamp-card.lamp-card .timer-display {
+  position: relative !important;
+  z-index: 5 !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: var(--clock-size, 96px) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.05em !important;
+  background: none !important;
+  color: #f7f7f8 !important;
+  -webkit-text-fill-color: #f7f7f8 !important;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.6) !important;
+  animation: none !important;
+}
+
+.study-app .timer-card.lamp-card .session-caption {
+  margin: 0 !important;
+  letter-spacing: 0.18em !important;
+  text-align: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.study-app .timer-card.lamp-card .timer-complete-message {
+  position: relative;
+  z-index: 5;
+  margin: 0;
+  text-align: center;
+}
+
+.study-app .audio-status {
+  position: relative;
+  z-index: 5;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.study-app .audio-status.live {
+  color: #ffd99a;
+}
+
+@media (max-height: 600px) {
+  .study-app .timer-card.lamp-card.lamp-card {
+    height: max(320px, 86svh) !important;
+  }
+}

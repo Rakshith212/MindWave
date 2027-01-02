@@ -15,6 +15,8 @@ function readTokens(): StoredTokens | null {
   try { const value = localStorage.getItem(TOKEN_KEY); if (!value) return null; const parsed = JSON.parse(value) as StoredTokens; return parsed.access_token && parsed.refresh_token && Number.isFinite(parsed.expires_at) ? parsed : null; } catch { return null; }
 }
 export function clearSpotifyTokens() { localStorage.removeItem(TOKEN_KEY); }
+/** Forgets this browser's Spotify sign-in, including one still in progress. */
+export function disconnectSpotify() { clearSpotifyTokens(); localStorage.removeItem(VERIFIER_KEY); localStorage.removeItem(STATE_KEY); }
 export async function getSpotifyAccessToken(): Promise<string | null> {
   const tokens = readTokens(); if (!tokens) return null;
   if (Date.now() < tokens.expires_at - 60_000) return tokens.access_token;
@@ -29,15 +31,24 @@ export async function getSpotifyAccessToken(): Promise<string | null> {
     }
     throw new Error(`Spotify token refresh failed: ${detail}. Try again shortly.`);
   }
+  if (!readTokens()) return null; // disconnected while refreshing
   return saveTokens(data);
 }
 function base64url(bytes: Uint8Array) { return btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, ""); }
 async function challenge(verifier: string) { const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)); return base64url(new Uint8Array(digest)); }
 export async function beginSpotifyLogin() {
   if (!CLIENT_ID) throw new Error("Spotify Client ID is missing. Check your environment variables.");
+  // Spotify refuses "localhost" as a return address, and sign-in state is stored per
+  // address, so a local run moves to the loopback IP first. Deployed sites are untouched.
+  if (window.location.hostname === "localhost") {
+    window.location.assign(window.location.href.replace("//localhost", "//127.0.0.1"));
+    return;
+  }
   const verifier = base64url(crypto.getRandomValues(new Uint8Array(64))); const state = base64url(crypto.getRandomValues(new Uint8Array(16)));
   localStorage.setItem(VERIFIER_KEY, verifier); localStorage.setItem(STATE_KEY, state);
-  const params = new URLSearchParams({ client_id: CLIENT_ID, response_type: "code", redirect_uri: REDIRECT_URI, scope: SCOPES, state, code_challenge_method: "S256", code_challenge: await challenge(verifier) });
+  const params = new URLSearchParams({ client_id: CLIENT_ID, response_type: "code", redirect_uri: REDIRECT_URI, scope: SCOPES, state, code_challenge_method: "S256", code_challenge: await challenge(verifier),
+    // Always show which Spotify account is connecting, so nobody gets another person's by accident.
+    show_dialog: "true" });
   window.location.assign("https://accounts.spotify.com/authorize?" + params.toString());
 }
 export function finishSpotifyLogin(): Promise<string | null> {
@@ -57,9 +68,10 @@ export function finishSpotifyLogin(): Promise<string | null> {
   })().finally(() => { finishPromise = null; });
   return finishPromise;
 }
+const NOT_APPROVED = "This Spotify account isn't approved for MindWave yet. Ask the app owner to add your Spotify email under User Management in the Spotify developer dashboard, then connect again. You can still paste a public playlist link.";
 export async function getSpotifyPlaylists(token: string) {
   const all: {id:string;name:string;images?:{url:string}[];tracks?:{total:number};owner?:{display_name:string}}[] = [];
   let url: string | null = "https://api.spotify.com/v1/me/playlists?limit=50";
-  while (url) { const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } }); const data = await response.json().catch(() => ({})); if (!response.ok) { const detail = data.error?.message || data.error_description || `HTTP ${response.status}`; const guidance = response.status === 403 ? " Check the Spotify app access tier, approved users, and playlist scopes in the Spotify Developer Dashboard." : ""; throw new Error(`Spotify playlist request failed: ${detail}.${guidance}`); } all.push(...(data.items || [])); url = data.next; }
+  while (url) { const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` } }); const data = await response.json().catch(() => ({})); if (response.status === 403) { clearSpotifyTokens(); throw new Error(NOT_APPROVED); } if (!response.ok) { const detail = data.error?.message || data.error_description || `HTTP ${response.status}`; throw new Error(`Spotify playlist request failed: ${detail}.`); } all.push(...(data.items || [])); url = data.next; }
   return all;
 }

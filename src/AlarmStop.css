@@ -1,0 +1,19 @@
+/* Shown on every page and over the fullscreen view while the alarm rings. */
+.study-app .alarm-stop.alarm-stop {
+  position: fixed !important;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%);
+  z-index: 1100 !important;
+  min-height: 52px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
