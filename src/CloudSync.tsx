@@ -100,6 +100,7 @@ export default function CloudSync({ data, onRestore, sessions, onSessions, onClo
       : await supabase.auth.signInWithPassword({ email: email.trim(), password });
     setBusy(false);
     if (result.error) setStatus(result.error.message);
+    else if (mode === "up" && result.data.user?.identities?.length === 0) { setMode("in"); setStatus("This email is already registered. Sign in with your password."); }
     else if (mode === "up" && !result.data.session) setStatus("Check your email to confirm your account, then sign in.");
     else { setUser(result.data.user); setOpen(false); setPassword(""); }
   };

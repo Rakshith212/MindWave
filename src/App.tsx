@@ -213,6 +213,8 @@ function App() {
     }
   }, [dataLoaded,tasks,done,taskDate,note,plans,spotifyLink,brightness,studyLog,customDuration,dndMode,selectedMobileApps,mode,minutes,remaining,selectedPlaylistId,testPaper,testAnswers,testResult,sessions,timer.activeId,taskHistory]);
 
+  // iPhone and iPad browsers only let the embedded player play 30-second previews.
+  const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const isAndroidDevice = /Android/i.test(navigator.userAgent);
   useEffect(() => () => stopAudio(), []);
   // Android, and browsers that cannot share tab audio, listen through the microphone.
@@ -400,7 +402,7 @@ function App() {
             {!spotifySignedIn ? <div className="spotify-signin"><p className="spotify-label">Connect Spotify to browse your playlists, or paste a public Spotify link below to play it here.</p><button className="spotify-signin-button" onClick={()=>beginSpotifyLogin().catch(error=>setSpotifyStatus(error instanceof Error?error.message:"Could not start Spotify sign-in."))}>Connect Spotify ↗</button></div> : <div className="spotify-playlist-picker"><label htmlFor="spotify-playlists">Your playlists</label><select id="spotify-playlists" value={selectedPlaylistId} onChange={e=>{setSelectedPlaylistId(e.target.value);setSpotifyLink(e.target.value ? `https://open.spotify.com/playlist/${e.target.value}` : "");}}><option value="">Choose a playlist…</option>{spotifyPlaylists.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select><button type="button" className="outline-feature" onClick={forgetSpotify}>Disconnect Spotify</button></div>}
             <div className="spotify-link-entry"><label htmlFor="spotify-link">Spotify playlist, album or track link</label><input id="spotify-link" type="url" value={spotifyLink} onChange={e=>setSpotifyLink(e.target.value)} placeholder="https://open.spotify.com/playlist/…"/></div>
             {embedUrl && !timerCompleted ? <div className="spotify-home-player"><iframe title="Spotify player" src={embedUrl} loading="eager" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowFullScreen/></div> : <div className="track-art"><div className="art-disc"><Music2 size={32}/></div><div><b>Your Spotify player</b><span>Choose a playlist or paste a Spotify link</span></div></div>}
-            <div className="playlist-label"><Music2 size={14}/> Playlists</div><div className="playlist-chips">{spotifyPlaylists.slice(0,4).map(item=><button key={item.id} className={selectedPlaylistId===item.id?"selected":""} onClick={()=>{setSelectedPlaylistId(item.id);setSpotifyLink(`https://open.spotify.com/playlist/${item.id}`);}}>{item.name}</button>)}</div>
+            {isAppleMobile && embedUrl && <a className="outline-feature" href={embedUrl.replace("/embed/","/").split("?")[0]} target="_blank" rel="noreferrer">Play full songs in the Spotify app ↗</a>}<div className="playlist-label"><Music2 size={14}/> Playlists</div><div className="playlist-chips">{spotifyPlaylists.slice(0,4).map(item=><button key={item.id} className={selectedPlaylistId===item.id?"selected":""} onClick={()=>{setSelectedPlaylistId(item.id);setSpotifyLink(`https://open.spotify.com/playlist/${item.id}`);}}>{item.name}</button>)}</div>
             <p className="tiny-note">{spotifyStatus || (spotifySignedIn ? `Showing ${spotifyPlaylists.length} playlists from your Spotify account.` : "Connect Spotify to load your personal playlists.")}</p>
           </article>
 
